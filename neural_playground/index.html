@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5fa">
+  <meta name="description" content="Neural Playgroundは、速習コースや自由な実験を通して、ニューラルネットワークの仕組みを学べるWebアプリです。">
+  <title>Neural Playground — ニューラルネットワークの実験と探究</title>
+  <link rel="stylesheet" href="./css/style.css?v=training-speed-slider">
+  <link rel="stylesheet" href="./css/course.css">
+  <link rel="stylesheet" href="./css/inquiry.css?v=quest-navigation">
+  <link rel="stylesheet" href="./css/network-lab.css">
+  <link rel="stylesheet" href="./css/quest.css?v=lab00">
+  <link rel="stylesheet" href="./css/optimization.css">
+  <link rel="stylesheet" href="./css/optimization-classification.css">
+  <link rel="stylesheet" href="./css/optimization-guide.css">
+  <link rel="stylesheet" href="./css/training.css">
+  <link rel="stylesheet" href="./css/generalization.css">
+  <script type="module" src="./js/main.js?v=optimization"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="brand" href="./" aria-label="Neural Playgroundのトップページ">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 9l8 7 8-7M8 23l8-7 8 7" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <g fill="currentColor"><circle cx="8" cy="9" r="2.4"/><circle cx="8" cy="23" r="2.4"/><circle cx="16" cy="16" r="3"/><circle cx="24" cy="9" r="2.4"/><circle cx="24" cy="23" r="2.4"/></g>
+        </svg>
+        <span>Neural Playground</span>
+      </a>
+      <nav class="mode-nav segmented" aria-label="学習と実験">
+        <button id="mode-course" type="button" aria-pressed="false">速習コース</button>
+        <a id="mode-quest" href="#neural-quest">探求ラボ</a>
+        <button id="mode-single" type="button" aria-pressed="false">単独実験</button>
+        <button id="mode-comparison" type="button" aria-pressed="false">比較実験</button>
+      </nav>
+      <div class="masthead-actions">
+      <button id="single-transfer-undo" class="button secondary" type="button" hidden>引き継ぎ前に戻す</button>
+      <button id="json-open" class="button secondary" type="button" hidden>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4-2 0c-1 0-1.5.6-1.5 1.5V8c0 1-.6 2-1.5 2 .9 0 1.5 1 1.5 2v2.5C3.5 15.4 4 16 5 16h2m6-12h2c1 0 1.5.6 1.5 1.5V8c0 1 .6 2 1.5 2-.9 0-1.5 1-1.5 2v2.5c0 .9-.5 1.5-1.5 1.5h-2"/></svg>
+        実験条件の保存・復元
+      </button>
+      <button id="comparison-save" class="button secondary" type="button" hidden>比較実験の保存・復元</button>
+      </div>
+    </div>
+  </header>
+  <main id="lab-home" class="lab-home">
+    <div class="lab-home-intro">
+      <h1 tabindex="-1">Neural Playground</h1>
+      <p class="lab-subtitle">ニューラルネットワークの実験と探究</p>
+      <p class="lab-tagline">学ぶ。作る。比べる。発見する。</p>
+      <p>ニューラルネットワークは、どのように情報を変換し、学習するのでしょうか。構造や重み、活性化関数、学習条件を変えながら、その仕組みを確かめられます。</p>
+    </div>
+    <div class="lab-entry-grid">
+      <article class="panel lab-entry">
+        <h2>速習コース</h2>
+        <p>直線による分類から、ニューロンの組み合わせ、学習、未知のデータでの評価まで、6つの実験で学びます。</p>
+        <p id="home-course-duration" class="field-note"></p>
+        <button class="button primary" type="button" data-lab-entry="course">速習コースを開く</button>
+      </article>
+      <article class="panel lab-entry">
+        <h2>探求ラボ（Neural Quest）</h2>
+        <p>気になる仕組みを選び、一つの条件を変えて、その働きを確かめます。</p>
+        <a class="button secondary quest-link-button" href="#neural-quest">探求ラボを開く</a>
+      </article>
+      <article class="panel lab-entry">
+        <h2>単独実験</h2>
+        <p>構造や重み、活性化関数を変えて、各ニューロンの出力と分類境界を観察します。</p>
+        <button class="button secondary" type="button" data-lab-entry="single">単独実験を開く</button>
+      </article>
+      <article class="panel lab-entry">
+        <h2>比較実験</h2>
+        <p>同じデータで2つのモデルを学習させ、構造や学習条件による結果の違いを比べます。</p>
+        <button class="button secondary" type="button" data-lab-entry="comparison">比較実験を開く</button>
+      </article>
+    </div>
+    <details class="panel lab-about">
+      <summary>Neural Playgroundについて</summary>
+      <p>Neural Playgroundは、<a href="https://playground.tensorflow.org/" target="_blank">TensorFlow Playground</a>に着想を得た学習・実験用Webアプリです。ニューロン出力の可視化、比較実験、反復実験を通して、二値分類を題材にニューラルネットワークの学習過程を調べられます。計算と描画はJavaScriptで独自に実装し、ブラウザ上で実行します。</p>
+    </details>
+  </main>
+  <main id="single-experiment" hidden>
+    <div class="intro">
+      <div>
+        <h1 tabindex="-1">単独実験</h1>
+        <p>重みを手動で変えたり自動で学習させたりして、分類境界と予測性能の変化を観察します。</p>
+      </div>
+      <div class="free-help-actions">
+        <button class="button secondary" type="button" data-guide-open="single-guide">実験ガイド</button>
+        <button class="button secondary" type="button" data-glossary>用語集</button>
+      </div>
+    </div>
+    <p id="single-transfer-status" class="field-note" role="status" hidden></p>
+
+    <section class="panel settings" aria-labelledby="settings-heading">
+      <div class="panel-heading settings-heading">
+        <h2 id="settings-heading">実験設定</h2>
+        <button id="reset" class="button secondary" type="button" title="現在の構成とシードの初期値に戻します">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 8.5a6.5 6.5 0 1 1 .6 5m-.6-10v5h5"/></svg>
+          パラメータを初期化
+        </button>
+      </div>
+      <div class="settings-body">
+        <fieldset id="dataset" class="icon-picker"><legend>データの分布</legend></fieldset>
+        <fieldset id="activation" class="icon-picker"><legend>隠れ層の活性化関数</legend></fieldset>
+        <form id="data-controls" class="settings-group">
+          <label>件数<input id="dataset-count" type="number" min="2" max="2000" required></label>
+          <label>ノイズ<input id="dataset-noise" type="number" min="0" max="0.3" step="0.001" required></label>
+          <label>データ生成シード<input id="seed" type="number" min="0" max="4294967295" step="1" required></label>
+          <button type="submit" class="button secondary" id="regenerate">データを再生成</button>
+        </form>
+      </div>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel training-panel" id="training-panel" aria-labelledby="training-heading">
+      <div class="panel-heading">
+        <h2 id="training-heading">自動学習</h2>
+        <div class="training-counts" aria-label="学習回数">
+          <span><output id="update-count">0</output> 更新</span>
+          <span><output id="epoch-count">0</output> エポック</span>
+        </div>
+      </div>
+      <div class="training-body">
+        <div class="training-toolbar">
+          <div class="training-actions">
+            <button id="training-toggle" class="button primary" type="button">学習開始</button>
+            <button id="training-update" class="button secondary" type="button">1更新</button>
+            <button id="training-epoch" class="button secondary" type="button">1エポック</button>
+            <button id="training-reset" class="button secondary" type="button" title="学習前の重みとバイアスに戻し、履歴を初期化します">学習をリセット</button>
+          </div>
+          <div class="speed-slider">
+            <label for="training-speed">学習速度<span class="sr-only">（更新/秒）</span></label>
+            <span class="speed-slider-value" aria-hidden="true"><output id="training-speed-value" for="training-speed" aria-live="off"></output> 更新/秒</span>
+            <input id="training-speed" type="range" min="1" max="240" step="1">
+            <div class="speed-slider-limits" aria-hidden="true"><span>1</span><span>240</span></div>
+          </div>
+        </div>
+        <p id="training-error" class="error" role="alert" hidden></p>
+        <details class="training-settings" id="single-guide">
+          <summary>学習条件・実験プリセット</summary>
+          <form id="training-conditions" class="settings-group">
+            <label>学習率<input id="learning-rate" type="number" min="0" max="10" step="any" required></label>
+            <label>バッチサイズ<input id="batch-size" type="number" min="1" max="2000" step="1" required></label>
+            <label>学習用の割合 (%)<input id="train-ratio" type="number" min="0" max="100" step="any" required></label>
+            <label>分割シード<input id="split-seed" type="number" min="0" max="4294967295" step="1" required></label>
+            <label>重み初期化シード<input id="weight-seed" type="number" min="0" max="4294967295" step="1" required></label>
+            <label>シャッフルシード<input id="shuffle-seed" type="number" min="0" max="4294967295" step="1" required></label>
+            <button class="button secondary" type="submit">条件を適用</button>
+          </form>
+          <p class="condition-note">学習条件を変更すると学習回数と履歴が初期化されます。重み初期化シードは「パラメータを初期化」で使われます。</p>
+          <div class="settings-group preset-controls">
+            <label>実験プリセット<select id="preset"></select></label>
+            <button id="preset-apply" class="button secondary" type="button">プリセットを読み込む</button>
+          </div>
+          <div id="single-preset-guide" class="free-experiment-guide"></div>
+        </details>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <div class="network-column">
+        <section class="panel" id="network-panel" aria-labelledby="network-heading">
+          <div class="panel-heading">
+            <div><h2 id="network-heading">ネットワーク構造</h2><p>ニューロンを選択すると、下のパネルで詳細を確認できます。</p></div>
+            <button id="clear-inputs" type="button" class="button secondary">入力を全解除</button>
+          </div>
+          <div id="structure-controls" class="structure-controls">
+            <div id="layer-count"></div>
+            <p id="structure-summary"></p>
+            <p>構成を変えると重みと学習履歴が初期化されます。</p>
+          </div>
+          <div id="network" class="network-scroll" aria-label="ニューラルネットワークの構造"></div>
+          <div class="network-legend">
+            <span><i class="line-key positive"></i>正の重み</span>
+            <span><i class="line-key negative"></i>負の重み</span>
+            <span>線が太いほど絶対値が大きい</span>
+          </div>
+          <div class="register-model">
+            <button type="button" class="button secondary" data-register="0">比較実験のモデルAに登録</button>
+            <button type="button" class="button secondary" data-register="1">比較実験のモデルBに登録</button>
+            <div role="status"><span id="register-message"></span>
+              <button type="button" class="button secondary" data-lab-entry="comparison">比較実験を開く</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="detail-panel" aria-labelledby="details-heading">
+          <div class="panel-heading">
+            <div><h2 id="details-heading">ニューロン詳細</h2><p id="neuron-name"></p></div>
+            <span id="neuron-activation" class="tag"></span>
+          </div>
+          <div class="detail-body">
+            <div class="detail-parameters">
+              <div id="parameters"></div>
+              <p id="parameter-error" class="error" role="alert" hidden></p>
+            </div>
+            <figure class="neuron-figure">
+              <figcaption>選択中の出力 <span class="axis-key">x1 →　x2 ↑</span></figcaption>
+              <canvas id="neuron-map" role="img" aria-label="選択中のニューロンの出力ヒートマップ"></canvas>
+              <div class="scale">
+                <div id="neuron-gradient" class="scale-gradient"></div>
+                <div id="neuron-scale-labels" class="scale-labels"></div>
+              </div>
+              <p id="neuron-note" class="neuron-note"></p>
+            </figure>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel results-panel" id="result-panel" aria-labelledby="result-heading">
+        <div class="panel-heading">
+          <div><h2 id="result-heading">分類結果</h2><p data-classification-note>背景はモデルの予測、点は実際のデータです。</p></div>
+          <label class="inline-field" id="model-view-label">表示する状態
+            <select id="model-view"><option value="current">現在</option><option value="initial">学習開始前</option></select>
+          </label>
+        </div>
+        <div class="result-body">
+          <div class="accuracy-row">
+            <div class="accuracy"><span>全データの正解率</span><output id="accuracy">–</output></div>
+            <span id="accuracy-count" class="accuracy-count"></span>
+          </div>
+          <div class="chart-toolbar">
+            <label class="inline-field">分類しきい値 <input id="single-threshold" type="number" step="any" required></label>
+            <div class="segmented" id="map-controls" role="group" aria-label="背景の表示方法">
+              <button type="button" id="probability" aria-pressed="true">予測確率</button>
+              <button type="button" id="regions" aria-pressed="false">分類領域</button>
+            </div>
+            <label class="check"><input type="checkbox" id="show-boundary" checked>境界線</label>
+            <label class="check"><input type="checkbox" id="wide-view">広域表示</label>
+            <label class="check"><input type="checkbox" id="mistakes">誤分類を強調</label>
+          </div>
+          <label class="inline-field point-filter">データ点
+            <select id="point-filter"><option value="all">すべてのデータ</option><option value="train">学習データのみ</option><option value="test">テストデータのみ</option><option value="none">表示しない</option></select>
+          </label>
+          <canvas id="decision-map" role="img" aria-label="入力 x1 と x2 の散布図とモデルの分類境界"></canvas>
+          <div class="result-legend">
+            <span><i class="dot-key class-zero"></i>クラス 0</span>
+            <span><i class="dot-key class-one"></i>クラス 1</span>
+            <span data-classification-only><i class="line-key boundary"></i><span id="boundary-label">分類境界</span></span>
+            <span id="mistake-key" hidden><i class="dot-key error-key"></i>誤分類</span>
+            <span id="train-key"><i class="dot-key class-zero"></i>塗りつぶしは学習用</span>
+            <span id="split-key" hidden><i class="dot-key outline-key"></i>輪郭のみはテスト用</span>
+          </div>
+          <div id="probability-legend" class="probability-legend" data-classification-only>
+            <span>クラス 1 の予測確率</span>
+            <div class="scale">
+              <div class="scale-gradient probability-gradient"></div>
+              <div class="scale-labels"><span>0</span><span>0.5</span><span>1</span></div>
+            </div>
+          </div>
+          <p id="region-legend" class="region-note" data-classification-only hidden>青の背景はクラス 0、橙の背景はクラス 1 の予測領域です。</p>
+        </div>
+      </section>
+    </div>
+    <section class="panel evaluation-panel" id="evaluation-panel" aria-labelledby="evaluation-heading">
+      <div class="panel-heading">
+        <div><h2 id="evaluation-heading">モデル評価</h2><p>評価値は分類結果パネルで選択した状態に対応します。</p></div>
+        <span id="evaluation-view" class="tag">現在</span>
+      </div>
+      <div class="evaluation-body">
+        <table class="metrics-table" aria-label="データ別の損失と正解率">
+          <thead><tr><th scope="col">評価対象</th><th scope="col">損失</th><th scope="col">正解率</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">学習データ</th><td id="train-loss">–</td><td id="train-accuracy">–</td></tr>
+            <tr><th scope="row">テストデータ</th><td id="test-loss">–</td><td id="test-accuracy">–</td></tr>
+          </tbody>
+        </table>
+        <div class="curve-heading">
+          <div class="network-legend curve-legend">
+            <span><i class="line-key positive"></i>学習データ</span>
+            <span><i class="line-key negative dashed"></i>テストデータ</span>
+          </div>
+          <button id="history-download" class="button secondary" type="button">履歴をCSVで保存</button>
+        </div>
+        <div class="curves">
+          <figure><figcaption>損失の推移</figcaption><canvas id="loss-curve" role="img" aria-label="エポックごとの学習データとテストデータの損失"></canvas></figure>
+          <figure><figcaption>正解率の推移</figcaption><canvas id="accuracy-curve" role="img" aria-label="エポックごとの学習データとテストデータの正解率"></canvas></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+  <main id="quick-course" class="quick-course" hidden></main>
+  <main id="inquiry-course" class="quick-course" hidden></main>
+  <main id="comparison-experiment" hidden></main>
+  <nav id="quest-theme-nav" class="course-lesson-nav" aria-label="探求ラボのテーマ" hidden>
+    <a class="button secondary quest-link-button" href="#neural-quest">テーマ一覧</a>
+    <label class="inline-field">テーマに移動<select id="quest-theme-picker"></select></label>
+  </nav>
+  <main id="quest-entry" class="quest-page quest-entry" hidden>
+    <header class="quest-hero">
+      <h1 tabindex="-1">探求ラボ <span lang="en">Neural Quest</span></h1>
+      <p>興味のあるテーマを選び、条件を変えながらニューラルネットワークの仕組みを観察しましょう。</p>
+    </header>
+    <div class="quest-lab-list">
+      <a class="panel quest-lab-card" href="#neural-quest/features">
+        <div>
+          <p class="quest-kicker">LAB 00 — FEATURES</p>
+          <h2>特徴量の工夫と隠れ層の導入</h2>
+          <p class="quest-lab-subtitle">隠れ層はなぜ必要なのか？</p>
+          <p>入力特徴量を選ぶモデルと、隠れ層で特徴表現を学ぶモデルを、同じデータで比べます。</p>
+        </div>
+        <figure id="features-entry-figure"><figcaption><span>入力特徴量から出力へ</span></figcaption></figure>
+      </a>
+      <a class="panel quest-lab-card" href="#neural-quest/activation">
+        <div>
+          <p class="quest-kicker">LAB 01 — ACTIVATION</p>
+          <h2>なぜ活性化関数が必要なのか？</h2>
+          <p class="quest-lab-subtitle">活性化関数の役割と種類</p>
+          <p>同じ初期条件で活性化関数を変えて学習させ、分類境界ができる様子を見比べよう。</p>
+        </div>
+        <figure id="quest-entry-figure">
+          <figcaption><span>ReLU</span><span>Sigmoid</span></figcaption>
+        </figure>
+      </a>
+      <a class="panel quest-lab-card" href="#neural-quest/architecture">
+        <div>
+          <p class="quest-kicker">LAB 02 — ARCHITECTURE</p>
+          <h2>ニューロンをつなぐと何が起こる？</h2>
+          <p class="quest-lab-subtitle">各層の役割とネットワークの構造</p>
+          <p>各層の働きを調べ、ネットワークの形によって学習結果がどう変わるかを確かめよう。</p>
+        </div>
+        <figure id="architecture-entry-figure"></figure>
+      </a>
+      <a class="panel quest-lab-card" href="#neural-quest/optimization">
+        <div>
+          <p class="quest-kicker">LAB 03 — OPTIMIZATION</p>
+          <h2>ニューラルネットワークはどうやって学習する？</h2>
+          <p class="quest-lab-subtitle">損失関数と勾配降下法</p>
+          <p>予測結果と正解のずれを数値化し、重みやバイアスをどのように更新すれば損失が小さくなるのかを実験しよう。</p>
+        </div>
+        <figure id="optimization-entry-figure"><figcaption><span>予測と損失から重みの更新へ</span></figcaption></figure>
+      </a>
+      <a class="panel quest-lab-card" href="#neural-quest/training">
+        <div>
+          <p class="quest-kicker">LAB 04 — TRAINING</p>
+          <h2>同じネットワークなのになぜ結果が違う？</h2>
+          <p class="quest-lab-subtitle">学習条件と学習の安定性</p>
+          <p>学習率や初期値を変えて複数のモデルを同時に学習させ、学習の速さや安定性がどのように変わるかを調べよう。</p>
+        </div>
+        <figure id="training-entry-figure"><figcaption><span>3モデルの学習条件を比較</span></figcaption></figure>
+      </a>
+      <a class="panel quest-lab-card" href="#neural-quest/generalization">
+        <div>
+          <p class="quest-kicker">LAB 05 — GENERALIZATION</p>
+          <h2>よく学習したモデルは本当に優秀なのか？</h2>
+          <p class="quest-lab-subtitle">訓練誤差と汎化誤差</p>
+          <p>学習回数、ネットワークの規模、訓練データの量や分布を変えて、未知のデータに対応できるモデルとは何かを調べよう。</p>
+        </div>
+        <figure id="generalization-entry-figure"><figcaption><span>訓練・検証・テスト</span></figcaption></figure>
+      </a>
+    </div>
+  </main>
+  <main id="quest-features" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 00</p>
+      <h1 tabindex="-1">特徴量の工夫と隠れ層の導入</h1>
+      <p class="quest-lab-subtitle">隠れ層はなぜ必要なのか？</p>
+    </header>
+    <p id="lab00-load-status" class="quest-load-status" role="status">実験を読み込んでいます。</p>
+    <div id="lab00-apparatus" hidden>
+      <section class="panel quest-section">
+        <div class="lab00-task-heading">
+          <p id="lab00-section" class="quest-kicker"></p>
+          <span id="lab00-step" class="tag"></span>
+        </div>
+        <h2 id="lab00-title" tabindex="-1"></h2>
+        <p id="lab00-prompt"></p>
+        <p id="lab00-formula" class="lab00-formula"></p>
+        <div class="lab00-dataset-picker">
+          <strong id="lab00-dataset-label">データ分布</strong>
+          <div id="lab00-datasets" role="group" aria-labelledby="lab00-dataset-label"></div>
+        </div>
+        <details id="lab00-hint"><summary>観察のヒント</summary><p id="lab00-hint-text"></p></details>
+      </section>
+      <div class="panel quest-run-controls">
+        <div class="quest-run-actions">
+          <button id="lab00-start" class="button primary" type="button">実験開始</button>
+          <button id="lab00-pause" class="button secondary" type="button">一時停止</button>
+          <button id="lab00-reset" class="button secondary" type="button">モデルをリセット</button>
+          <span id="lab00-status" class="tag" role="status"></span>
+        </div>
+        <progress id="lab00-progress" value="0" aria-label="上限までの更新回数"></progress>
+        <dl class="quest-training-metrics lab00-metrics">
+          <div><dt>更新回数</dt><dd id="lab00-updates"></dd></div>
+          <div><dt>訓練正解率</dt><dd id="lab00-train-accuracy"></dd></div>
+          <div><dt>テスト正解率</dt><dd id="lab00-test-accuracy"></dd></div>
+          <div><dt>訓練損失</dt><dd id="lab00-train-loss"></dd></div>
+          <div><dt>テスト損失</dt><dd id="lab00-test-loss"></dd></div>
+        </dl>
+        <p id="lab00-goal"></p>
+        <p id="lab00-speed-note" hidden>描画の間に複数回の更新を進めます。学習条件は共通です。</p>
+        <p id="lab00-error" class="error" role="alert" hidden></p>
+      </div>
+      <div id="lab00-workspace">
+        <div class="quest-observation-grid lab00-observation">
+          <section class="panel quest-network-panel" aria-labelledby="lab00-network-title">
+            <div class="panel-heading"><div><h2 id="lab00-network-title">ネットワーク構造</h2><p id="lab00-structure"></p></div>
+              <button id="lab00-clear-inputs" type="button" class="button secondary">入力を全解除</button>
+            </div>
+            <div id="lab00-network" class="network-scroll" tabindex="0" role="region" aria-label="入力特徴量と各層の出力図"></div>
+          </section>
+          <section class="panel quest-result" aria-labelledby="lab00-map-title">
+            <div class="panel-heading"><div><h2 id="lab00-map-title">分類結果</h2></div></div>
+            <div class="quest-map-body">
+              <canvas id="lab00-map" role="img" aria-label="データ点とモデルの決定境界"></canvas>
+              <div class="result-legend quest-map-legend">
+                <span><i class="quest-class-zero"></i>クラス0</span><span><i class="quest-class-one"></i>クラス1</span>
+                <span><i class="dot-key class-zero"></i>訓練点</span><span><i class="dot-key outline-key"></i>テスト点</span>
+                <span id="lab00-boundary" data-classification-only hidden><i class="quest-boundary"></i>決定境界</span>
+                <span id="lab00-mistakes" hidden><i class="dot-key error-key"></i>誤分類</span>
+              </div>
+            </div>
+          </section>
+        </div>
+        <figure class="panel quest-section">
+          <h2>損失グラフ</h2>
+          <div class="lab00-curve-key"><span>訓練損失（実線）</span><span>テスト損失（破線）</span></div>
+          <canvas id="lab00-curve" role="img" aria-label="更新回数に対する訓練損失とテスト損失"></canvas>
+        </figure>
+        <section id="lab00-history-panel" class="panel quest-section">
+          <div class="lab00-task-heading">
+            <h2>実験記録</h2>
+            <button id="lab00-clear" class="button secondary" type="button">全記録を初期化</button>
+          </div>
+          <p>設定変更やモデルのリセットをしても、実行済みの試行は残ります。列見出しで昇順・降順を切り替えられます。</p>
+          <p id="lab00-previous-result" hidden></p>
+          <details><summary>試行履歴を表示</summary><div id="lab00-history"></div></details>
+        </section>
+      </div>
+      <nav class="lab00-navigation" aria-label="実験課題の移動">
+        <button id="lab00-previous" class="button secondary" type="button">前の課題</button>
+        <button id="lab00-next" class="button primary" type="button">次の課題へ</button>
+      </nav>
+    </div>
+    <div id="lab00-summary" hidden>
+      <section class="panel quest-section" aria-labelledby="lab00-summary-title">
+        <h2 id="lab00-summary-title" tabindex="-1">まとめ　どちらの方法を選ぶべきか？</h2>
+        <p>各分布・モデルの最新の完了試行を表示します。「到達までの更新回数」は目標を最初に確認した時点の値です。</p>
+        <div id="lab00-comparison"></div>
+        <h3>目標訓練正解率までの更新回数</h3>
+        <div id="lab00-charts"></div>
+      </section>
+      <div id="lab00-summary-history"></div>
+      <section class="panel quest-section quest-explanation">
+        <h2>特徴量の設計と特徴表現の学習</h2>
+        <h3>特徴量を工夫する</h3>
+        <p>XORは交互作用項を使うと、元の座標上で非線形な境界をつくれます。四角形の点群は、有限個の点であれば曲線の境界で高い精度を得られる場合があります。円形では二乗項が中心からの距離を表すのに役立ちます。意味のある特徴量がすでにある表データでは、ロジスティック回帰のような少数のパラメータを使うモデルが有力です。決定木、ランダムフォレスト、勾配ブースティング、カーネルSVMも非線形な関係を扱えます。</p>
+        <h3>隠れ層で特徴表現を学ぶ</h3>
+        <p>螺旋形の二つの腕を分ける特徴量を設計するには、適切な座標変換などを考える必要があります。実験Bでは x₁ と x₂ を与え、隠れ層の出力がどのような境界をつくるかを観察しました。データから特徴表現を学べる一方、学習には多くのパラメータや更新を要する場合があります。</p>
+        <div class="lab00-table" tabindex="0" role="region" aria-label="モデルを選ぶ観点">
+          <table>
+            <thead><tr><th scope="col">観点</th><th scope="col">特徴量を工夫する方法</th><th scope="col">隠れ層を利用する方法</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">特徴表現</th><td>問題の知識を使って入力を設計する</td><td>データから内部表現を学習する</td></tr>
+              <tr><th scope="row">モデル構造と計算</th><td>有効な特徴が分かれば小規模にできる</td><td>モデルの規模やデータ・計算資源を考慮する</td></tr>
+              <tr><th scope="row">解釈</th><td>入力の意味と重みを結びつけやすい場合がある</td><td>多数のニューロンの組み合わせは解釈が難しい場合がある</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>更新1回あたりの計算量はモデル構造によって変わります。実測した更新回数に加えて、重みとバイアスの合計も見比べましょう。画面上の経過時間には描画の頻度も影響します。</p>
+        <p>設計した特徴量をニューラルネットワークに入力することもできます。<strong>解きたい問題、使える特徴量、計算資源、解釈のしやすさに応じて、特徴量とモデルを選びましょう。</strong></p>
+      </section>
+      <section class="panel quest-section">
+        <h2>隠れ層を増やすだけで、本当に表現能力は高まるのでしょうか？</h2>
+        <p>実験Bの隠れ層ではReLUを使いました。隠れニューロンが重み付き和とバイアスの加算だけを行うと、境界はどう変わるでしょうか？</p>
+      </section>
+      <nav class="lab00-navigation" aria-label="まとめからの移動">
+        <button id="lab00-back" class="button secondary" type="button">実験Bに戻る</button>
+        <a class="button primary quest-link-button" href="#neural-quest/activation">LAB 01　活性化関数の役割と種類へ</a>
+      </nav>
+    </div>
+    <dialog id="lab00-clear-dialog" aria-labelledby="lab00-clear-title">
+      <form method="dialog">
+        <h2 id="lab00-clear-title">LAB 00のすべての試行記録を消去しますか？</h2>
+        <div class="dialog-actions">
+          <button class="button secondary" value="cancel" autofocus>キャンセル</button>
+          <button class="button primary" value="clear">全記録を消去</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+  <main id="quest-activation" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 01</p>
+      <h1 tabindex="-1">なぜ活性化関数が必要なのか？</h1>
+      <p class="quest-lab-subtitle">活性化関数の役割と種類</p>
+    </header>
+
+    <section class="panel quest-section quest-introduction" aria-labelledby="quest-intro-title">
+      <div>
+        <h2 id="quest-intro-title">実験前に</h2>
+        <p>ニューロンは、入力にそれぞれの重みを掛けて足し、バイアスを加えます。活性化関数は、その計算結果を出力に変換します。</p>
+        <p>同じデータと初期重みから始めて、関数だけを変えて学習させます。どんな分類境界ができるか、実験を始める前に予想してみましょう。</p>
+      </div>
+      <ol class="quest-formula" aria-label="ニューロンの計算順序">
+        <li><span>重み付き和 ＋ バイアス</span><strong>z</strong></li>
+        <li><span>活性化関数を適用</span><strong>f(z)</strong></li>
+      </ol>
+    </section>
+    <p id="quest-load-status" class="quest-load-status" role="status">実験を読み込んでいます。</p>
+    <ul id="quest-errors" class="panel quest-errors" role="alert" hidden></ul>
+
+    <div id="quest-apparatus" hidden>
+      <section class="panel quest-section" aria-labelledby="quest-datasets-title">
+        <h2 id="quest-datasets-title">1. データの分布を選ぶ</h2>
+        <p>分布を選ぶと、その実験用の構造・重み・バイアスと初期の活性化関数が読み込まれます。</p>
+        <div id="quest-datasets" class="quest-choices quest-datasets" role="group" aria-labelledby="quest-datasets-title"></div>
+        <p id="quest-description" class="quest-description"></p>
+      </section>
+      <section class="panel quest-section" aria-labelledby="quest-functions-title">
+        <h2 id="quest-functions-title">2. 活性化関数を選ぶ</h2>
+        <p>隠れ層の全ニューロンに同じ関数を適用します。出力層には常にSigmoidを使います。</p>
+        <div id="quest-activations" class="quest-choices quest-activations" role="group" aria-labelledby="quest-functions-title"></div>
+      </section>
+      <div data-training-workspace></div>
+    </div>
+
+    <section class="panel quest-section quest-explanation" aria-labelledby="quest-explanation-title">
+      <h2 id="quest-explanation-title">この実験でわかったこと</h2>
+      <dl>
+        <div><dt>隠れ層に活性化がないと、変換を重ねても直線で分ける</dt>
+          <dd>重み付き和とバイアスだけの変換を重ねても、一つの重み付き和とバイアスにまとめられます（アフィン変換）。学習でその重みやバイアスを調整すると境界の向きや位置は変わります。出力層のSigmoidで0.5を境に判定する限り、境界の形は直線です。条件によっては全域が同じクラスになります。</dd></div>
+        <div><dt>非線形な変換を組み合わせると、分類境界の形が広がる</dt>
+          <dd>例えばXORでは、ReLUで反対向きに反応するニューロンを組み合わせると、斜め向かいの領域を同じクラスにできます。</dd></div>
+        <div><dt>表現できる境界と、学習で見つかる境界</dt>
+          <dd>非線形な関数で複雑な境界を表現できる場合でも、今回の回数でどこまで学習が進むかは、初期値や学習率にも左右されます。XORで活性化なし・ReLU・Sigmoidの学習を同じ初期値から実行し、境界の形と損失の推移を比べましょう。</dd></div>
+      </dl>
+      <button id="quest-transfer" class="button primary" type="button" hidden>現在の設定を単独実験で開く</button>
+    </section>
+  </main>
+  <main id="quest-architecture" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 02</p>
+      <h1 tabindex="-1">ニューロンをつなぐと何が起こる？</h1>
+      <p class="quest-lab-subtitle">各層の役割とネットワークの構造</p>
+      <div class="architecture-jump">
+        <button class="button secondary" type="button" data-architecture-jump="role-title">実験A　各層の役割</button>
+        <button class="button secondary" type="button" data-architecture-jump="architecture-title">実験B　構造の比較</button>
+      </div>
+    </header>
+    <p id="architecture-load-status" class="quest-load-status" role="status">実験を読み込んでいます。</p>
+    <section id="role-lab" class="architecture-experiment" aria-labelledby="role-title">
+      <h2 id="role-title" tabindex="-1">実験A　単純な特徴から四角形を作ろう</h2>
+      <p class="feature-subtitle">隠れ層による特徴の生成と、出力層による特徴の組み合わせ</p>
+      <p id="role-error" class="error" role="alert" hidden></p>
+      <div id="role-apparatus" hidden>
+        <ol class="feature-missions">
+          <li><strong>MISSION 01　4つの特徴を調べよう</strong><p>H1〜H4を開き、同じデータからどの領域に反応するか見比べよう。</p></li>
+          <li><strong>MISSION 02　一つの特徴を外してみよう</strong><p>どちらへ広がるか予想してチェックを外し、出力図と分類領域を比べよう。</p></li>
+          <li><strong>MISSION 03　特徴そのものを変えてみよう</strong><p>接続をすべて戻し、方向や位置を動かして四角形の一辺を変えてみよう。</p></li>
+        </ol>
+        <div class="feature-flow" id="role-flow">
+          <svg id="role-wires" aria-hidden="true"></svg>
+          <section class="panel feature-inputs" id="role-inputs">
+            <h3>入力層</h3>
+            <div id="role-data" role="img" aria-label="入力データの散布図"></div>
+            <p><strong>x₁・x₂</strong> を4つの隠れニューロンへ渡します。</p>
+            <div id="role-input-previews"></div>
+          </section>
+          <section class="feature-hidden">
+            <h3>隠れ層　特徴を作る</h3>
+            <p>出力図は右が x₁ の正、上が x₂ の正です。白は0、緑が濃いほど反応が強くなります。</p>
+            <div id="role-features"></div>
+          </section>
+          <section class="panel feature-output" id="role-output">
+            <h3>出力層</h3>
+            <p>利用する特徴を重み付きで足し、Sigmoidでクラス1の確率に変換します。</p>
+            <p id="role-formula"></p>
+            <canvas id="role-output-preview" class="feature-thumbnail" role="img" aria-label="出力ニューロンの出力" tabindex="0"></canvas>
+          </section>
+          <section class="panel feature-result" id="role-result">
+            <h3 id="role-result-title">分類結果</h3>
+            <p id="role-score"></p>
+            <canvas id="role-map" role="img" aria-label="入力データの散布図とモデルの分類領域"></canvas>
+            <div class="result-legend quest-map-legend"><span><i class="quest-class-zero"></i>クラス0</span><span><i class="quest-class-one"></i>クラス1</span></div>
+            <p id="role-hint" aria-live="polite"></p>
+          </section>
+        </div>
+        <p class="feature-reset"><button id="role-reset" class="button secondary" type="button">実験全体を初期状態に戻す</button></p>
+        <section class="panel quest-section quest-explanation">
+          <h2>特徴が集まると、一つのニューロンでは作れない形になる</h2>
+          <p>入力層は座標を渡します。隠れ層は、同じ座標から右・左・上・下などの異なる反応を作ります。出力層は、そのうち利用する特徴を組み合わせて分類します。この実験では反応の違いが見えるように重みとバイアスを手で設定しています。機械学習ではデータと損失を使ってこれらの値を学習します。</p>
+          <p>ニューロンを増やしたり層を重ねたりすると、学習で作れる分類領域はどう変わるでしょうか。</p>
+          <div class="architecture-jump">
+            <button id="role-transfer" class="button primary" type="button">現在の設定を単独実験で開く</button>
+            <button class="button secondary" type="button" data-architecture-jump="architecture-title">実験Bへ進む</button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="architecture-lab" class="architecture-experiment" aria-labelledby="architecture-title">
+      <h2 id="architecture-title" tabindex="-1">実験B　ネットワークの形は学習にどう影響する？</h2>
+      <ul id="architecture-errors" class="panel quest-errors" role="alert" hidden></ul>
+      <div id="architecture-apparatus" hidden>
+        <section class="panel quest-section" aria-labelledby="architecture-datasets-title">
+          <h2 id="architecture-datasets-title">1. データの分布を選ぶ</h2>
+          <div id="architecture-datasets" class="quest-choices quest-datasets" role="group" aria-labelledby="architecture-datasets-title"></div>
+        </section>
+        <section class="panel quest-section" aria-labelledby="architecture-shapes-title">
+          <h2 id="architecture-shapes-title">2. ネットワーク構造を選ぶ</h2>
+          <div id="architecture-shapes" class="quest-choices architecture-shapes" role="group" aria-labelledby="architecture-shapes-title"></div>
+          <p id="architecture-summary" class="architecture-summary"></p>
+          <p id="architecture-fixed"></p>
+          <p id="architecture-prediction"></p>
+          <dl id="architecture-guide" class="architecture-guide"></dl>
+        </section>
+        <div data-training-workspace></div>
+        <section id="architecture-comparison" class="panel quest-section" hidden aria-labelledby="architecture-comparison-title">
+          <h2 id="architecture-comparison-title">前回と今回の学習結果</h2>
+          <p id="architecture-comparison-note"></p>
+          <p id="architecture-conditions-note" hidden>ここには直近の完了結果を表示しています。選択中の条件は、学習を完了すると比較に加わります。</p>
+          <div class="architecture-results">
+            <figure id="architecture-previous" hidden>
+              <figcaption><strong>前回</strong><p id="architecture-previous-title"></p><p id="architecture-previous-stats"></p></figcaption>
+              <canvas id="architecture-previous-map" role="img" aria-label="前回の分類境界"></canvas>
+            </figure>
+            <figure id="architecture-current">
+              <figcaption><strong>今回</strong><p id="architecture-current-title"></p><p id="architecture-current-stats"></p></figcaption>
+              <canvas id="architecture-current-map" role="img" aria-label="今回の分類境界"></canvas>
+            </figure>
+          </div>
+        </section>
+        <section class="panel quest-section quest-explanation">
+          <h2>構造が変わると、学習結果はどう変わったか</h2>
+          <dl>
+            <div><dt>幅と深さで、特徴の作り方が変わる</dt><dd>幅を広げると同じ層で作れる特徴の数が増え、層を重ねると特徴をさらに変換できます。重みとバイアスの総数も一緒に変わります。</dd></div>
+            <div><dt>狭い中間層は、後続に渡す値を絞る</dt><dd>分類に必要な情報がそこで失われる場合があります。必要な情報を少数の値にまとめられるときは、意図的に圧縮にも使えます。</dd></div>
+            <div><dt>学習結果はデータ・初期値・学習条件にもよる</dt><dd>同じデータ、学習条件、初期化方式と乱数シードで比較しています。構造が異なれば重みの数や初期値、計算量も変わります。一度の結果は、今回の条件で得られた例として読み取りましょう。</dd></div>
+          </dl>
+          <div class="architecture-jump">
+            <button id="architecture-transfer" class="button primary" type="button" hidden>現在の設定を単独実験で開く</button>
+            <a class="button secondary quest-link-button" href="#neural-quest/optimization">LAB 03　損失関数と勾配降下法へ</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <main id="quest-generalization" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 05 — GENERALIZATION</p>
+      <h1 tabindex="-1">よく学習したモデルは本当に優秀なのか？</h1>
+      <p class="quest-lab-subtitle">訓練誤差と汎化誤差</p>
+      <p>学習回数、ネットワークの規模、訓練データの量や分布を変えて、未知のデータに対応できるモデルとは何かを調べよう。</p>
+      <details><summary>データの役割と評価指標</summary>
+        <p>訓練データで重みとバイアスを更新し、検証データで学習時点やモデルを選びます。テストデータは採用後の最終評価だけに使います。</p>
+        <p>全訓練点で勾配を求め、毎回、更新後のモデルで評価します。正解率は分類が当たった割合です。損失（二値交差エントロピー）は予測の確信度も反映し、自信を持って間違えるほど大きくなります。</p>
+      </details>
+      <div class="architecture-jump" role="group" aria-label="実験を選ぶ"></div>
+    </header>
+    <div id="generalization-workspace">読み込み中…</div>
+    <details class="panel quest-section">
+      <summary>LAB 05 のまとめ ／ 未知のデータで確かめる</summary>
+      <p><strong>汎化性能</strong>は、学習に使わなかったデータに対して適切に予測できる力です。検証やテストで測る誤差は、未知のデータ全体に対する誤差の推定値です。</p>
+      <p>A　学習を続けると、訓練データの例外に合わせすぎる過学習が起こる場合があります。</p>
+      <p>B　複雑な規則を表現できるモデルほど、未知のデータで優秀とは限りません。</p>
+      <p>C　少数の例をすべて分類できても安心はできません。十分な量と、実際に使う場面をカバーする分布の両方が大切です。</p>
+      <p>D　訓練データで学び、検証データで選び、独立したテストデータで最終評価します。</p>
+    </details>
+    <section class="panel quest-section">
+      <h2>探究ラボの振り返り</h2>
+      <p><strong>表現する</strong>　00 FEATURES で何を入力するか、01 ACTIVATION でどう変換するか、02 ARCHITECTURE でどんな構造で表現するかを調べました。</p>
+      <p><strong>学習する</strong>　03 OPTIMIZATION で勾配を使う更新方法を、04 TRAINING で学習率や初期値の影響を確かめました。</p>
+      <p><strong>評価する</strong>　05 GENERALIZATION では、学習したモデルが未知のデータにも対応できるかを確かめました。</p>
+      <p>これまでに獲得した知識を使って、自分でネットワークを構築してみよう。</p>
+      <button type="button" class="button primary" data-lab-entry="single">単独実験を開く</button>
+    </section>
+  </main>
+  <main id="quest-training" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 04 — TRAINING</p>
+      <h1 tabindex="-1">同じネットワークなのになぜ結果が違う？</h1>
+      <p class="quest-lab-subtitle">学習条件と学習の安定性</p>
+      <p>学習率や初期値を変えて複数のモデルを同時に学習させ、学習の速さや安定性がどのように変わるかを調べよう。</p>
+      <div class="architecture-jump" role="group" aria-label="実験を選ぶ"></div>
+    </header>
+    <div id="training-workspace">読み込み中…</div>
+    <details class="panel quest-section">
+      <summary>LAB 04 のまとめと次の問い</summary>
+      <p>A　学習率を大きくしすぎると、損失が振動したり増えたりする場合があります。</p>
+      <p>B　同じ構造でも初期値で結果が変わります。条件をそろえて何度か確かめましょう。</p>
+      <p>C　深いネットワークは複雑な関係を表現できても、入力側の勾配が小さく、学習が進みにくい場合があります。</p>
+      <p><strong>表現能力の高いネットワークを用意することと、うまく学習させることは別の問題です。</strong></p>
+      <p>次の LAB 05「訓練誤差と汎化誤差」へ　訓練データをほぼ完全に分類できれば、未知のデータも正しく分類できるでしょうか？</p>
+      <a class="button secondary quest-link-button" href="#neural-quest/generalization">LAB 05　訓練誤差と汎化誤差へ</a>
+    </details>
+  </main>
+  <main id="quest-optimization" class="quest-page" hidden>
+    <header class="quest-hero">
+      <p class="quest-kicker"><a href="#neural-quest">探求ラボ</a> / LAB 03 — OPTIMIZATION</p>
+      <h1 tabindex="-1">ニューラルネットワークはどうやって学習する？</h1>
+      <p class="quest-lab-subtitle">損失関数と勾配降下法</p>
+      <p>予測結果と正解のずれを数値化し、重みやバイアスをどのように更新すれば損失が小さくなるのかを実験しよう。</p>
+      <div class="architecture-jump" role="group" aria-label="実験を選ぶ">
+        <button class="button secondary" type="button" data-opt-tab="a" aria-pressed="true" aria-controls="optimization-a">実験A　重みを探す</button>
+        <button class="button secondary" type="button" data-opt-tab="b" aria-pressed="false" aria-controls="optimization-b">実験B　重みとバイアスを調整する</button>
+        <button class="button secondary" type="button" data-opt-tab="c" aria-pressed="false" aria-controls="optimization-c">実験C　ネットワークを学習させる</button>
+      </div>
+    </header>
+    <p id="optimization-load-status" class="quest-load-status" role="status">実験を読み込んでいます。</p>
+    <section class="architecture-experiment" id="optimization-a" aria-labelledby="optimization-a-title" hidden>
+      <h2 id="optimization-a-title" tabindex="-1">実験A　損失が最も小さくなる重みを探す</h2>
+      <p>まず重みを動かして、実測値と予測値のずれが小さくなる場所を探そう。次に、勾配を使うとどちらに進むか確かめよう。</p>
+    </section>
+    <section class="architecture-experiment" id="optimization-b" aria-labelledby="optimization-b-title" hidden>
+      <h2 id="optimization-b-title" tabindex="-1">実験B　複数のパラメータを同時に調整する</h2>
+      <p>実験Aと同じデータで、重みとバイアスを調整しよう。等高線図では同じ損失の組み合わせを線で結んでいる。</p>
+    </section>
+    <section class="architecture-experiment" id="optimization-c" aria-labelledby="optimization-c-title" hidden>
+      <h2 id="optimization-c-title" tabindex="-1">実験C　ニューラルネットワークを学習させる</h2>
+      <p>実験Aでは重み1個、実験Bでは重みとバイアスの2個を調整した。ここでは <strong data-opt="parameter-count"></strong> 個のパラメータを、二値分類の損失（二値交差エントロピー）が小さくなるように同時に更新する。</p>
+      <section class="panel quest-section optimization-controls" aria-label="学習操作">
+        <p data-opt="conditions"></p>
+        <div class="segmented optimization-guide-modes" role="group" aria-label="学習の表示モード">
+          <button type="button" data-guide-mode="guided" aria-pressed="true">ガイドモード</button>
+          <button type="button" data-guide-mode="free" aria-pressed="false">自由観察モード</button>
+        </div>
+        <div class="optimization-c-toolbar">
+          <div class="quest-run-actions">
+            <button class="button primary" type="button" data-opt="advance">工程を進める</button>
+            <div data-opt="actions" class="quest-run-actions"></div>
+          </div>
+          <dl class="optimization-c-metrics">
+            <div data-guide-content="total-loss"><dt data-opt="loss-label">訓練データ全体の損失</dt><dd data-opt="loss"></dd></div>
+            <div><dt>更新回数</dt><dd data-opt="updates"></dd></div>
+          </dl>
+        </div>
+        <ol class="optimization-stages" data-opt="stages" aria-label="学習の4工程"></ol>
+        <div class="optimization-c-prompt">
+          <p data-opt="next" class="optimization-next"></p>
+          <p data-opt="hint"></p>
+          <button class="optimization-guide-jump" type="button" data-guide-jump>注目箇所へ移動</button>
+        </div>
+      </section>
+      <div class="optimization-grid">
+        <section class="panel quest-section optimization-figure optimization-c-network-panel" data-guide-region="network">
+          <h3>ネットワークの学習過程</h3>
+          <p>結合線で重み、ニューロンでバイアスを選べる。</p>
+          <div class="network-view optimization-network" data-opt="network" data-guide-content="network"></div>
+          <div class="optimization-c-network-foot">
+            <div class="optimization-c-legend" data-opt="network-legend" data-guide-content="network"></div>
+            <div class="optimization-c-loss-link" data-opt="loss-link" data-guide-content="network" hidden>
+              <strong>出力の予測と正解を比較</strong>
+              <span data-opt="loss-link-content"></span>
+            </div>
+            <div class="optimization-guide-note" data-guide-note="network"></div>
+          </div>
+        </section>
+        <section class="panel quest-section optimization-figure optimization-c-map-panel" data-guide-region="results">
+          <h3>分類結果</h3>
+          <p id="optimization-point-help">点をクリックして観察する。キーボードでは図にフォーカスして矢印キーで選べる。</p>
+          <div class="optimization-guide-plot" data-guide-content="results">
+            <canvas data-opt="map" tabindex="0" aria-label="観察データを選ぶ散布図" aria-describedby="optimization-point-help"></canvas>
+          </div>
+          <p class="optimization-guide-result-source" data-opt="map-source"></p>
+          <div class="optimization-class-key"><span>● 青クラス</span><span>● 橙クラス</span><span>◉ 選択中</span><span>⊙ 誤分類</span><span>背景は予測クラス</span></div>
+          <div class="optimization-guide-prediction" data-guide-region="prediction-loss" data-guide-content="prediction-loss results">
+            <div class="optimization-c-observed" data-opt="probabilities"></div>
+            <p class="optimization-guide-local-loss" data-opt="comparison-loss" aria-hidden="true"></p>
+          </div>
+          <div class="optimization-guide-note" data-guide-note="map"></div>
+        </section>
+      </div>
+      <div class="optimization-grid">
+        <section class="panel quest-section optimization-c-parameters-panel" data-guide-region="bars">
+          <h3>全パラメータの学習状況</h3>
+          <div class="segmented optimization-c-modes" role="group" aria-label="横棒グラフの表示内容">
+            <button type="button" data-opt-mode="value">現在値</button>
+            <button type="button" data-opt-mode="gradient">勾配</button>
+            <button type="button" data-opt-mode="change">更新量</button>
+          </div>
+          <p class="optimization-c-bar-context" data-opt="bar-context"></p>
+          <div class="optimization-guide-note" data-guide-note="bars"></div>
+          <div data-opt="bars" data-guide-content="bars"></div>
+        </section>
+        <section class="panel quest-section optimization-c-history-panel">
+          <h3>選択したパラメータ</h3>
+          <p><strong data-opt="parameter-name"></strong> <span data-opt="update-context"></span></p>
+          <dl class="optimization-c-change" data-opt="parameter-change" data-guide-content="parameter"></dl>
+          <p>更新後の値 ＝ 更新前の値 − 学習率 × 勾配（実験A・Bと同じ式）</p>
+          <h4>選択したパラメータの推移</h4>
+          <canvas class="optimization-learning-curve" data-opt="parameter-history" data-guide-content="parameter-history" role="img"></canvas>
+          <h4>訓練データ全体の損失の推移</h4>
+          <div class="optimization-guide-plot" data-guide-content="loss-history">
+            <canvas class="optimization-learning-curve" data-opt="history" role="img" aria-label="更新回数ごとの平均損失"></canvas>
+            <span class="optimization-guide-latest" data-opt="latest-loss" aria-hidden="true"></span>
+          </div>
+          <p>損失はすべてのパラメータの更新の結果として変化する。</p>
+        </section>
+      </div>
+      <details class="panel quest-section optimization-c-details" data-opt="details">
+        <summary>詳細な計算結果</summary>
+        <p data-opt="selection"></p>
+        <dl class="quest-calculation" data-opt="detail"></dl>
+      </details>
+    </section>
+    <section class="panel quest-section quest-explanation" id="optimization-summary" hidden>
+      <h2>パラメータの数が増えても、学習の基本原理は同じ</h2>
+      <dl>
+        <div><dt>実験Aの回帰モデル</dt><dd>重み1個を調整する。</dd></div>
+        <div><dt>実験Bの回帰モデル</dt><dd>重みとバイアスの2個を同時に調整する。</dd></div>
+        <div><dt>実験Cのニューラルネットワーク</dt><dd>各ニューロンの重みとバイアスを調整する。</dd></div>
+      </dl>
+      <p>いずれも予測結果から損失を計算し、その勾配を使って損失が小さくなるように繰り返し更新する。ニューラルネットワークでは、多数のパラメータに対する勾配を誤差逆伝播法で効率よく計算する。</p>
+      <h3>次の実験への問い</h3>
+      <p>勾配降下法を使えば、必ずうまく学習できるだろうか。一度の更新量、学習開始時の重み、ネットワークの深さを変えると、結果はどう変わるだろうか。</p>
+      <a class="button secondary quest-link-button" href="#neural-quest/training">LAB 04　学習条件と学習の安定性へ</a>
+    </section>
+  </main>
+  <template id="optimization-regression-template">
+    <section class="panel quest-section optimization-controls" aria-label="回帰モデルの操作">
+      <p data-opt="conditions"></p>
+      <div class="optimization-sliders">
+        <label>重み w <output data-opt="weight-value"></output><input type="range" step="any" data-opt="weight"></label>
+        <label data-opt="bias-label">バイアス b <output data-opt="bias-value"></output><input type="range" step="any" data-opt="bias"></label>
+      </div>
+      <div data-opt="actions" class="quest-run-actions"></div>
+      <dl class="quest-training-metrics optimization-metrics" data-opt="metrics"></dl>
+      <p data-opt="transition"></p>
+    </section>
+    <div class="optimization-grid">
+      <figure class="panel quest-section optimization-figure">
+        <h3>回帰モデル</h3>
+        <p data-opt="equation"></p>
+        <div data-opt="fit-plot"></div>
+        <figcaption class="optimization-fit-key"><span>● 実測値</span><span>○ 予測値</span><span>┄ 残差</span></figcaption>
+      </figure>
+      <figure class="panel quest-section optimization-figure">
+        <h3 data-opt="plot-title"></h3>
+        <p data-opt="plot-note"></p>
+        <div data-opt="loss-plot"></div>
+        <figcaption data-opt="legend"></figcaption>
+      </figure>
+    </div>
+  </template>
+  <template id="quest-training-template">
+      <section class="quest-observation" aria-labelledby="quest-observation-title">
+        <h2 id="quest-observation-title">3. 実験を開始し、学習の過程を観察する</h2>
+        <div id="quest-run-controls" class="panel quest-run-controls">
+          <div class="quest-run-actions">
+            <button id="quest-run-toggle" class="button primary" type="button">実験開始</button>
+            <button id="quest-run-reset" class="button secondary" type="button" disabled>リセット</button>
+            <p id="quest-run-status" class="tag" role="status">実験条件の設定中</p>
+          </div>
+          <progress id="quest-progress" value="0" aria-label="学習の進捗"></progress>
+          <dl class="quest-training-metrics">
+            <div><dt>エポック</dt><dd id="quest-epoch">—</dd></div>
+            <div><dt>学習データの損失</dt><dd id="quest-loss">—</dd></div>
+            <div><dt>全データの正解率</dt><dd id="quest-score">—</dd></div>
+          </dl>
+          <p>1エポックは学習データを一通り使うことです。一時停止すると、途中の重みや出力を確認できます。別の条件を選ぶと初期状態に戻ります。</p>
+          <p id="quest-run-error" class="error" role="alert" hidden></p>
+        </div>
+        <div class="quest-observation-grid">
+          <section class="panel quest-result" aria-labelledby="quest-result-title">
+            <header class="panel-heading">
+              <div><h2 id="quest-result-title">分類結果</h2><p id="quest-map-note" data-classification-note>実験を始めると、点の上にモデルの予測が表示されます。</p></div>
+            </header>
+            <div class="quest-map-body">
+              <canvas id="quest-map" role="img" aria-label="分類領域と決定境界、実際のデータを重ねた図"></canvas>
+              <div class="result-legend quest-map-legend">
+                <span><i class="quest-class-zero"></i>クラス0</span><span><i class="quest-class-one"></i>クラス1</span>
+                <span id="quest-boundary-key" data-classification-only hidden><i class="quest-boundary"></i>決定境界</span><span><i class="quest-probe-key"></i>観察点</span>
+              </div>
+            </div>
+          </section>
+          <section class="panel quest-network-panel" aria-labelledby="quest-network-title">
+            <header class="panel-heading">
+              <div><h2 id="quest-network-title">ネットワーク構造</h2><p>各マスはニューロンの出力図です。選ぶと下に計算の詳細が表示されます。</p></div>
+            </header>
+            <div id="quest-network" class="network-scroll"></div>
+            <div class="network-legend">
+              <span><i class="line-key positive"></i>正の重み</span>
+              <span><i class="line-key negative"></i>負の重み</span>
+              <span>線が太いほど重みの絶対値が大きい</span>
+            </div>
+          </section>
+        </div>
+        <figure id="quest-loss-panel" class="panel quest-loss-panel" hidden>
+          <figcaption class="panel-heading"><h2>学習データの損失の推移</h2></figcaption>
+          <canvas id="quest-loss-curve" role="img" aria-label="学習データの損失をエポックごとに記録した折れ線グラフ"></canvas>
+        </figure>
+        <section class="panel quest-detail" aria-labelledby="quest-detail-title">
+          <header class="panel-heading">
+            <div><h2 id="quest-detail-title">ニューロン詳細</h2><p id="quest-neuron-name"></p></div>
+            <span id="quest-neuron-function" class="tag"></span>
+          </header>
+          <div class="quest-detail-body">
+            <div>
+              <p id="quest-probe" class="quest-probe"></p>
+              <dl id="quest-calculation" class="quest-calculation"></dl>
+            </div>
+            <figure class="neuron-figure">
+              <figcaption>選択中の出力 <span class="axis-key">x1 →　x2 ↑</span></figcaption>
+              <canvas id="quest-neuron-map" role="img" aria-label="選択中のニューロンの出力ヒートマップ"></canvas>
+              <div id="quest-neuron-gradient" class="scale-gradient"></div>
+              <div id="quest-neuron-scale" class="scale-labels"></div>
+              <p class="quest-scale-note">色が表す値は、出力図の下の目盛りで確認できます。</p>
+            </figure>
+          </div>
+        </section>
+        <aside class="quest-hint" aria-labelledby="quest-hint-title">
+          <h2 id="quest-hint-title">観察のヒント</h2>
+          <p id="quest-hint"></p>
+        </aside>
+      </section>
+  </template>
+  <dialog id="course-transfer-dialog" aria-labelledby="course-transfer-title">
+    <div class="dialog-heading"><h2 id="course-transfer-title">自由実験へ引き継ぐ</h2></div>
+    <p id="course-transfer-description"></p>
+    <p>引き継ぎ先で開いている実験を置き換えます。必要に応じて、先にJSONで保存してください。</p>
+    <p id="course-transfer-error" class="error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="course-transfer-save" class="button secondary" type="button">引き継ぎ先の実験をJSONで保存</button>
+      <form method="dialog"><button class="button secondary" autofocus>キャンセル</button></form>
+      <button id="course-transfer-confirm" class="button primary" type="button">引き継いで開く</button>
+    </div>
+  </dialog>
+  <dialog id="experiment-glossary" aria-labelledby="glossary-heading">
+    <div class="dialog-heading"><h2 id="glossary-heading">実験で使う用語</h2>
+      <form method="dialog"><button class="button secondary" autofocus>閉じる</button></form>
+    </div>
+    <dl class="experiment-glossary">
+      <div><dt>重み</dt><dd>ニューロンに入る値に掛ける数です。</dd></div>
+      <div><dt>バイアス</dt><dd>重みを掛けて足し合わせた値に加える数です。</dd></div>
+      <div><dt>活性化関数</dt><dd>ニューロンが合計した値を出力に変換する規則です。</dd></div>
+      <div><dt>隠れ層</dt><dd>入力と最終出力の間で、値を変換するニューロンの層です。</dd></div>
+      <div><dt>学習率</dt><dd>1回の更新で重みやバイアスをどの程度変えるかを調整します。</dd></div>
+      <div><dt>バッチサイズ</dt><dd>1回の更新に使う学習データの件数です。</dd></div>
+      <div><dt>エポック</dt><dd>学習データを一巡すると1エポックです。</dd></div>
+      <div><dt>損失</dt><dd>予測と正解の食い違いを表す、学習のための数値です。</dd></div>
+      <div><dt>正解率</dt><dd>評価した全件のうち、クラスを正しく予測した割合です。</dd></div>
+      <div><dt>学習データ</dt><dd>重みやバイアスの調整に使うデータです。</dd></div>
+      <div><dt>テストデータ</dt><dd>学習から取り分けて、未知の点への予測性能を調べるデータです。</dd></div>
+      <div><dt>乱数シード</dt><dd>データ生成・分割・初期化・学習順を、同じ条件で再現するための数です。</dd></div>
+      <div><dt>パラメータ数</dt><dd>学習で調整する重みとバイアスの総数です。</dd></div>
+    </dl>
+  </dialog>
+  <dialog id="json-dialog" aria-labelledby="json-title">
+    <div class="dialog-heading"><h2 id="json-title">実験条件の保存・復元</h2><button id="json-close" class="button icon" type="button" aria-label="閉じる">×</button></div>
+    <p>現在の条件をJSONで保存できます。復元するには、保存したJSONを貼り付けてください。</p>
+    <textarea id="json-text" aria-label="実験条件のJSON" spellcheck="false"></textarea>
+    <p id="json-error" class="error" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button id="json-download" class="button secondary" type="button">現在の条件をダウンロード</button>
+      <button id="json-restore" class="button primary" type="button">入力した条件を復元</button>
+    </div>
+  </dialog>
+  <div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+.network-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 14px;
+}
+.network-steps .button {
+  display: grid;
+  justify-items: start;
+  gap: 3px;
+  flex: 1 1 150px;
+  padding: 8px 10px;
+  line-height: 1.35;
+  text-align: start;
+  white-space: normal;
+}
+.network-steps span { color: var(--course-muted); font-size: 12px; }
+.network-steps [aria-current="step"], .network-modes [aria-pressed="true"] {
+  border-color: var(--accent);
+  background: #eee8fb;
+  color: var(--accent-dark);
+}
+.network-lab {
+  --network-map: clamp(98px, 11vw, 128px);
+  --network-accent: #6944b1;
+  padding: clamp(10px, 2vw, 20px);
+}
+.network-lesson { margin-bottom: 12px; }
+.network-lesson p { max-width: 75ch; margin-top: 5px; }
+.network-lesson [data-network-question] { font-weight: 700; }
+.network-lesson [data-network-observe], .network-actions p, .network-point-controls, .network-legends {
+  color: var(--course-muted);
+  font-size: 13px;
+}
+.network-concept, .network-prediction, .network-reflection {
+  max-width: 78ch;
+  margin-block: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #fff;
+}
+.network-concept { background: #f7f5fb; }
+.network-concept h3, .network-reflection h3 { margin: 0 0 5px; font-size: 15px; }
+.network-concept p, .network-reflection p { margin: 0; }
+.network-prediction label, .network-reflection label { display: grid; gap: 5px; margin-block: 8px; }
+.network-prediction textarea, .network-reflection textarea { width: 100%; max-width: 100%; }
+.network-prediction .field-note { margin-block: 5px 8px; font-size: 12px; }
+.network-workspace[hidden], .network-prediction[hidden] { display: none; }
+.network-reflection { border-style: dashed; }
+.network-modes, .network-actions, .network-point-controls, .network-legends, .network-lesson-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 12px;
+}
+.network-modes[hidden], .network-lesson-footer details[hidden] { display: none; }
+.network-modes { margin-bottom: 8px; }
+.network-actions { margin-bottom: 10px; }
+.network-actions p { flex: 1 1 300px; }
+.network-point-controls { padding: 8px; background: #f5f2fa; border-radius: 7px; }
+.network-point-controls label { display: inline-flex; align-items: center; gap: 4px; }
+.network-point-controls input { width: 4.6rem; min-width: 0; }
+.network-graph {
+  display: grid;
+  grid-template-columns: minmax(65px, .5fr) minmax(0, 3fr) minmax(0, 1.55fr);
+  gap: clamp(12px, 4vw, 55px);
+  align-items: center;
+  position: relative;
+  margin-block: 14px;
+}
+.network-graph h3 { margin-bottom: 6px; font-size: 15px; }
+.network-graph h3 span { font-size: 12px; font-weight: 550; color: var(--course-muted); }
+.network-inputs, .network-hidden, .network-output { z-index: 1; min-width: 0; }
+.network-inputs { display: grid; gap: 42px; text-align: center; }
+.network-inputs h3 { margin-bottom: -30px; }
+.network-input, .network-neuron, .network-output {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.network-input { display: grid; gap: 2px; padding: 8px 4px; font-size: 13px; }
+.network-input output, .network-values output, .network-output output { font-variant-numeric: tabular-nums; }
+.network-neuron { margin-bottom: 6px; padding: 7px 8px; }
+.network-neuron:last-child { margin-bottom: 0; }
+.network-neuron h4 { margin: 0 0 4px; font-size: 14px; }
+.network-neuron h4 small { margin-left: 4px; font-weight: 550; color: var(--course-muted); }
+.network-neuron h4 button {
+  padding: 2px 6px;
+  background: #f6f2fb;
+  color: var(--accent-dark);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.network-neuron h4 button[aria-pressed="true"] { border-color: var(--network-accent); }
+.network-neuron-body {
+  display: grid;
+  grid-template-columns: minmax(0, var(--network-map)) minmax(0, 1fr);
+  gap: 7px 10px;
+  align-items: start;
+}
+.network-plane {
+  width: min(100%, var(--network-map));
+  aspect-ratio: 1;
+  position: relative;
+}
+.network-plane canvas, .network-goal canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px solid #cfc8de;
+  border-radius: 4px;
+}
+.network-plane canvas { cursor: crosshair; touch-action: none; }
+.network-marker {
+  position: absolute;
+  pointer-events: none;
+  width: 10px;
+  height: 10px;
+  transform: translate(-50%, -50%);
+  border: 2px solid #241643;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+.network-values, .network-output {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.network-values p { margin-bottom: 4px; }
+.network-values [data-network-formula], .network-output [data-network-output-formula] {
+  color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
+}
+.network-slider { display: block; margin-block: 4px; font-size: 12px; }
+.network-slider input { display: block; width: 100%; accent-color: var(--network-accent); }
+.network-slider output { color: var(--accent-dark); font-weight: 700; }
+.network-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.network-wires path { fill: none; stroke: #796a91; stroke-width: var(--network-wire-width, 1.5); opacity: .72; }
+.network-wires path.is-zero { stroke-dasharray: 3 4; opacity: .35; }
+.network-wires path.is-network-active { stroke: var(--network-accent); stroke-width: 3.2; opacity: 1; }
+.network-neuron.is-network-active, .network-output.is-network-active { box-shadow: inset 0 0 0 2px var(--network-accent); }
+.network-output { margin: 0; padding: 8px; }
+.network-output figcaption { margin-top: 4px; font-weight: 700; }
+.network-output > p { margin-top: 5px; }
+.network-output .course-details { padding: 5px 0 0; }
+.network-legends { font-size: 12px; }
+.network-legends span { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.network-legends .dot-key { display: inline-block; background: #aeccf2; }
+.network-legends .dot-key.class-one { background: #f8c199; }
+.network-scale { width: 40px; height: 9px; border: 1px solid #d9d6e2; background: linear-gradient(90deg, #f8fafb, #319989); }
+.network-muted-wire { width: 20px; border-top: 1px dashed #796a91; }
+.network-goal {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  border-top: 1px solid var(--border);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+.network-goal[hidden], .network-goal canvas[hidden] { display: none; }
+.network-goal p { font-size: inherit; }
+.network-goal canvas { width: min(100%, var(--network-map)); }
+.network-goal label, .network-goal select { min-width: 0; max-width: 100%; }
+.network-goal .button { white-space: normal; text-align: start; }
+.network-lesson-footer { justify-content: space-between; margin-top: 10px; }
+.network-summary-flow { display: flex; flex-wrap: wrap; gap: 7px 20px; padding: 0; margin-block: 10px; list-style: none; }
+.network-summary-flow li + li::before { content: '→'; margin-right: 9px; color: var(--accent-dark); }
+
+@media (min-width: 900px) {
+  .network-hidden { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 34px; }
+  .network-hidden h3 { grid-column: 1 / -1; margin-bottom: 2px; }
+  .network-neuron { margin-bottom: 0; }
+  .network-neuron-body { grid-template-columns: minmax(0, var(--network-map)) minmax(0, 1fr); gap: 6px; }
+}
+@media (max-width: 745px) {
+  .network-neuron-body { grid-template-columns: minmax(0, 1fr); }
+  .network-graph { grid-template-columns: minmax(46px, .45fr) minmax(0, 1.6fr) minmax(0, 1.3fr); gap: 14px; }
+  .network-lab { --network-map: clamp(74px, 24vw, 122px); }
+}
+@media (max-width: 480px) {
+  .network-graph { grid-template-columns: 36px minmax(0, 1.35fr) minmax(0, 1fr); gap: 9px; }
+  .network-graph h3 { font-size: 12px; }
+  .network-neuron, .network-output { padding: 5px; }
+  .network-values, .network-output { font-size: 11px; }
+  .network-neuron h4 { font-size: 12px; }
+  .network-steps .button { flex-basis: 125px; }
+}

@@ -1,0 +1,59 @@
+#quest-training [aria-pressed="true"] { background: #eee7ff; border-color: var(--accent); color: var(--accent-dark); }
+#quest-training [aria-pressed="true"]:disabled { opacity: 1; }
+#quest-training summary { cursor: pointer; font-weight: 700; }
+#quest-training h3 { font-size: 17px; margin: 0; }
+#quest-training .quest-hero { padding: 16px 22px; }
+#quest-training .architecture-experiment { margin-top: 16px; }
+#quest-training .quest-section { padding: 14px 18px; margin-top: 10px; }
+#quest-training .tr-conditions select { width: auto; }
+#quest-training .tr-predict [aria-pressed="false"]:disabled { opacity: .72; }
+.tr-chart canvas { height: 180px; }
+.tr-card:has(select) { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.tr-card:has(select) > :is(canvas,.tr-stats,.tr-progress) { grid-column: 1 / -1; }
+.tr-card:has(select) .tr-setting { margin-top: 0; }
+.tr-card:has(select) h3 { padding-right: 10px; flex-wrap: wrap; }
+.tr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px; }
+.tr-conditions .tr-row, .tr-actions, .tr-predict { margin-top: 10px; }
+.tr-conditions label { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.tr-conditions input { accent-color: var(--accent); width: min(170px, 35vw); }
+.tr-predict .button, .tr-conditions .button { font-size: 13px; padding: 5px 10px; min-height: 32px; }
+.tr-status, .tr-progress, .tr-legend { color: var(--muted); font-size: 13px; }
+.tr-models { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-top: 14px; }
+.tr-card { min-width: 0; padding: 13px; border-top: 4px solid var(--series); }
+.tr-card h3 { color: var(--series); display: flex; align-items: center; justify-content: space-between; }
+.tr-card small { font-size: 13px; }
+.tr-card canvas, .tr-chart canvas { display: block; width: 100%; }
+.tr-setting { margin-top: 5px; font-weight: 650; }
+.tr-setting select { width: auto; padding: 3px 10px; }
+.tr-stats { display: flex; justify-content: space-around; text-align: center; font-size: 13px; color: var(--muted); }
+.tr-stats b { display: block; color: var(--ink); font-size: clamp(16px,1.5vw,20px); }
+.tr-progress { text-align: center; margin-top: 5px; }
+.tr-card .quest-structure-thumbnail { margin: auto; width: 100%; }
+.tr-card .quest-structure-thumbnail svg { height: 105px; }
+.tr-flow-key { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; font-size: 13px; font-weight: 700; }
+.tr-flow-key span { padding: 2px 7px; border-radius: 6px; }
+.tr-forward { color: #067d9c; }
+.tr-back { color: #a22254; }
+.tr-gradient { margin-top: 10px; padding-top: 8px; border-top: 1px solid #ded8ea; font-size: 13px; }
+.tr-layer { display: grid; grid-template-columns: 44px 1fr 70px; align-items: center; gap: 6px; font-size: 12px; line-height: 1.8; }
+.tr-layer > span:last-child { text-align: right; }
+.tr-scale { display: flex; justify-content: space-between; color: var(--muted); }
+.tr-bars .tr-layer > div { height: 10px; background: repeating-linear-gradient(90deg,#ddd7ec 0 1px,#f5f3f9 1px 10%); }
+.tr-bars i { display: block; height: 100%; background: var(--series); }
+.tr-message { color: #a2342e; font-weight: 700; }
+.tr-chart > .tr-row { justify-content: space-between; }
+#training-workspace { font-variant-numeric: tabular-nums; }
+#training-workspace table { width: 100%; border-collapse: collapse; font-size: 14px; white-space: nowrap; }
+#training-workspace :is(td,th) { padding: 5px 9px; border-bottom: 1px solid #ded8ea; text-align: center; }
+#training-workspace th { background: #f8f6fc; }
+.tr-results, .tr-records { overflow: auto; }
+.tr-dots, .tr-records { max-height: 270px; overflow: auto; margin: 12px 0; }
+.tr-axis, .tr-dot { margin: 0 20px 0 124px; font-size: 12px; }
+.tr-axis { display: flex; justify-content: space-between; }
+.tr-dot { height: 22px; position: relative; background: linear-gradient(transparent 48%, #ddd7ec 48% 52%, transparent 52%); }
+.tr-dot span { position: absolute; left: -120px; }
+.tr-dot i { position: absolute; top: 5px; width: 11px; height: 11px; border-radius: 50%; transform: translateX(-50%); }
+@media (max-width: 770px) {
+  .tr-models { grid-template-columns: minmax(0,1fr); }
+  .tr-conditions label { flex-wrap: wrap; }
+}

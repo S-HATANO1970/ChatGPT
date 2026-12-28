@@ -1,0 +1,177 @@
+.quick-course {
+  --course-ink: #25203b;
+  --course-muted: #5f5874;
+  --course-blue: var(--class-zero);
+  --course-orange: var(--class-one);
+  max-width: 1110px;
+}
+
+.course-intro {
+  padding: clamp(22px, 4vw, 48px);
+  border: 1px solid #e5dcf4;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 100% 0%, #fde9dd, transparent 53%),
+    linear-gradient(135deg, #eee8fb, #faf8ff);
+}
+
+.course-intro h1 { max-width: 790px; }
+.course-intro > p:not(.course-kicker), .course-lesson-heading > p { max-width: 680px; color: var(--course-muted); }
+.course-intro > p:not(.course-kicker) { margin-top: 10px; }
+.course-kicker, .course-position { color: var(--accent-dark); font-size: 12px; font-weight: 750; margin-bottom: 7px; }
+.course-position span { color: var(--course-muted); font-weight: 550; margin-left: 8px; }
+
+.course-start, .course-action-row, .course-choices, .course-summary-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.course-start { margin-top: 18px; }
+.course-start span, .course-action-row > span { font-size: 12px; color: var(--course-muted); }
+.course-start .button, .course-footer .button, .course-action-row .primary { padding-inline: 14px; min-height: 38px; }
+.course-section-heading { margin: 20px 0 9px; font-size: 17px; }
+
+.course-topics, .course-summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.course-topics { margin: 0; padding: 0; list-style: none; }
+.course-topic {
+  width: 100%;
+  min-height: 85px;
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  color: var(--course-ink);
+}
+.course-topic:hover { border-color: #b7a2df; background: #fbf8ff; }
+.course-topic-number {
+  display: grid; place-items: center; width: 34px; height: 34px;
+  border-radius: 10px; background: #eee7fa; color: var(--accent-dark); font-weight: 750;
+}
+.course-topic-goal, .course-topic-time { color: var(--course-muted); font-size: 12px; }
+.course-topic-goal { display: block; margin-top: 3px; }
+
+.course-lesson-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 12px; }
+.course-lesson-heading { margin-bottom: 13px; }
+.course-lesson-heading > p { margin-top: 6px; }
+.course-question { display: flex; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 9px; }
+.course-question h2 { font-size: clamp(15px, 2vw, 20px); }
+.course-question .button { flex-shrink: 0; }
+
+.course-side-by-side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: 12px; }
+.course-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.course-chart canvas, .course-curve canvas { display: block; width: 100%; }
+.course-chart > canvas { margin-top: 2px; }
+.course-chart { min-width: 0; padding: 8px 12px 10px; }
+.course-chart figcaption, .course-card-heading {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; padding: 4px 4px 0;
+}
+.course-chart figcaption output, .course-card-result { font-size: 13px; color: var(--accent-dark); font-weight: 650; }
+.course-card-heading h3, .course-controls h3 { margin: 0; font-size: 16px; }
+.course-card-heading p, .course-note { font-size: 12px; color: var(--course-muted); }
+.course-note { margin: 6px 0; }
+.course-card-result { display: flex; justify-content: space-between; gap: 5px 12px; flex-wrap: wrap; padding: 7px 4px 2px; }
+.course-legend {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 5px 12px; padding: 5px 4px;
+  color: var(--course-muted); font-size: 11px;
+}
+.course-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.course-blue { background: var(--course-blue); }
+.course-orange { background: var(--course-orange); }
+.course-controls { padding: 13px 15px; }
+.course-controls > h3 + p { color: var(--course-muted); font-size: 13px; margin-top: 5px; }
+.course-slider { display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; margin-top: 12px; }
+.course-slider output { min-width: 42px; text-align: right; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.course-slider input { grid-column: 1 / -1; width: 100%; margin: 0; accent-color: var(--accent); min-height: 24px; }
+.course-metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: 12px 0 0; }
+.course-metrics div { min-width: 0; padding: 9px; border-radius: 8px; background: #f5f0fc; }
+.course-metrics dt { font-size: 12px; color: var(--course-muted); }
+.course-metrics dd { margin: 2px 0 0; color: var(--accent-dark); font-weight: 750; font-variant-numeric: tabular-nums; }
+
+.course-steps { margin-bottom: 9px; flex-wrap: wrap; }
+.course-steps button { min-height: 32px; }
+.neuron-stage-heading { font-size: 15px; margin: 0 0 9px; }
+.neuron-stage-actions { display: flex; justify-content: flex-end; margin-bottom: 8px; }
+.neuron-weight-diagram { display: block; width: 100%; max-height: 95px; }
+.neuron-weight-diagram path { stroke: #8b7ca1; fill: none; }
+.neuron-weight-diagram circle { fill: #407c97; }
+.neuron-weight-diagram .weight-output-node { fill: #b6502c; }
+.neuron-weight-diagram text { fill: var(--course-ink); font-size: 12px; }
+.neuron-formula {
+  display: block; margin-block: 7px; padding: 7px 9px; border-radius: 7px;
+  background: #f5f0fc; color: var(--accent-dark); font-size: 14px; font-weight: 680; overflow-wrap: anywhere;
+}
+.neuron-transform-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 12px; align-items: start; }
+.neuron-transform-grid h3, .neuron-sum-layout h3 { margin-bottom: 7px; }
+.neuron-activation-graph { display: block; width: 100%; max-height: 220px; margin-top: 5px; }
+.neuron-activation-graph text { font-size: 9px; fill: var(--course-muted); }
+.graph-area { fill: #faf8fd; stroke: #e2daed; }
+.graph-axis { fill: none; stroke: #b1a8bf; }
+.graph-curve { fill: none; stroke: var(--accent); stroke-width: 2.1; }
+.graph-marker { fill: var(--course-orange); stroke: white; stroke-width: 1.3; }
+.neuron-map-pair, .neuron-tile-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+.neuron-map-pair figure, .neuron-tile {
+  min-width: 0; padding: 5px; border: 1px solid #e5deee; border-radius: 7px; background: #faf8ff;
+}
+.neuron-map-pair figcaption { font-size: 11px; font-weight: 700; margin-bottom: 3px; }
+.neuron-map-pair .is-selected, .neuron-tile.is-selected { border-color: #7856be; background: #f0eafb; }
+.neuron-tile { cursor: pointer; }
+.neuron-tile-grid { max-width: 355px; }
+.neuron-tile span { display: flex; align-items: center; gap: 4px; margin-bottom: 3px; }
+.neuron-tile input, .neuron-sum-result input[type="checkbox"] { accent-color: var(--accent); }
+.neuron-map-pair canvas, .neuron-tile canvas, .neuron-sum-figure canvas { display: block; width: 100%; border-radius: 4px; }
+.neuron-sum-figure { max-width: 330px; margin-inline: auto; }
+.neuron-value-legend { margin-top: 6px; }
+.neuron-sum-result canvas[data-sum-map] { display: block; width: 100%; }
+.neuron-sum-result { padding-inline: 12px; }
+.course-combine-cutoff { max-width: 350px; margin: 0 0 9px; }
+.course-network .compact-network-hidden circle.is-excluded { fill: #fff; stroke: #765abd; }
+.course-network .compact-network-node-label { font-weight: 700; }
+.course-action-row { margin-bottom: 7px; }
+.course-network { width: 100%; margin-bottom: 3px; }
+.course-progress-table { margin-top: 8px; }
+.course-curve { margin-top: 10px; padding: 9px 11px; }
+.course-curve figcaption { font-weight: 720; }
+.course-curve canvas { height: 180px; }
+.course-series-train { border-color: var(--course-blue); }
+.course-series-test { border-color: var(--course-orange); border-top-style: dashed; }
+.course-loading { padding: 14px 17px; color: var(--course-muted); }
+
+.course-reflection { margin-top: 13px; }
+.course-transfer-actions:has(button:not([hidden])) { margin-top: 8px; }
+.course-observation { padding: 8px 12px; border-left: 3px solid #a98acd; background: #f0eafb; border-radius: 0 8px 8px 0; }
+.course-observation h2 { font-size: 13px; margin-bottom: 3px; }
+.course-observation p, .course-details p { font-size: 13px; color: var(--course-muted); }
+.course-details { padding: 9px 12px; margin-top: 7px; }
+.course-details summary { cursor: pointer; color: var(--accent-dark); font-weight: 690; }
+.course-details p { margin-top: 7px; }
+.course-choices { margin-top: 8px; }
+.course-choices [aria-pressed="true"] { background: #eee7fa; border-color: #b7a2df; }
+.course-details .course-feedback { color: var(--course-ink); }
+.course-navigation { margin-top: 14px; }
+.course-next-note { margin-bottom: 8px; color: var(--course-muted); font-size: 12px; }
+.course-footer {
+  display: flex; justify-content: space-between; gap: 10px 16px;
+  align-items: center;
+}
+.course-summary-grid { margin: 12px 0; }
+.course-summary-card { padding: 13px 15px; }
+.course-summary-card h2 { font-size: 16px; margin-bottom: 4px; }
+.course-summary-card p { font-size: 13px; color: var(--course-muted); }
+
+@media (max-width: 720px) {
+  .course-side-by-side, .course-pair, .course-topics, .course-summary-grid { grid-template-columns: minmax(0, 1fr); }
+  .course-side-by-side .course-controls { order: -1; }
+  .neuron-transform-grid { grid-template-columns: minmax(0, 1fr); }
+  .neuron-sum-layout .neuron-sum-result { order: 0; }
+  .neuron-tile-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: none; }
+  .course-chart canvas { max-width: 540px; margin-inline: auto; }
+  .course-question { flex-wrap: wrap; }
+}
+
+@media (max-width: 470px) {
+  .course-lesson-nav select { max-width: min(64vw, 225px); }
+  .course-topic { grid-template-columns: 29px minmax(0, 1fr) auto; padding: 10px; gap: 7px; }
+  .course-topic-number { width: 29px; height: 29px; }
+}

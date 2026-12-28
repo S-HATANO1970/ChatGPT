@@ -1,0 +1,62 @@
+#quest-generalization .quest-hero { padding: 16px 22px; }
+#quest-generalization .architecture-experiment { margin-top: 16px; }
+#quest-generalization .quest-section { padding: 14px 18px; margin-top: 12px; }
+#quest-generalization h3 { font-size: 16px; margin: 0; }
+#quest-generalization [aria-pressed=true] { background: #eee7ff; border-color: var(--accent); color: var(--accent-dark); opacity: 1; }
+#quest-generalization .tr-predict button:disabled:not([aria-pressed=true]) { opacity: .72; }
+#quest-generalization :is(summary,label) { font-weight: 650; cursor: pointer; }
+#quest-generalization select { width: auto; }
+#quest-generalization input { accent-color: var(--accent); }
+#quest-generalization .quest-section > .button { margin-top: 9px; }
+#generalization-workspace { font-variant-numeric: tabular-nums; }
+#generalization-workspace .tr-chart canvas { height: 156px; }
+#generalization-workspace .ge-focus canvas { cursor: crosshair; }
+.ge-switch { margin-top: 12px; }
+.ge-live,.ge-position { margin-inline-start: auto; color: var(--accent-dark); }
+.ge-two,.ge-analysis { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.ge-analysis { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); }
+.ge-wide { grid-template-columns: 1fr; }
+.ge-caption,.ge-note { color: var(--muted); font-size: 13px; }
+.ge-caption:not(:empty) { margin: 4px 0; }
+.ge-score { display: flex; gap: 6px; justify-content: space-between; flex-wrap: wrap; padding: 4px 6px; align-items: center; }
+.ge-score + .ge-score { border-top: 1px solid var(--border); }
+.ge-score b { font-size: 16px; }
+.ge-train { color: #7046bc; }
+.ge-validation { color: #087561; }
+.ge-focus input { width: 100%; margin: 6px 0 10px; }
+.ge-paused .ge-focus,.ge-final:has(.ge-report:not([hidden])) { border-color: var(--accent); box-shadow: 0 0 0 2px #694cbc21; }
+.ge-region { display: grid; grid-template-columns: auto 1fr 60px; gap: 8px; align-items: center; margin-top: 5px; }
+.ge-region > div { background: #eeebf4; height: 12px; border-radius: 3px; overflow: hidden; }
+.ge-region i { display: block; background: #087561; height: 100%; }
+.ge-region strong { text-align: right; }
+.ge-columns { display: flex; position: relative; margin: 28px 0 25px 40px; height: 118px; border-bottom: 1px solid var(--border); background: linear-gradient(var(--border) 1px, transparent 1px) 0 0 / 100% 50%; }
+.ge-axis { position: absolute; inset: -8px 100% -9px auto; display: flex; flex-direction: column; justify-content: space-between; font-size: 11px; color: var(--muted); padding-right: 4px; }
+.ge-column { flex: 1; display: flex; justify-content: center; position: relative; align-items: end; gap: 6px; }
+.ge-column div { width: 36%; max-width: 46px; display: flex; justify-content: center; border-radius: 3px 3px 0 0; }
+.ge-column span { transform: translateY(-18px); font-size: 11px; font-weight: 650; }
+.ge-column b { position: absolute; bottom: -22px; font-size: 12px; }
+.ge-editor { min-width: 0; border: 0; padding: 4px 0; margin: 8px 0; display: grid; grid-template-columns: minmax(0,1fr) 250px; align-items: center; gap: 6px; }
+.ge-editor legend { font-weight: 700; }
+.ge-editor .quest-structure-thumbnail { grid-column: 2; grid-row: 1 / 3; }
+.ge-editor input { vertical-align: middle; }
+.ge-preview,.ge-report { margin-top: 12px; }
+.ge-preview { display: block; max-width: 510px; margin-inline: auto; }
+.ge-table { overflow: auto; margin: 10px 0; }
+.ge-table table { border-collapse: collapse; width: 100%; }
+.ge-table :is(th,td) { text-align: center; padding: 6px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ge-table td:nth-child(2) { white-space: normal; min-width: 200px; }
+.ge-table th { background: #f7f5fc; }
+.ge-summary { padding: 12px; }
+.ge-summary h3 + p { margin-bottom: 15px; }
+@media (max-width: 1020px) {
+  .ge-analysis { grid-template-columns: 1fr; }
+  .ge-editor { grid-template-columns: 1fr; }
+  .ge-editor .quest-structure-thumbnail { grid-area: auto; }
+}
+@media (max-width: 770px) {
+  .ge-two { grid-template-columns: 1fr; }
+  .ge-live,.ge-position { margin-inline-start: 0; }
+  .ge-columns { margin-left: 32px; }
+  .ge-column div { width: 42%; }
+  .ge-column span { font-size: 10px; }
+}
