@@ -909,6 +909,7 @@ lavaan::modindices(fit, sort.=TRUE, maximum.number=20)${p.compare===null?'':'\nr
     if(state.method==='efa'){
       c.target='';
       c.factor_mode??='auto';
+      c.rotation??='promax';
       c.factors??=1;
       c.predictors=c.predictors.filter(n=>numeric.some(v=>v.name===n));
       c.factors=Math.min(c.factors,Math.max(1,efaLimit(c.predictors.length)));
@@ -1082,6 +1083,7 @@ lavaan::modindices(fit, sort.=TRUE, maximum.number=20)${p.compare===null?'':'\nr
         const limit=efaLimit(c.predictors.length);
         fields+=field('因子数','factor_mode',[['auto','自動（平行分析）'],['manual','手動']],c.factor_mode);
         if(c.factor_mode==='manual'&&limit>0)fields+=numericField('抽出する因子数（1〜'+limit+'）','factors',c.factors,1,limit);
+        fields+=field('回転法（2因子以上）','rotation',[['promax','Promax（斜交回転）'],['varimax','Varimax（直交回転）']],c.rotation);
       }
     }
     if(method==='ols'){
@@ -1232,7 +1234,7 @@ lavaan::modindices(fit, sort.=TRUE, maximum.number=20)${p.compare===null?'':'\nr
     else if(c.method==='pca')parts.push('対象：'+c.predictors.join('、'),'標準化あり');
     else if(c.method==='sem')parts.push('推定法：'+(c.estimator==='auto'||!c.estimator?(c.semOrdinal?.length?'DWLS':'ML'):c.estimator.toUpperCase()),...semFactors(c).map(f=>f+'：'+c.predictors.filter((_,i)=>c.assignments[i]===f).join('、')),...c.paths.map(semLabel),...Object.entries(c.loadings).map(([n,v])=>n+' の負荷量：'+v),...(c.compare===null?[]:['比較で除外：'+semLabel(c.paths[c.compare])]),'反復：'+c.bootstrap);
     else if(c.method==='cfa')parts.push(...Array.from(new Set(c.assignments),f=>f+'：'+c.predictors.filter((_,i)=>c.assignments[i]===f).join('、')),...(new Set(c.assignments).size>1?[c.correlated?'因子間相関あり':'直交']:[]));
-    else if(c.method==='efa')parts.push('対象：'+c.predictors.join('、'),'因子数：'+(c.factor_mode==='auto'?'自動':c.factors+'（手動）'));
+    else if(c.method==='efa')parts.push('対象：'+c.predictors.join('、'),'因子数：'+(c.factor_mode==='auto'?'自動':c.factors+'（手動）'),'回転法（2因子以上）：'+(c.rotation==='varimax'?'Varimax':'Promax'));
     else if(c.method==='correlation')parts.push('対象：'+c.predictors.join('、'),'種類：'+(matrixLabels[c.correlation_type]??c.correlation_type),'統御変数：'+(c.controls.join('、')||'なし'));
     else if(c.method==='paired'&&c.paired_test!=='wilcoxon')parts.push(pairedLabels[c.paired_test],[c.target,...c.predictors].join('、'),...(c.paired_test==='friedman'&&c.posthoc?['ペア別符号検定・Holm補正']:[]));
     else if(c.method==='paired')parts.push('第1変数：'+c.target,'第2変数：'+c.predictors[0],'Wilcoxon符号付順位検定','差の丸め：'+(c.difference_decimals===''?'なし':c.difference_decimals+'桁'));
@@ -1806,7 +1808,7 @@ plt.show()${newFrame?'\n'+newFrame+'# 全件で再学習して予測\nprint(eval
 
 # DataWorksで抽出された因子数を指定。収束・回転の既定値はライブラリに従います。
 fit = Factor(data[items], n_factor=${count}, method="pa").fit()
-${count>1?'fit.rotate("promax")\nprint(fit.rotation_matrix.T @ fit.rotation_matrix)  # 因子間相関\n':''}print(pd.DataFrame(fit.loadings, index=items))
+${count>1?p.rotation==='varimax'?'fit.rotate("varimax")\n':'fit.rotate("promax")\nprint(fit.rotation_matrix.T @ fit.rotation_matrix)  # 因子間相関\n':''}print(pd.DataFrame(fit.loadings, index=items))
 print(pd.Series(fit.communality, index=items, name="共通性"))`:
           'print("DataWorksでは因子を抽出していません。因子数を見直してください。")';
       case 'descriptive':
@@ -2091,11 +2093,11 @@ result <- fa(
   x,
   nfactors = ${count},
   fm = "pa",
-  rotate = "${count>1?'promax':'none'}",
+  rotate = "${count>1?(p.rotation??'promax'):'none'}",
   scores = "none"
 )
 print(result$loadings, cutoff = 0)
-${count>1?'print(result$Phi)\n':''}print(result$communality)`:
+${count>1&&p.rotation!=='varimax'?'print(result$Phi)\n':''}print(result$communality)`:
           'print("DataWorkssでは因子を抽出していません。因子数を見直してください。")';
       case 'descriptive':
         if(p.categorical)return `counts <- table(data[[${q(p.target)}]])
@@ -2411,7 +2413,7 @@ summary(fit, standardized=TRUE, fit.measures=TRUE)${ordinal.length?'\n# 補正�
         reliability:['reliability_analyzer','ReliabilityAnalyzer','','method='+q(matrix)+', reverse='+q(p.reverse??[])+', agreement='+q(!!p.agreement)],
         correlation:['scale_matrix_analyzer','ScaleMatrixAnalyzer','','method='+q(matrix)],
         pca:['pca_analyzer','PCAAnalyzer','','matrix_method='+q(matrix)],
-        efa:['factor_analyzer','FactorAnalyzer','','matrix_method='+q(matrix)+', mode='+q(p.factor_mode)+', factors='+q(p.factors)]
+        efa:['factor_analyzer','FactorAnalyzer','','matrix_method='+q(matrix)+', mode='+q(p.factor_mode)+', factors='+q(p.factors)+', rotation='+q(p.rotation??'promax')]
       }[method];
       return `# DataWorks の python フォルダをモジュール検索パスに追加
 import sys
@@ -2451,7 +2453,7 @@ print(sweep(e$vectors,2,sqrt(pmax(e$values,0)),"*"))`;
     if(method==='efa')return base+`set.seed(42)
 ref <- replicate(200,eigen(getR(as.data.frame(lapply(x,sample),check.names=FALSE)),symmetric=TRUE)$values)
 print(apply(ref,1,quantile,0.95))
-${count?'print(psych::fa(R,nfactors='+count+',fm="pa",rotate="'+(count>1?'promax':'none')+'",n.obs=nrow(x)))':'# 抽出なし'}`;
+${count?'print(psych::fa(R,nfactors='+count+',fm="pa",rotate="'+(count>1?(p.rotation??'promax'):'none')+'",n.obs=nrow(x)))':'# 抽出なし'}`;
     return base+`# install.packages("psych")
 print(psych::alpha(x,check.keys=FALSE))
 print(psych::alpha(R,n.obs=nrow(x),check.keys=FALSE)$total)

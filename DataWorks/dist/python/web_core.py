@@ -2405,7 +2405,8 @@ def _analyze_efa(data, schema, config):
     analyzer = FactorAnalyzer(dataset)
     matrix_method = config.get('matrix_method','pearson')
     ordinal = _matrix_settings(schema,names,matrix_method,result)
-    analysis = analyzer.analyze(mode=mode, factors=factors,matrix_method=matrix_method,ordinal=ordinal).results
+    rotation = config.get('rotation', 'promax')
+    analysis = analyzer.analyze(mode=mode, factors=factors, rotation=rotation, matrix_method=matrix_method,ordinal=ordinal).results
     recommended, limit, count = analysis['recommended'], analysis['factor_limit'], analysis['requested']
     fit = analysis['solution']
     notes = result['warnings']
@@ -2427,12 +2428,12 @@ def _analyze_efa(data, schema, config):
         '推奨因子数（目安）': recommended, '抽出した因子数': count if fit else '抽出なし',
         '決定方法': '自動（平行分析）' if mode == 'auto' else f'手動（{count}因子）',
         '因子抽出法': '主因子法（PAF）',
-        '回転法': ('Promax' if count > 1 else '回転なし（1因子）') if fit else '未実施',
+        '回転法': (rotation.capitalize() if count > 1 else '回転なし（1因子）') if fit else '未実施',
         'KMO': analysis['kmo'],
     }))
     if fit:
         labels = [f'因子{i+1}' for i in range(count)]
-        _efa_loading_tables(result['tables'], names, labels, fit)
+        _efa_loading_tables(result['tables'], names, labels, fit, rotation)
     parallel = analysis['parallel_analysis']
     components = parallel.index.to_numpy()
     eigenvalues, reference = parallel['eigenvalue'].to_numpy(), parallel['reference'].to_numpy()
@@ -2450,11 +2451,11 @@ def _analyze_efa(data, schema, config):
             '変数': names, '共通性': fit['communalities'].to_numpy(),
             '注意': ['説明される分散が少ない（0.20未満）' if low else '' for low in fit['low_communality']],
         }))
-        table['note'] = '共通性は因子で説明される各変数の分散の割合です。Promaxでは因子間相関も考慮します。'
+        table['note'] = '共通性は因子で説明される各変数の分散の割合です。' + ('Promaxでは因子間相関も考慮します。' if count > 1 and rotation == 'promax' else '')
         result['tables'].append(table)
         if count > 1:
             table = _table('因子間相関', fit['factor_correlations'].set_axis(labels).set_axis(labels, axis=1))
-            table['note'] = 'Promax回転では因子間の相関を認めています。因子同士が関連している場合、完全に独立した特徴とは限りません。'
+            table['note'] = 'Varimaxは直交回転のため、因子間相関は0に固定されます。' if rotation == 'varimax' else 'Promax回転では因子間の相関を認めています。因子同士が関連している場合、完全に独立した特徴とは限りません。'
             result['tables'].append(table)
             if fit['high_factor_correlation']:
                 notes.append('絶対値0.85以上の因子間相関があります。因子を分けて解釈できるか確認してください。')
@@ -2467,7 +2468,7 @@ def _analyze_efa(data, schema, config):
     return result
 
 
-def _efa_loading_tables(tables, names, labels, fit):
+def _efa_loading_tables(tables, names, labels, fit, rotation='promax'):
     pattern = fit['pattern'].to_numpy()
     membership, salient, order = fit['primary_factor'], fit['salient'], fit['item_order']
     for factor, label in enumerate(labels):
@@ -2492,7 +2493,7 @@ def _efa_loading_tables(tables, names, labels, fit):
         pattern[order], index=[names[i] for i in order], columns=labels))
     table['loading_matrix'] = True
     table['decimals'] = 3
-    table['note_after'] = '因子負荷量は各変数と因子との関連の強さを表します。絶対値が大きいほど関連が強く、負の値は逆方向を表します。絶対値0.30以上は着色し、0.40以上は太字で表示します。Promaxのパターン負荷量は単純な相関係数とは異なります。'
+    table['note_after'] = '因子負荷量は各変数と因子との関連の強さを表します。絶対値が大きいほど関連が強く、負の値は逆方向を表します。絶対値0.30以上は着色し、0.40以上は太字で表示します。' + ('Promaxのパターン負荷量は単純な相関係数とは異なります。' if len(labels) > 1 and rotation == 'promax' else '')
     tables.append(table)
 
 

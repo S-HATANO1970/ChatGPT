@@ -1,4 +1,4 @@
-"""Principal axis factoring and Promax on complete quantitative observations."""
+"""Principal axis factoring with Varimax or Promax on complete quantitative observations."""
 
 import numpy as np
 
@@ -31,7 +31,7 @@ def principal_axis(correlation, initial, count):
     raise ValueError('主因子法が1,000回以内に収束しませんでした。因子数や変数を見直してください。')
 
 
-def promax(loadings):
+def _varimax(loadings):
     norms = np.linalg.norm(loadings, axis=1)
     normalized = loadings / np.where(norms > 0, norms, 1)[:, None]
     count = normalized.shape[1]
@@ -56,14 +56,20 @@ def promax(loadings):
             break
         previous = objective
     else:
-        raise ValueError('Promaxの初期Varimax回転が収束しませんでした。')
+        raise ValueError('Varimax回転が収束しませんでした。')
+    return loadings @ rotation, basis
+
+
+def promax(loadings):
+    rotated, basis = _varimax(loadings)
+    count = basis.shape[1]
     target = np.sign(basis) * np.abs(basis)**4
     transform = np.linalg.lstsq(basis, target, rcond=None)[0]
     if np.linalg.cond(transform) > 1e6:
         raise ValueError('Promaxの変換が数値的に不安定です。因子数を減らしてください。')
     inverse = np.linalg.solve(transform, np.eye(count))
     scales = np.linalg.norm(inverse, axis=1)
-    pattern = (loadings @ rotation @ transform) * scales
+    pattern = (rotated @ transform) * scales
     standardized_inverse = inverse / scales[:, None]
     phi = standardized_inverse @ standardized_inverse.T
     return pattern, phi
@@ -117,9 +123,16 @@ class FactorAnalyzerService:
         if self.n < max(50, 5*self.p):
             self.diagnostics.append('small_sample')
 
-    def fit(self, count):
+    def fit(self, count, rotation='promax'):
         initial = principal_axis(self.correlation, self.initial, count)
-        pattern, phi = promax(initial) if count > 1 else (initial, np.eye(1))
+        if rotation not in ('varimax', 'promax'):
+            raise ValueError('回転法はVarimaxまたはPromaxを選択してください。')
+        if count == 1:
+            pattern, phi = initial, np.eye(1)
+        elif rotation == 'varimax':
+            pattern, phi = _varimax(initial)[0], np.eye(count)
+        else:
+            pattern, phi = promax(initial)
         reproduced = pattern @ phi @ pattern.T
         communalities = np.diag(reproduced)
         if (not np.isfinite(reproduced).all() or

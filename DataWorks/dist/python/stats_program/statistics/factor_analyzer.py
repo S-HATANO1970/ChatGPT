@@ -1,4 +1,4 @@
-"""Exploratory factor analysis with parallel analysis, PAF and Promax."""
+"""Exploratory factor analysis with parallel analysis, PAF and Varimax or Promax."""
 import numpy as np
 import pandas as pd
 
@@ -8,7 +8,7 @@ from stats_program.base_analyzer import BaseAnalyzer
 
 
 class FactorAnalyzer(BaseAnalyzer):
-    def analyze(self, *, mode='auto', factors=None, matrix_method='pearson', ordinal=()) -> AnalysisOutput:
+    def analyze(self, *, mode='auto', factors=None, matrix_method='pearson', ordinal=(), rotation='promax') -> AnalysisOutput:
         """Return diagnostics and the fitted factor structure when extraction succeeds."""
         data = self.X
         if data.select_dtypes(include='number', exclude='complex').shape != data.shape:
@@ -39,7 +39,7 @@ class FactorAnalyzer(BaseAnalyzer):
         fit, fit_error = None, None
         if 1 <= count <= limit:
             try:
-                pattern, phi, communalities = service.fit(count)
+                pattern, phi, communalities = service.fit(count, rotation)
             except (ValueError, np.linalg.LinAlgError) as exc:
                 fit_error = str(exc)
             else:

@@ -441,9 +441,12 @@ module.exports=async function(ordinal=false){
   assert.match(download,/_スクリープロット・並行分析\.png$/);
   assert.equal(pngBlob.type,'image/png');
   assert.equal(pngBlob.size,Buffer.from(png,'base64').length);
+  assert.equal(get('[name=rotation]').value,'promax');
+  change('[name=rotation]','varimax');
   change('[name=factor_mode]','manual');
   assert.equal(get('[name=factors]').max,'1');
   click('#analysis-form [type=submit]');await settle();
+  assert.equal(calls.at(-1).payload.rotation,'varimax');
   assert.equal(calls.at(-1).payload.factor_mode,'manual');
   assert.equal(calls.at(-1).payload.factors,1);
   click('[data-mode=ml]');assert.equal(w.document.body.dataset.mode,'ml');

@@ -26,6 +26,17 @@ class EFATests(unittest.TestCase):
         core.load_csv(data.to_csv(index=False).encode(), '因子分析.csv')
         return core.analyze(dict(method='efa', predictors=list(data), **settings))
 
+    def test_varimax(self):
+        data = self.data(2)
+        result = self.analyze(data, rotation='varimax')
+        self.assertEqual(dict(result['tables'][0]['rows'])['回転法'], 'Varimax')
+        self.assertNotIn('Promax', str(result['tables']))
+        service = efa.FactorAnalyzerService(data)
+        pattern, phi, communalities = service.fit(2, 'varimax')
+        np.testing.assert_array_equal(phi, np.eye(2))
+        np.testing.assert_allclose((pattern**2).sum(axis=1), communalities)
+        np.testing.assert_allclose(communalities, service.fit(2)[2])
+
     def test_recover_two_and_three_correlated_factors(self):
         for count in (2, 3):
             data = self.data(count)
