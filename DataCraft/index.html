@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataCraft ｜ 教材データ工房</title>
+<link rel="stylesheet" href="styles.css">
+<header>
+<svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="#087c74"/><path stroke="white" stroke-width="5" d="M10 29V19M20 29V9M30 29V14"/><path stroke="#74e3ce" stroke-width="5" d="M20 16V9"/></svg>
+<h1>Data<span>Craft</span></h1><small>教材データ工房</small><div id="modes"><button class="active" onclick="mode(false)">設計モード</button><button onclick="mode(true)">分析モード</button></div><span id="state" class="pill"></span><div class="grow"></div>
+<div class="actions" role="group" aria-label="読み込みと生成"><button onclick="$('file').click()">読み込み</button><input hidden type="file" id="file" accept=".json,.csv"><button id="resizeOpen" onclick="openResize()">サンプルサイズ変更</button><button id="generate" class="primary" onclick="generateFromDesign()" disabled>データ生成</button></div>
+<div class="actions" role="group" aria-label="保存と出力"><button onclick="save()">設計のみ保存</button><button title="CSV読み込み時のデータ、現在のデータ、復元ポイントを含むJSON" onclick="save(true)">プロジェクト保存</button><button id="csv" onclick="exportCSV()">CSV出力</button></div>
+</header><div id="error" role="alert"></div>
+<main id="workspace"><aside>
+<section><h2><svg width="19" height="19" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.6"><path d="M2 6H18M2 14H18"/><circle cx="7" cy="6" r="2.5" fill="white"/><circle cx="13" cy="14" r="2.5" fill="white"/></svg>データセット設定</h2>
+<form class="pad grid" id="settings"></form></section>
+<section><h2>変数一覧 <span class="pill" id="count"></span><span class="grow"></span><button class="soft" onclick="add()">＋ 追加</button></h2><div class="row" style="padding:9px;gap:5px"><button id="allFixed" onclick="setMethods(design.variables,'fixed')">すべて固定</button><button id="m0.01" onclick="batchDialog()">一括変更</button></div><div id="list"></div><div class="row" id="tools">
+<button title="上へ移動" onclick="move(-1)">↑</button><button title="下へ移動" onclick="move(1)">↓</button>
+<button onclick="add(true)">複製</button><button onclick="if(confirm('選択した変数と、その変数に接続された関係を削除しますか？'))move(0)">削除</button></div></section>
+<section><h2>関係一覧 <span class="pill" id="linkCount"></span><span class="grow"></span><button class="soft" id="listAddLink" aria-label="関係一覧から追加" title="変数名から関係を追加" onclick="openLinkDialog()">＋ 追加</button></h2><button id="jointAside" hidden class="soft" onclick="openJoint()">関係を同時調整</button><div id="designGroup"><b style="display:block;padding:9px 9px 0">設計した関係</b><div id="linkList"></div></div><div id="observedGroup" hidden><b>観測された関係</b><div id="observedList"></div></div></section>
+<div class="pad"><button class="soft" onclick="openLabSamples()">DataLabのサンプル</button><button id="relDemo" class="soft" onclick="replaceDesign(correlationSample())">相関調整サンプル</button><button style="width:100%" onclick="replaceDesign(sample())">学生の生活・健康サンプル</button>
+<p class="note">各変数は独立に生成します。実際の健康データの変数間関係は再現しません。</p></div>
+</aside>
+<div class="split" id="splitL"></div>
+<div id="center">
+<div class="row strip">
+<button title="左ペイン切り替え" onclick="fold('L')">◧</button>
+<button id="undo" title="取り消す (Ctrl+Z)" onclick="travel(false)">↶</button>
+<button id="redo" title="やり直す (Ctrl+Y)" onclick="travel(true)">↷</button>
+<span class="grow"></span><button class="soft" onclick="add()">＋ 変数を追加</button>
+<button id="pickStart" onclick="startPicking()">＋ 関係を追加</button>
+<button id="align" onclick="alignNodes()">自動整列</button>
+<button title="右ペイン切り替え" onclick="fold('R')">◨</button></div>
+<div class="row" id="pickBar" hidden><strong id="pickPrompt" role="status"></strong><button onclick="endPicking()" title="Esc">キャンセル</button></div>
+<div id="network">
+<div class="netRow"><b>相関ネットワーク</b>
+<label><input type="checkbox" checked id="showDesigned">設計した関係（実線）</label>
+<label><input type="checkbox" id="showObserved">観測された関係（破線）</label></div>
+<div id="networkOptions" hidden>
+<div class="netRow"><b>一覧・破線の表示水準</b><div id="netLevels" role="radiogroup" aria-label="一覧・破線の表示水準"></div><small id="netLimits"></small></div>
+<div class="netRow"><label><input type="checkbox" id="netPearson" checked>Pearson相関</label><label style="color:#ae5100"><input type="checkbox" id="netGroups" checked>┄ 質的 × 量的</label><label>順序尺度 × 量的<select id="ordinalMetric"><option value="spearman">Spearman ρ</option><option value="eta">群間差 η²</option></select></label><label style="color:#7738c9"><input type="checkbox" id="netCats" checked>┄ カテゴリー間</label><label>順序尺度同士<select id="ordinalPairMetric"><option value="spearman">Spearman ρ</option><option value="v">CramérのV</option></select></label>
+<select id="netSign" aria-label="相関の方向"><option value="all">すべて</option><option value="pos">正の相関のみ</option><option value="neg">負の相関のみ</option></select>
+<label><input type="checkbox" id="netFocus">選択中の変数のみ</label><label><input type="checkbox" id="netLabels" checked>実測ラベル</label>
+<label title="各指標が最大値の関係を観測一覧とキャンバスから除きます。"><input type="checkbox" id="netHidePerfect" checked>|r|＝1・|ρ|＝1・η²＝1・V＝1 を非表示</label></div>
+<div class="netRow"><small id="wireCount" role="status"></small><small id="netCount"></small><small id="designedKey" hidden>◆ 設計済み（ダブルクリックで解除）</small><small><b style="color:#1764bd">┄ 正</b>　<b style="color:#bf3848">┄ 負</b>　太いほど |r| が大きい</small></div>
+</div></div>
+<div id="board"><div id="world"><svg id="linksSvg" width="1" height="1"><g id="wires"></g><path id="rubber"/></svg><div id="nodes"></div></div>
+<div id="intro" class="empty">
+<svg width="86" height="56" viewBox="0 0 86 56" fill="white" stroke="#7099bc"><g transform="translate(4 5) rotate(-8 20 20)"><rect width="38" height="42" rx="5"/><path d="M1 10H37M7 20H30M7 27H24"/></g><g transform="translate(37 9)" stroke="#11877c"><rect width="42" height="43" rx="5"/><path d="M0 11H42"/><path stroke-width="5" d="M11 35V25M21 35V17M31 35V22"/></g></svg>
+<strong>変数を追加して設計を始めましょう</strong>カードをドラッグして自由に配置できます。
+<div class="row"><button class="primary" onclick="add()">＋ 変数を追加</button><button class="soft" onclick="openLabSamples()">DataLabのサンプル</button><button onclick="replaceDesign(sample())">サンプルを試す</button><button onclick="replaceDesign(correlationSample())">相関調整を試す</button><button onclick="replaceDesign(studySample())">群間差を試す</button><button onclick="replaceDesign(associationSample())">カテゴリー関連を試す</button><button onclick="replaceDesign(wholeSample())">全体調整を試す</button><button onclick="replaceDesign(minimumSample())">3変数の関係設計</button><button onclick="replaceDesign(flexSample('A'))">4B A 相関構造</button><button onclick="replaceDesign(flexSample('B'))">4B B 混合型</button><button onclick="replaceDesign(flexSample('C'))">4B C 分布変更</button><button onclick="replaceDesign(flexSample('D'))">4B D 競合例</button></div></div></div>
+<div class="row zoom"><button id="linkHelp" onclick="$('guideDialog').showModal()">？ 操作ガイド</button><small class="note">接続ポイントをドラッグまたはクリック</small><span class="grow"></span>
+<button title="縮小" onclick="zoomBy(1/1.2)">−</button><output id="scale"></output><button title="拡大" onclick="zoomBy(1.2)">＋</button>
+<button onclick="fit()">全体表示</button><button onclick="resetView()">表示リセット</button></div>
+</div>
+<div class="split" id="splitR"></div>
+<section id="editor"></section></main>
+<div id="analysis" hidden><section><nav id="tabs"></nav><div id="editTools"></div><div id="result"></div></section></div>
+
+<dialog id="labDialog" aria-labelledby="labTitle">
+<h2 id="labTitle">DataLabのサンプル</h2>
+<p>教材を選ぶと、読み込み前にデータと変数型を確認できます。</p>
+<div id="labList"></div>
+<div class="dialogFoot"><button onclick="$('labDialog').close()">閉じる</button></div>
+</dialog>
+<dialog id="importer">
+<div class="row"><h2>CSV読み込み</h2><span class="grow"></span><label>文字コード<select id="encoding" onchange="decodeCSV()"><option value="auto">自動判定</option><option value="utf-8">UTF-8</option><option value="shift_jis">Shift_JIS / CP932</option></select></label></div>
+<div id="csvOptions" hidden>
+<div class="tokens">
+<label>欠損値として扱う文字列（全列）<textarea id="missingTokens" placeholder="例：N/A&#10;不明&#10;未回答" oninput="refreshImport()">NA</textarea></label>
+<div><small>1行に1つ入力してください。前後の空白を除いて完全一致する値を欠損にします。英字の大文字・小文字は区別します。指定した値を除いて型を再推定し、手動で指定した型は維持します。</small>
+<div class="row"><button type="button" onclick="addMissingExamples()">N/A・不明・未回答を追加</button><button type="button" onclick="$('missingTokens').value='';refreshImport()">入力をクリア</button></div></div></div>
+<label class="row"><input type="checkbox" id="invalidNumbers" onchange="refreshImport()">数値に変換できない文字列を欠損値として扱う</label>
+<small>連続値・整数値・二値の列が対象です。整数列の小数や二値列の 2 など、数値として読める値は自動で消しません。</small>
+<small>読み込んだ値はそのまま表示します。次回の生成では識別用に指定した列だけを固定し、他の列は独立生成します。</small><strong id="csvTotals" aria-live="polite"></strong></div>
+<div id="importBody"></div><p id="importError" role="alert"></p>
+<div class="row dialogFoot"><small>確定すると現在の設計・データ・操作履歴を置き換えます。</small><span class="grow"></span><button onclick="$('importer').close()">キャンセル</button><button class="primary" id="accept" onclick="importRows()">読み込み確定</button></div>
+</dialog>
+<dialog id="batch"><h2>変数の一括変更</h2><p>固定には、最後に読み込み・生成した現在値を使います。</p>
+<div class="row"><button onclick="document.querySelectorAll('#batchItems input').forEach(el=>el.checked=true)">全選択</button><button onclick="document.querySelectorAll('#batchItems input').forEach(el=>el.checked=false)">選択解除</button></div><div id="batchItems"></div>
+<div class="row dialogFoot"><button onclick="$('batch').close()">閉じる</button><button onclick="batchChange('fixed')">選択列を固定</button><button onclick="batchChange('independent')">選択列を独立生成</button></div></dialog>
+<dialog id="cellDialog"><h2>セルを編集</h2><div id="cellFields"></div><p role="alert" id="cellError"></p><small>Enter で確定、Esc で取消、Tab で次のセルへ</small><div class="row dialogFoot"><button onclick="$('cellDialog').close()">キャンセル</button><button class="primary" onclick="commitCell()">確定</button></div></dialog>
+<dialog id="resizeDialog"><h2>サンプルサイズ変更</h2>
+<form onsubmit="submitResize(event)"><div class="pad grid">
+<p class="wide">現在 <strong id="resizeCurrent"></strong>。</p>
+<section class="wide" id="resizePending" hidden>
+<strong>現在のデータに未反映の設定</strong>
+<div id="resizeDiff"></div>
+<p id="resizeGuide"></p>
+<div class="row"><select id="resizeVariable" aria-label="確認する変数"></select>
+<button type="button" id="resizeInspect" onclick="inspectResizeVariable()">変数設定を開く</button>
+<button type="button" id="resizeGenerate" onclick="generateBeforeResize()">現在の行数でデータ生成</button></div>
+</section>
+<label>変更後の行数<input id="resizeSize" type="number" min="1" step="1" required oninput="updateResizeMethod()"></label>
+<label>変更方法<select id="resizeMethod" aria-describedby="resizeMethodHelp" onchange="updateResizeAction()"><option id="resizeByRelation" value="relation">指定した関係から再生成</option><option value="duplicate">行を複製・抽出</option><option value="synthetic">補間して新しい行を生成</option></select></label>
+<small id="resizeMethodHelp" class="wide">候補を確認して「変更を適用」を押すと、行数が変わります。</small>
+<small class="wide">自動 ID は振り直します。読み込んだ識別用の値も行と一緒に複製されるため、重複する場合があります。</small>
+<p id="resizeError" class="warn wide" role="alert"></p></div>
+<div class="row dialogFoot"><button type="button" onclick="$('resizeDialog').close()">キャンセル</button><button id="resizeSubmit" class="primary" type="submit">行数を変更</button></div></form></dialog>
+<dialog id="review"><h2>変更のプレビュー</h2><div id="reviewBody"></div><div class="row dialogFoot"><div id="reviewChoice"></div><p id="reviewError" role="alert"></p><button onclick="$('review').close()">キャンセル</button><button class="primary" onclick="acceptReview()">変更を適用</button></div></dialog>
+<dialog id="historyDialog"><h2>編集履歴（直近100件）</h2><div id="historyBody"></div><div class="dialogFoot"><button onclick="$('historyDialog').close()">閉じる</button></div></dialog>
+<dialog id="pairTarget"><div id="targetForm"></div><div class="row dialogFoot"><span class="warn grow" id="pairError"></span><button onclick="$('pairTarget').close()">キャンセル</button><button class="primary" id="acceptTarget">一覧に反映</button></div></dialog>
+<dialog id="wholeDialog"><h2>全体調整</h2><div id="wholeBody"></div><div class="dialogFoot row" id="wholeFoot"></div></dialog>
+<dialog id="jointDialog"><h2>すべての関係を同時調整</h2><div id="jointBody"></div><p id="jointError" role="alert"></p><div class="row dialogFoot" id="jointActions"></div></dialog>
+<dialog id="corDialog"><h2>相関調整のプレビュー</h2><div id="corBody"></div><div class="dialogFoot row"><div id="corChoice"></div><button id="corCancel" onclick="cancelAdjustment()">キャンセル</button><button class="primary" id="corApply" onclick="confirmAdjustment()">変更を適用</button></div></dialog>
+<dialog id="guideDialog"><h2>キャンバスの操作ガイド</h2>
+<dl><dt>関係の種類</dt><dd>量的変数同士は相関、質的変数と量的変数は群間差、質的変数同士はカテゴリー間の関連になります。順序尺度同士、または順序尺度と量的変数ではSpearman順位相関が標準です。群間差ではカテゴリー別の平均値またはη²を設定できます。</dd><dt>カードをドラッグ</dt><dd>変数の配置を変更</dd><dt>接続ポイントをドラッグ</dt><dd>別のカードにドロップして関係を作成</dd>
+<dt>関係線・一覧をダブルクリック</dt><dd>観測された関係を設計対象に追加します。設計した関係はダブルクリックで対象から外せます。データの値は変わりません。</dd><dt>接続ポイントをクリック</dt><dd>続けて接続先のカードを選択</dd><dt>＋ 関係を追加</dt><dd>接続するカードを順番に選択</dd>
+<dt>関係一覧の「＋ 追加」</dt><dd>変数名から2つを選択</dd><dt>Esc</dt><dd>接続操作をキャンセル</dd>
+<dt>背景をドラッグ</dt><dd>キャンバスを移動</dd><dt>ホイール</dt><dd>拡大・縮小</dd></dl>
+<button onclick="$('guideDialog').close()">閉じる</button></dialog>
+<dialog id="linkDialog"><h2>関係を追加</h2>
+<label>変数A<select id="varA" onchange="updatePartner()"></select></label>
+<label>変数B<select id="varB" onchange="validatePartner()"></select></label>
+<label>関係の種類<output id="pairType"></output></label>
+<small id="dialogReason" role="status"></small>
+<div class="row dialogFoot"><span class="grow"></span><button onclick="$('linkDialog').close()">キャンセル</button><button class="primary" id="addPair" onclick="submitLink()">関係を追加</button></div></dialog>
+<script src="js/model.js"></script>
+<script src="js/generation.js"></script>
+<script src="js/csv-export.js"></script>
+<script src="js/csv-import.js"></script>
+<script src="js/columns.js"></script>
+<script src="js/project.js"></script>
+<script src="js/state.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/variables.js"></script>
+<script src="js/table.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/edit-grid.js"></script>
+<script src="js/edit-tools.js"></script>
+<script src="js/results.js"></script>
+<script src="js/correlation.js"></script>
+<script src="js/relationships.js"></script>
+<script src="js/network.js"></script>
+<script src="js/link-editor.js"></script>
+<script src="js/pair-analysis.js"></script>
+<script src="js/joint-correlation.js"></script>
+<script src="js/groups.js"></script>
+<script src="js/categories.js"></script>
+<script src="js/whole-search.js"></script>
+<script src="js/whole-dialog.js"></script>
+<script src="js/flex-options.js"></script>
+<script src="js/flex-search.js"></script>
+<script src="js/effect-targets.js"></script>
+<script src="js/natural-preview.js"></script>
+<script src="js/impact-preview.js"></script>
+<script src="js/natural-balance.js"></script>
+<script src="js/datalab-samples.js"></script>
+<script src="js/samples.js"></script>
+<script src="js/main.js"></script>
+</html>

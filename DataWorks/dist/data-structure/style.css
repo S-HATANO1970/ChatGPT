@@ -1,0 +1,92 @@
+#structure{background:white;overflow-wrap:anywhere;font-size:14px;display:flex;flex-direction:column;flex:1 0 auto;min-width:0}
+#structure>section{display:flex;flex-direction:column;flex:1 0 auto}
+#structure>section:not(:has(.ds-grid)){padding:20px}
+#structure .ds-head,#structure .ds-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;border-bottom:1px solid var(--line);padding:6px 12px}
+#structure .ds-head h2{font-size:16px}
+#structure .ds-head span{font-size:13px}
+#structure .ds-tools{font-size:13px;background:#f8fafc}
+#structure :is(.ds-head,.ds-tools) button{min-height:31px;padding:4px 10px;font-size:13px}
+#structure .ds-tools label{display:inline-flex;align-items:center;gap:4px}
+#structure .ds-tools select{padding:4px;min-width:0}
+#structure .ds-head span{margin-right:auto;color:var(--muted)}
+#structure .primary{width:auto}
+#structure select{border:1px solid var(--line);border-radius:6px;padding:6px;color:inherit;background:white;max-width:100%}
+#structure [data-filter=center]{max-width:180px}
+#structure input{accent-color:var(--brand)}
+#structure .ds-grid{display:grid;grid-template-columns:var(--ds-left,250px) 6px minmax(0,1fr) 6px var(--ds-right,360px);grid-template-rows:minmax(0,1fr);flex:1 0 390px;min-height:0}
+#structure .ds-divider{cursor:col-resize;background:#e1e7ef;touch-action:none;user-select:none}
+#structure .ds-divider:is(:focus-visible,:hover,:active){background:#087c74;outline:none}
+#structure aside{padding:12px;overflow:auto;min-width:0}
+#structure .ds-regression{margin-top:10px;overflow-wrap:anywhere}
+#structure .ds-regression button{display:block;width:100%;margin-bottom:4px}
+#structure .ds-list{margin-top:12px}
+#structure .ds-list button{display:block;text-align:left;width:100%;margin:6px 0;overflow-wrap:anywhere}
+#structure button.chosen{border-color:var(--brand);background:var(--tint);box-shadow:0 0 0 1px var(--brand)}
+#structure .ds-list button.ds-linked{background:#fff4cc;color:#34260b;outline:2px solid #bf7400;outline-offset:1px}
+#structure .ds-center{display:flex;flex-direction:column;min-height:0;min-width:0}
+#structure .ds-center .ds-tools{font-size:12px;gap:8px;padding:8px}
+#structure .ds-center .ds-tools button{min-height:30px;padding:4px 9px}
+#structure .ds-center>small,#structure>.note,#structure section>.note{padding:8px 14px;margin:0}
+#structure .ds-scroll{overflow:auto;flex:1;background:radial-gradient(#cad5e1 1px,transparent 1.3px) 0 0 / 16px 16px #f5f8fb;display:flex}
+#structure .ds-size{margin:auto;flex:none;overflow:hidden}
+#structure .ds-board{position:relative;transform-origin:0 0}
+#structure .ds-board svg{width:100%;height:100%;position:absolute;inset:0}
+#structure .ds-board g{cursor:pointer}
+#structure .ds-board circle{fill:currentColor;stroke:white;stroke-width:2}
+#structure .ds-board :is(.chosen,.ds-active) circle{r:8px;stroke-width:2.5}
+#structure .ds-board line{stroke:currentColor;stroke-width:1.4}
+#structure .ds-hover g:not(.ds-active){opacity:.16}
+#structure .ds-board g.ds-active path{stroke-width:7;stroke-dasharray:none}
+#structure .ds-board .ds-card.ds-endpoint{outline:3px solid var(--ink);outline-offset:2px}
+#structure .ds-edge-tip{position:fixed;z-index:10000;pointer-events:none;background:#163047;color:white;padding:7px 11px;border-radius:7px;font-size:13px;max-width:min(360px,85vw);overflow-wrap:anywhere;box-shadow:0 3px 12px #142a4033}
+#structure .ds-board path{fill:none;stroke:currentColor;stroke-dasharray:8 5;pointer-events:stroke}
+#structure .ds-board text{font:bold 12px sans-serif;fill:currentColor;stroke:white;stroke-width:6px;paint-order:stroke;text-anchor:middle;dominant-baseline:middle}
+#structure .ds-board :is(.chosen,g:hover) path{stroke-dasharray:none}
+#structure .ds-detail p,#structure .ds-detail label,#structure .groupPlot,#structure .catBars{display:block;margin:12px 0}
+#structure .scatter{margin:18px 0}
+#structure canvas{width:100%}
+#structure .scroll{overflow:auto;max-height:320px;margin-block:12px}
+#structure tbody th{position:static}
+#structure .warn{color:#955000}
+#structure .groupPlot .row{display:flex;justify-content:space-between}
+@media(min-width:1001px){
+ #structure .ds-grid{height:390px;min-height:390px}
+}
+@media(max-width:1000px){
+ #structure .ds-divider{display:none}
+ #structure .ds-grid{grid-template-columns:220px minmax(0,1fr);grid-template-rows:500px auto;flex:auto}
+ #structure .ds-center{border-left:1px solid var(--line)}
+ #structure #ds-relations{max-height:500px}
+ #structure .ds-detail{grid-column:1/-1;border-top:1px solid var(--line)}
+ #structure canvas{max-width:550px}
+}
+@media(max-width:680px){
+ #structure .ds-grid{display:flex;flex-direction:column}
+ #structure .ds-center{height:460px;order:-1}
+ #structure #ds-relations{max-height:240px}
+}
+#structure [data-kind=continuous]{--ink:#305ebd;--tint:#eaf1ff}
+#structure [data-kind=integer]{--ink:#087699;--tint:#dff6fc}
+#structure [data-kind=binary]{--ink:#ae590c;--tint:#fff0da}
+#structure [data-kind=nominal]{--ink:#7644b2;--tint:#f3ecff}
+#structure [data-kind=ordinal]{--ink:#147b55;--tint:#dff6eb}
+#structure .ds-card{position:absolute;transform:translate(-50%,-50%);width:204px;padding:0;border:1px solid #ced9e4;border-radius:11px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 3px 9px #2846620e;user-select:none;color:#344962;text-align:left;font-size:13px;background:white}
+#structure .ds-card:hover:not(:disabled){border-color:var(--ink);background:white}
+#structure .ds-card[aria-pressed=true]{outline:2px solid #087c74;outline-offset:2px;z-index:1;box-shadow:0 4px 14px #087c7422}
+#structure .ds-card:active{cursor:grabbing;z-index:2}
+#structure .ds-card b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#structure .ds-card :is(.ds-top,.ds-metric,.ds-prob,.ds-foot){display:flex;align-items:center;gap:6px;justify-content:space-between}
+#structure .ds-top,#structure .ds-title{background:var(--tint);color:var(--ink);padding:10px 12px;font-size:12px;line-height:20px;white-space:nowrap}
+#structure .ds-top b{flex:1;font-size:15px}
+#structure .ds-title{font-size:17px;white-space:normal;border-radius:8px}
+#structure .ds-body{display:block;padding:8px 12px;line-height:22px;font-variant-numeric:tabular-nums}
+#structure .ds-metric span{color:#64748b;flex-shrink:0}
+#structure .ds-prob b{width:49px;font-weight:400}
+#structure .ds-prob i{flex:1;height:6px;background:var(--tint);border-radius:5px;overflow:hidden}
+#structure .ds-prob em{display:block;height:100%;background:var(--ink);opacity:.78}
+#structure .ds-prob span{width:55px;text-align:right;font-size:12px}
+#structure .ds-foot{border-top:1px solid #edf1f6;padding:5px 11px;color:#667991;font-size:12px;line-height:18px}
+#structure .ds-foot b{font-size:11px;color:var(--ink);background:var(--tint);padding:1px 6px;border-radius:5px}
+#structure .ds-analysis-actions{display:flex;flex-wrap:wrap;gap:6px}
+#structure .ds-analysis-actions:has(button+button) button{padding:8px;font-size:14px}
+#structure .ds-analysis-actions:has(.ds-ca) button{padding:8px 5px;font-size:12px}

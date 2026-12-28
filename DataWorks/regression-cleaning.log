@@ -1,0 +1,281 @@
+Loading Pillow, contourpy, cycler, fonttools, joblib, kiwisolver, libopenblas, matplotlib, numpy, packaging, pandas, patsy, pyparsing, python-dateutil, pytz, scikit-learn, scipy, six, statsmodels, threadpoolctl
+Loaded Pillow, contourpy, cycler, fonttools, joblib, kiwisolver, libopenblas, matplotlib, numpy, packaging, pandas, patsy, pyparsing, python-dateutil, pytz, scikit-learn, scipy, six, statsmodels, threadpoolctl
+GLM OK
+GLM coefficients and validation OK
+CA tests passed
+SEM PASS
+CFA PASS
+test_independent_rc (__main__.ContingencyTests.test_independent_rc) ... ok
+test_invalid (__main__.ContingencyTests.test_invalid) ... ok
+test_layer_plots (__main__.ContingencyTests.test_layer_plots) ... ok
+test_linear (__main__.ContingencyTests.test_linear) ... ok
+test_loglinear_plots (__main__.ContingencyTests.test_loglinear_plots) ... ok
+test_partial_rc (__main__.ContingencyTests.test_partial_rc) ... ok
+test_rc (__main__.ContingencyTests.test_rc) ... ok
+test_rc_plots (__main__.ContingencyTests.test_rc_plots) ... ok
+test_sparse_diagnostics (__main__.ContingencyTests.test_sparse_diagnostics) ... ok
+test_three (__main__.ContingencyTests.test_three) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 8.946s
+
+OK
+test_analysis_filters_threadpoolctl_proxy_deprecation (__main__.CoreTests.test_analysis_filters_threadpoolctl_proxy_deprecation) ... ok
+test_binary_initial_type (__main__.CoreTests.test_binary_initial_type) ... ok
+test_binary_logit (__main__.CoreTests.test_binary_logit) ... ok
+test_boxplot_keyword_compatibility (__main__.CoreTests.test_boxplot_keyword_compatibility) ... ok
+test_category_and_expansion_guards_precede_allocation (__main__.CoreTests.test_category_and_expansion_guards_precede_allocation) ... ok
+test_category_counts (__main__.CoreTests.test_category_counts) ... ok
+test_classification_all_models (__main__.CoreTests.test_classification_all_models) ... ok
+test_clustering (__main__.CoreTests.test_clustering) ... ok
+test_cross (__main__.CoreTests.test_cross) ... ok
+test_cross_validation (__main__.CoreTests.test_cross_validation) ... ok
+test_csv_and_types (__main__.CoreTests.test_csv_and_types) ... ok
+test_csv_resource_limits_are_early_and_atomic (__main__.CoreTests.test_csv_resource_limits_are_early_and_atomic) ... ok
+test_cv_effects (__main__.CoreTests.test_cv_effects) ... ok
+test_dashboard_rows (__main__.CoreTests.test_dashboard_rows) ... ok
+test_descriptive_category (__main__.CoreTests.test_descriptive_category) ... ok
+test_descriptive_missing_and_exports (__main__.CoreTests.test_descriptive_missing_and_exports) ... ok
+test_eta_squared_boundary_values (__main__.CoreTests.test_eta_squared_boundary_values) ... ok
+test_eta_squared_uses_ordinary_anova (__main__.CoreTests.test_eta_squared_uses_ordinary_anova) ... ok
+test_games_howell_keeps_pairwise_df_even_with_equal_variances (__main__.CoreTests.test_games_howell_keeps_pairwise_df_even_with_equal_variances) ... ok
+test_games_howell_two_groups_matches_welch_t (__main__.CoreTests.test_games_howell_two_groups_matches_welch_t) ... ok
+test_games_howell_unavailable_pairs (__main__.CoreTests.test_games_howell_unavailable_pairs) ... ok
+test_games_howell_web_output_and_highlights (__main__.CoreTests.test_games_howell_web_output_and_highlights) ... ok
+test_graph_budget_and_model_size_guards (__main__.CoreTests.test_graph_budget_and_model_size_guards) ... ok
+test_graph_failure_does_not_discard_numbers_or_models (__main__.CoreTests.test_graph_failure_does_not_discard_numbers_or_models) ... ok
+test_graph_labels_are_real_variable_and_category_names (__main__.CoreTests.test_graph_labels_are_real_variable_and_category_names) ... ok
+test_independent_t_tests (__main__.CoreTests.test_independent_t_tests) ... ok
+test_japanese_font_coverage_and_missing_asset (__main__.CoreTests.test_japanese_font_coverage_and_missing_asset) ... ok
+test_ml_regression_all_models (__main__.CoreTests.test_ml_regression_all_models) ... ok
+test_model_and_export_retention_are_bounded (__main__.CoreTests.test_model_and_export_retention_are_bounded) ... ok
+test_multinomial_logit (__main__.CoreTests.test_multinomial_logit) ... ok
+test_new_prediction_validation_and_lifecycle (__main__.CoreTests.test_new_prediction_validation_and_lifecycle) ... ok
+test_nominal_ordinal_evaluation (__main__.CoreTests.test_nominal_ordinal_evaluation) ... ok
+test_ols_dummy_degrees_and_coefficients (__main__.CoreTests.test_ols_dummy_degrees_and_coefficients) ... ok
+test_ordinal_phase2 (__main__.CoreTests.test_ordinal_phase2) ... ok
+test_ordinal_phase3 (__main__.CoreTests.test_ordinal_phase3) ... ok
+test_ordinal_phase4 (__main__.CoreTests.test_ordinal_phase4) ... ok
+test_ordinal_phase5 (__main__.CoreTests.test_ordinal_phase5) ... ok
+test_ordinal_variables (__main__.CoreTests.test_ordinal_variables) ... ok
+test_ridge_cv (__main__.CoreTests.test_ridge_cv) ... ok
+test_silhouette_sample_and_distance_chunks_are_bounded (__main__.CoreTests.test_silhouette_sample_and_distance_chunks_are_bounded) ... ok
+test_t_test_invalid_groups (__main__.CoreTests.test_t_test_invalid_groups) ... ok
+test_tables_have_bounded_previews_and_lazy_full_csv (__main__.CoreTests.test_tables_have_bounded_previews_and_lazy_full_csv) ... ok
+test_validation (__main__.CoreTests.test_validation) ... ok
+test_variable_label_metadata (__main__.CoreTests.test_variable_label_metadata) ... ok
+test_version_mismatch_is_explicit (__main__.CoreTests.test_version_mismatch_is_explicit) ... ok
+test_welch_matches_scipy (__main__.CoreTests.test_welch_matches_scipy) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 85.100s
+
+OK
+test_brunnermunzel_published_example_and_independent_statsmodels (__main__.ExtensionTests.test_brunnermunzel_published_example_and_independent_statsmodels) ... ok
+test_constant_and_insufficient_correlation (__main__.ExtensionTests.test_constant_and_insufficient_correlation) ... ok
+test_correlation_all_types_pairwise_missing_and_pvalues (__main__.ExtensionTests.test_correlation_all_types_pairwise_missing_and_pvalues) ... ok
+test_correlation_validation (__main__.ExtensionTests.test_correlation_validation) ... ok
+test_cramer_v_uncorrected_pearson_and_eta_squared (__main__.ExtensionTests.test_cramer_v_uncorrected_pearson_and_eta_squared) ... ok
+test_dunn_not_gated_by_omnibus_and_optional (__main__.ExtensionTests.test_dunn_not_gated_by_omnibus_and_optional) ... ok
+test_group_count_validation_including_missing_only_group (__main__.ExtensionTests.test_group_count_validation_including_missing_only_group) ... ok
+test_kruskal_all_ties (__main__.ExtensionTests.test_kruskal_all_ties) ... ok
+test_kruskal_dunn_ties_and_independent_rank_variance_reference (__main__.ExtensionTests.test_kruskal_dunn_ties_and_independent_rank_variance_reference) ... ok
+test_matrix_variable_named_like_index_label_and_export (__main__.ExtensionTests.test_matrix_variable_named_like_index_label_and_export) ... ok
+test_new_analyses_plot_failure_keeps_tables (__main__.ExtensionTests.test_new_analyses_plot_failure_keeps_tables) ... ok
+test_paired_missing_and_independent_known_exact_enumeration (__main__.ExtensionTests.test_paired_missing_and_independent_known_exact_enumeration) ... ok
+test_paired_plot_sampling_preserves_all_cases (__main__.ExtensionTests.test_paired_plot_sampling_preserves_all_cases) ... ok
+test_paired_zeros_ties_rounding_and_insufficient (__main__.ExtensionTests.test_paired_zeros_ties_rounding_and_insufficient) ... /lib/python3.13/site-packages/scipy/stats/_wilcoxon.py:199: UserWarning: Sample size too small for normal approximation.
+  temp = _wilcoxon_iv(x, y, zero_method, correction, alternative, method, axis)
+ok
+test_partial_dependent_controls_and_zero_residual (__main__.ExtensionTests.test_partial_dependent_controls_and_zero_residual) ... ok
+test_partial_insufficient_and_no_controls (__main__.ExtensionTests.test_partial_insufficient_and_no_controls) ... ok
+test_partial_pearson_spearman_match_precision_and_ols_pvalues (__main__.ExtensionTests.test_partial_pearson_spearman_match_precision_and_ols_pvalues) ... ok
+test_two_group_degeneracy_and_exact_mannwhitney (__main__.ExtensionTests.test_two_group_degeneracy_and_exact_mannwhitney) ... /lib/python3.13/site-packages/scipy/stats/_axis_nan_policy.py:573: RuntimeWarning: p-value cannot be estimated with `distribution='t' because degrees of freedom parameter is undefined (0/0). Try using `distribution='normal'
+  res = hypotest_fun_out(*samples, **kwds)
+ok
+test_two_group_methods_missing_unbalanced_and_quartiles (__main__.ExtensionTests.test_two_group_methods_missing_unbalanced_and_quartiles) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 12.473s
+
+OK
+test_brunner_munzel_reference_and_unavailable_cases (__main__.RankAnalyzerTests.test_brunner_munzel_reference_and_unavailable_cases) ... ok
+test_kruskal_dunn_even_when_omnibus_is_not_significant (__main__.RankAnalyzerTests.test_kruskal_dunn_even_when_omnibus_is_not_significant) ... ok
+test_mann_whitney_exact_and_tied_cases (__main__.RankAnalyzerTests.test_mann_whitney_exact_and_tied_cases) ... ok
+test_pairwise_correlations_keep_rows_available_for_other_pairs (__main__.RankAnalyzerTests.test_pairwise_correlations_keep_rows_available_for_other_pairs) ... ok
+test_partial_matches_residual_correlation_on_common_cases (__main__.RankAnalyzerTests.test_partial_matches_residual_correlation_on_common_cases) ... ok
+test_partial_reports_degenerate_designs (__main__.RankAnalyzerTests.test_partial_reports_degenerate_designs) ... ok
+test_wilcoxon_rounding_ties_and_zero_differences (__main__.RankAnalyzerTests.test_wilcoxon_rounding_ties_and_zero_differences) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.377s
+
+OK
+test_constant_interaction_rank_deficiency_and_missing_cells (__main__.InteractionTests.test_constant_interaction_rank_deficiency_and_missing_cells) ... ok
+test_expansion_guard_precedes_dummy_allocation (__main__.InteractionTests.test_expansion_guard_precedes_dummy_allocation) ... ok
+test_explicit_first_degree_overrides_legacy_square (__main__.InteractionTests.test_explicit_first_degree_overrides_legacy_square) ... ok
+test_interaction_validation (__main__.InteractionTests.test_interaction_validation) ... ok
+test_mixed_and_categorical_interactions_match_formula_api (__main__.InteractionTests.test_mixed_and_categorical_interactions_match_formula_api) ... ok
+test_no_interaction_preserves_previous_model (__main__.InteractionTests.test_no_interaction_preserves_previous_model) ... ok
+test_numeric_interaction_known_model_and_new_prediction (__main__.InteractionTests.test_numeric_interaction_known_model_and_new_prediction) ... ok
+test_polynomial_degrees_match_formula_and_prediction (__main__.InteractionTests.test_polynomial_degrees_match_formula_and_prediction) ... ok
+test_polynomial_validation_and_expansion_guard (__main__.InteractionTests.test_polynomial_validation_and_expansion_guard) ... ok
+test_prediction_history_retains_interaction_specification (__main__.InteractionTests.test_prediction_history_retains_interaction_specification) ... ok
+test_quadratic_model_uses_training_means_for_prediction (__main__.InteractionTests.test_quadratic_model_uses_training_means_for_prediction) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 14.408s
+
+OK
+test_centered_polynomial_and_category_interactions (__main__.OLSAnalyzerTests.test_centered_polynomial_and_category_interactions) ... ok
+test_multiple_regression_and_vif (__main__.OLSAnalyzerTests.test_multiple_regression_and_vif) ... ok
+test_numeric_codes_can_be_explicit_categories (__main__.OLSAnalyzerTests.test_numeric_codes_can_be_explicit_categories) ... ok
+test_rejects_invalid_designs_without_web_validation (__main__.OLSAnalyzerTests.test_rejects_invalid_designs_without_web_validation) ... ok
+test_simple_regression_and_prediction_interval (__main__.OLSAnalyzerTests.test_simple_regression_and_prediction_interval) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.458s
+
+OK
+test_individual_figures_are_lazy_and_pca_is_only_computed_for_its_plot (__main__.OLSVisualizerTests.test_individual_figures_are_lazy_and_pca_is_only_computed_for_its_plot) ... ok
+test_requires_analysis_then_redraws_without_retaining_old_figures (__main__.OLSVisualizerTests.test_requires_analysis_then_redraws_without_retaining_old_figures) ... ok
+test_saves_individual_figures_with_a_scoped_font (__main__.OLSVisualizerTests.test_saves_individual_figures_with_a_scoped_font) ... /home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 20104 (\N{CJK UNIFIED IDEOGRAPH-4E88}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 28204 (\N{CJK UNIFIED IDEOGRAPH-6E2C}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 20516 (\N{CJK UNIFIED IDEOGRAPH-5024}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 27531 (\N{CJK UNIFIED IDEOGRAPH-6B8B}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+/home/pyodide/stats_program/graph_output.py:24: UserWarning: Glyph 24046 (\N{CJK UNIFIED IDEOGRAPH-5DEE}) missing from current font.
+  figure.savefig(directory / f'{name}.png', bbox_inches='tight')
+ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.878s
+
+OK
+test_rejects_nonbinary_and_separated_response (__main__.LogisticRegressionTests.test_rejects_nonbinary_and_separated_response) ... ok
+test_shared_design_coefficients_and_predictions (__main__.LogisticRegressionTests.test_shared_design_coefficients_and_predictions) ... ok
+test_visualizer_formats_and_probability_curve (__main__.LogisticRegressionTests.test_visualizer_formats_and_probability_curve) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.482s
+
+OK
+test_paired_plots_sample_only_lines (__main__.VisualizerTests.test_paired_plots_sample_only_lines) ... <exec>:90: UserWarning: Glyph 28204 (\N{CJK UNIFIED IDEOGRAPH-6E2C}) missing from current font.
+<exec>:90: UserWarning: Glyph 23450 (\N{CJK UNIFIED IDEOGRAPH-5B9A}) missing from current font.
+<exec>:90: UserWarning: Glyph 20516 (\N{CJK UNIFIED IDEOGRAPH-5024}) missing from current font.
+<exec>:90: UserWarning: Glyph 23550 (\N{CJK UNIFIED IDEOGRAPH-5BFE}) missing from current font.
+<exec>:90: UserWarning: Glyph 24540 (\N{CJK UNIFIED IDEOGRAPH-5FDC}) missing from current font.
+<exec>:90: UserWarning: Glyph 12398 (\N{HIRAGANA LETTER NO}) missing from current font.
+<exec>:90: UserWarning: Glyph 12354 (\N{HIRAGANA LETTER A}) missing from current font.
+<exec>:90: UserWarning: Glyph 12427 (\N{HIRAGANA LETTER RU}) missing from current font.
+<exec>:90: UserWarning: Glyph 22793 (\N{CJK UNIFIED IDEOGRAPH-5909}) missing from current font.
+<exec>:90: UserWarning: Glyph 25968 (\N{CJK UNIFIED IDEOGRAPH-6570}) missing from current font.
+<exec>:90: UserWarning: Glyph 21270 (\N{CJK UNIFIED IDEOGRAPH-5316}) missing from current font.
+<exec>:90: UserWarning: Glyph 31665 (\N{CJK UNIFIED IDEOGRAPH-7BB1}) missing from current font.
+<exec>:90: UserWarning: Glyph 12402 (\N{HIRAGANA LETTER HI}) missing from current font.
+<exec>:90: UserWarning: Glyph 12370 (\N{HIRAGANA LETTER GE}) missing from current font.
+<exec>:90: UserWarning: Glyph 22259 (\N{CJK UNIFIED IDEOGRAPH-56F3}) missing from current font.
+ok
+test_residual_colors (__main__.VisualizerTests.test_residual_colors) ... ok
+test_statistical_visualizers_return_individual_figures (__main__.VisualizerTests.test_statistical_visualizers_return_individual_figures) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 1.554s
+
+OK
+test_models_match_training_only_reference (__main__.MLRegressionAnalyzerTests.test_models_match_training_only_reference) ... ok
+test_visualizers_use_the_fitted_analysis (__main__.MLRegressionAnalyzerTests.test_visualizers_use_the_fitted_analysis) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.477s
+
+OK
+test_four_models_match_stratified_training_only_reference (__main__.MLClassificationAnalyzerTests.test_four_models_match_stratified_training_only_reference) ... ok
+test_ordered_analytic_gradient_and_fit (__main__.MLClassificationAnalyzerTests.test_ordered_analytic_gradient_and_fit) ... ok
+test_rejects_a_class_with_only_one_observation (__main__.MLClassificationAnalyzerTests.test_rejects_a_class_with_only_one_observation) ... ok
+test_visualizers_use_fitted_results_and_leave_prediction_intact (__main__.MLClassificationAnalyzerTests.test_visualizers_use_fitted_results_and_leave_prediction_intact) ... /lib/python3.13/site-packages/sklearn/tree/_export.py:673: UserWarning: Glyph 24038 (\N{CJK UNIFIED IDEOGRAPH-5DE6}) missing from current font.
+  ann.update_bbox_position_size(renderer)
+/lib/python3.13/site-packages/sklearn/tree/_export.py:673: UserWarning: Glyph 21491 (\N{CJK UNIFIED IDEOGRAPH-53F3}) missing from current font.
+  ann.update_bbox_position_size(renderer)
+ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 1.745s
+
+OK
+test_elbow_uses_same_sample_and_visualizer_does_not_refit (__main__.ClusterAnalyzerTests.test_elbow_uses_same_sample_and_visualizer_does_not_refit) ... ok
+test_full_results_match_standardized_reference (__main__.ClusterAnalyzerTests.test_full_results_match_standardized_reference) ... ok
+test_rejects_constant_data_and_too_few_distinct_points (__main__.ClusterAnalyzerTests.test_rejects_constant_data_and_too_few_distinct_points) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.368s
+
+OK
+test_axis_factoring_reproduces_known_one_factor (__main__.EFATests.test_axis_factoring_reproduces_known_one_factor) ... ok
+test_invalid_fit_keeps_diagnostics (__main__.EFATests.test_invalid_fit_keeps_diagnostics) ... ok
+test_manual_one_factor_and_listwise (__main__.EFATests.test_manual_one_factor_and_listwise) ... ok
+test_recover_two_and_three_correlated_factors (__main__.EFATests.test_recover_two_and_three_correlated_factors) ... ok
+test_validation (__main__.EFATests.test_validation) ... ok
+test_zero_and_excess_recommendations (__main__.EFATests.test_zero_and_excess_recommendations) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 3.216s
+
+OK
+test_rank_deficiency_and_constant (__main__.PCATests.test_rank_deficiency_and_constant) ... ok
+test_standardized_pca_and_row_alignment (__main__.PCATests.test_standardized_pca_and_row_alignment) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.880s
+
+OK
+test_factor_analyzer_recovers_two_factors_and_uses_complete_cases (__main__.MultivariateAnalyzerTests.test_factor_analyzer_recovers_two_factors_and_uses_complete_cases) ... ok
+test_factor_diagnostics_remain_available_when_extraction_fails (__main__.MultivariateAnalyzerTests.test_factor_diagnostics_remain_available_when_extraction_fails) ... ok
+test_pca_matches_correlation_and_preserves_complete_row_indices (__main__.MultivariateAnalyzerTests.test_pca_matches_correlation_and_preserves_complete_row_indices) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.140s
+
+OK
+test_close_active_inactive_and_last_dataset (__main__.DatasetTests.test_close_active_inactive_and_last_dataset) ... ok
+test_count_byte_and_cell_guards_are_atomic (__main__.DatasetTests.test_count_byte_and_cell_guards_are_atomic) ... ok
+test_dispatch_dataset_actions (__main__.DatasetTests.test_dispatch_dataset_actions) ... ok
+test_failed_load_and_switch_preserve_current_dataset (__main__.DatasetTests.test_failed_load_and_switch_preserve_current_dataset) ... ok
+test_identifier_row_alignment (__main__.DatasetTests.test_identifier_row_alignment) ... ok
+test_identifiers (__main__.DatasetTests.test_identifiers) ... ok
+test_nonpositive_blocks_logs (__main__.DatasetTests.test_nonpositive_blocks_logs) ... ok
+test_prediction_models_are_bounded_across_all_csvs (__main__.DatasetTests.test_prediction_models_are_bounded_across_all_csvs) ... ok
+test_switch_preserves_schema_model_export_and_frame_identity (__main__.DatasetTests.test_switch_preserves_schema_model_export_and_frame_identity) ... ok
+test_total_result_budget_preserves_existing_exports (__main__.DatasetTests.test_total_result_budget_preserves_existing_exports) ... ok
+test_transform (__main__.DatasetTests.test_transform) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 6.647s
+
+OK
+clean_csv project and switch OK
+scikit-learn already loaded from default channel
+No new packages to load
+scikit-learn already loaded from default channel
+No new packages to load
+scikit-learn already loaded from default channel
+No new packages to load
+Worker integration OK: source loading, predictions, clustering, PCA, EFA, correlation, rank tests, cleanup and queue
+CSVの形式を読み取れません。
+Dataset UI OK: duplicate filenames, settings/history, unconfirmed edits, multi-upload, atomic failure, preflight limits and close
+SEM UI PASS
+CFA UI PASS
+Extension UI OK: correlation controls, Kendall disabling, complete-case group guards, paired inputs and history
+Ordinal SEM UI PASS
+CFA UI PASS
+Ordinal UI OK
+Resource UI OK: reject before read, lazy CSV, preview count and 3-result retention
+Games–Howell UI OK: only significant comparison rows are highlighted
+UI state tests OK: setup, upload, schema, themes, history and new-data prediction lifecycle

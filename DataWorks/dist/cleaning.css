@@ -1,0 +1,30 @@
+#cleaning{width:min(1240px,96vw);max-width:96vw;max-height:94vh;padding:0;border:0;border-radius:16px;color:#19374b;background:#f4f7fa;box-shadow:0 18px 60px #10263b45;overflow:auto}
+#cleaning::backdrop{background:#10263b88}
+#cleaning :is(header,footer,#cl-form,#cl-limits){display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#cleaning :is(header,footer){position:static;background:white;padding:14px 20px;color:inherit;height:auto}
+#cleaning h2{margin:0 auto 0 0;font-size:20px}
+#cleaning .cl-grid{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;padding:18px}
+#cleaning :is(main,aside,article){display:block;min-width:0;padding:14px;border-radius:12px;background:white;overflow-wrap:anywhere}
+#cleaning aside{max-height:59vh;overflow:auto}
+#cleaning main{height:auto;overflow:visible}
+#cleaning :is(button,input,select){width:auto;max-width:100%;min-width:0;margin:3px;padding:7px;border:1px solid #bfced9;border-radius:7px;color:inherit;background:white;font:inherit}
+#cleaning button{cursor:pointer}
+#cleaning button:disabled{opacity:.45;cursor:default}
+#cleaning button:hover{background:#def0fa}
+#cleaning #cl-issues button{width:96%;text-align:left;display:block;margin:8px 0;white-space:normal}
+#cleaning #cl-issues button[aria-current]{background:#e0f4ef;border-color:#087b69;color:#075e53;font-weight:700}
+#cleaning :is(#cl-save,#cl-apply,#cl-run){background:#086d62;color:white}
+#cleaning label{display:inline-block;max-width:100%;font-weight:600}
+#cleaning small{display:block;color:#486378;flex-basis:100%}
+#cleaning #cl-table{max-height:260px;overflow:auto;margin:10px 0}
+#cleaning table{width:100%;font-size:13px}
+#cleaning td{max-width:300px;white-space:normal;overflow-wrap:anywhere}
+#cleaning td input[type=text],#cleaning td input:not([type]){width:110px}
+#cleaning #cl-charts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+#cleaning article{background:#f1f6f9}
+#cleaning svg{width:100%;display:block}
+#cleaning #cl-error{color:#ae3421}
+#cleaning details{overflow-wrap:anywhere;max-width:100%}
+#cleaning summary{cursor:pointer}
+@media(max-width:760px){#cleaning .cl-grid,#cleaning #cl-charts{grid-template-columns:1fr;padding:6px}#cleaning aside{max-height:155px}}
+.dataset-picker .clean-pending{padding:4px 8px;color:#854100;background:#fff1d6;border-radius:6px;font-weight:600;font-size:13px}

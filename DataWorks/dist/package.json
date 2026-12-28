@@ -1,0 +1,8 @@
+{
+  "name": "o-stats-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Browser-local statistics and machine learning with Pyodide",
+  "scripts": {"start": "node server.cjs", "test": "node tests/test-variable-labels.cjs && node tests/test-structure.cjs && node tests/run.cjs", "test:structure": "node tests/test-structure.cjs", "check": "node --check app.js && node --check variable-labels.js && node --check worker.js && node --check server.cjs"},
+  "devDependencies": {"pyodide": "0.29.0", "jsdom": "26.1.0"}
+}

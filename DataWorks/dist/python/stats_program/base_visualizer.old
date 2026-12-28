@@ -1,0 +1,38 @@
+"""Create figures from a completed analysis without rerunning it."""
+from abc import ABC, abstractmethod
+
+from stats_program.graph_output import GraphOutput
+
+
+class BaseVisualizer(ABC):
+    def __init__(self, analysis):
+        self.analysis = analysis
+
+    def visualize(self, color='tab:blue', single_figure=True) -> GraphOutput:
+        """Draw all plots together when single_figure is true, otherwise separately."""
+        import matplotlib.pyplot as plt
+
+        if not self.analysis.results:
+            raise ValueError('先に分析を実行してください。')
+        plots = self._create_plots()
+        if single_figure:
+            rows = (len(plots) + 1) // 2
+            figure, axes = plt.subplots(rows, 2, squeeze=False, figsize=(12, 4 * rows), layout='constrained')
+            for ax, (title, draw) in zip(axes.flat, plots):
+                draw(ax, color)
+                ax.set_title(title)
+            for ax in list(axes.flat)[len(plots):]:
+                ax.set_visible(False)
+            return GraphOutput({self.analysis_name: figure})
+
+        graphs = {}
+        for title, draw in plots:
+            figure, ax = plt.subplots(layout='constrained')
+            draw(ax, color)
+            ax.set_title(title)
+            graphs[title] = figure
+        return GraphOutput(graphs)
+
+    @abstractmethod
+    def _create_plots(self):
+        """Return (title, draw) pairs. Each draw function receives an axes and a color."""

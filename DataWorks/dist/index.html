@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="CSVをブラウザ内で分析するDataWorks。Pyodideによる統計処理・機械学習。">
+  <title>DataWorks｜統計・機械学習</title>
+  <link rel="stylesheet" href="style.css?v=observation-csv-1">
+  <link rel="stylesheet" href="data-structure/style.css?v=edge-9">
+  <script src="data-structure/csv.js?v=issues1" defer></script>
+  <script src="data-structure/metrics.js?v=dash2" defer></script>
+  <script src="data-structure/details.js?v=dash2" defer></script>
+  <script src="data-structure/view.js?v=issues1" defer></script>
+  <link rel="stylesheet" href="observation/style.css?v=sync-1">
+  <script src="observation/settings.js?v=sync-1" defer></script>
+  <script src="observation/tiles.js?v=5" defer></script>
+  <script src="observation/evaluation.js?v=sync-1" defer></script>
+  <script src="observation/features.js?v=sync-1" defer></script>
+  <script src="observation/prediction.js?v=sync-1" defer></script>
+  <link rel="stylesheet" href="dashboard/style.css?v=quality-clean1">
+  <script src="dashboard/filters.js?v=3" defer></script>
+  <script src="dashboard/groups.js?v=drafts1" defer></script>
+  <script src="dashboard/insights.js?v=3" defer></script>
+  <script src="dashboard/layout.js?v=4" defer></script>
+  <script src="dashboard/widgets.js?v=4" defer></script>
+  <script src="dashboard/export.js?v=4" defer></script>
+  <script src="dashboard/view.js?v=quality-dup1" defer></script>
+  <script src="observation/controller.js?v=drafts1" defer></script>
+  <script src="variable-labels.js?v=1" defer></script>
+  <link rel="stylesheet" href="cleaning.css?v=drafts1">
+  <script src="cleaning.js?v=quality-dup1" defer></script>
+  <script src="app.js?v=quality-dup1" defer></script>
+</head>
+<body data-mode="stats">
+  <header class="app-header">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">D</span><h1>DataWorks</h1></div>
+    <nav id="steps" class="steps" aria-label="操作ステップ"></nav>
+    <label class="label-mode">変数表示 <select id="label-mode"><option value="name">変数名</option><option value="label">ラベル</option><option value="both" selected>両方</option></select></label>
+    <span class="privacy">データはブラウザ内で処理</span>
+  </header>
+  <div id="message" class="message" role="status" aria-live="polite" hidden></div>
+  <div id="observation-dataset" hidden></div>
+  <main id="structure" hidden aria-label="データの観察"></main>
+  <div class="app-layout" id="layout">
+    <aside class="controls" aria-label="操作パネル"><div id="controls"></div></aside>
+    <div id="divider" class="divider" role="separator" aria-label="左右のペイン幅" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="55" aria-valuenow="35" tabindex="0"></div>
+    <main class="output" aria-label="結果出力"><div class="output-heading"><h2 id="output-title">はじめに</h2><span id="mode-tag" class="tag">統計処理</span></div><div id="output"></div></main>
+  </div>
+  <noscript>このアプリを利用するにはJavaScriptを有効にしてください。</noscript>
+</body>
+</html>

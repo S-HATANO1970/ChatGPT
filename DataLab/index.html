@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef5ff">
+  <title>DataLab｜統計分析・教師あり学習</title>
+  <link rel="stylesheet" href="style.css?v=effects20" />
+</head>
+<body>
+  <a class="skip" href="#top">メインコンテンツへ</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <svg viewBox="0 0 38 38" width="38" height="38" aria-hidden="true">
+          <rect width="38" height="38" rx="11" style="fill:var(--primary)"/>
+          <path d="M10 28h18M10 28V10" style="stroke:var(--accent)" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M15 24v-5m5 5V15m5 9V11" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="25" cy="11" r="2" style="fill:var(--accent-line)"/>
+        </svg>
+        <span>DataLab<small>データサイエンス・AI入門</small></span>
+      </a>
+      <span class="course">統計分析・教師あり学習 実習</span>
+    </div>
+  </header>
+
+  <main id="top" class="shell" tabindex="-1">
+    <nav class="mode-switch" aria-label="実習画面の切り替え">
+      <button id="data-mode-button" type="button" aria-controls="data-view" aria-pressed="true"><span class="mode-number" aria-hidden="true">01</span> データの観察</button>
+      <button id="statistics-mode-button" type="button" aria-controls="analysis-view" aria-pressed="false"><span class="mode-number" aria-hidden="true">02</span> 統計分析</button>
+      <button id="machine-learning-mode-button" type="button" aria-controls="analysis-view" aria-pressed="false"><span class="mode-number" aria-hidden="true">03</span> 教師あり学習</button>
+    </nav>
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">STATISTICS &amp; MACHINE LEARNING</p>
+        <h1 id="page-title">データの観察</h1>
+        <p id="page-description" class="hero-description">サンプルや手元のCSVを読み込み、変数の型やデータの内容を確認します。</p>
+      </div>
+      <svg class="hero-art" viewBox="0 0 235 120" aria-hidden="true">
+        <defs><pattern id="hero-grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" style="stroke:var(--accent-line)"/></pattern></defs>
+        <rect x="14" y="4" width="210" height="108" rx="12" fill="url(#hero-grid)" style="stroke:var(--accent-line)"/>
+        <path d="M35 93h168M35 93V23" style="stroke:var(--focus)" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M58 92V76h18v16m8 0V61h18v31m8 0V69h18v23m8 0V48h18v44m8 0V35h18v57" style="fill:var(--accent-line)"/>
+        <path d="m62 76 34-23 25 7 36-24 28-10" fill="none" style="stroke:var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <g style="fill:var(--primary)"><circle cx="62" cy="76" r="3.5"/><circle cx="96" cy="53" r="3.5"/><circle cx="121" cy="60" r="3.5"/><circle cx="157" cy="36" r="3.5"/><circle cx="185" cy="26" r="3.5"/></g>
+      </svg>
+    </section>
+  <div id="data-view">
+    <section class="sample-toolbar" aria-labelledby="sample-heading">
+      <div class="section-head">
+        <h2 id="sample-heading">データセットを選択</h2>
+        <span class="data-pill">教材用の架空データ</span>
+      </div>
+      <div class="guide-head">
+        <span>おすすめの分析　<span class="topic-tag">統計分析</span> <span class="topic-tag ml-topic">教師あり学習</span></span>
+        <button type="button" id="guide-toggle" aria-expanded="false" aria-controls="sample-guide">分析別の対応表を開く</button>
+      </div>
+      <div id="sample-guide" hidden>
+        <p class="small" id="guide-help">★ おすすめ　○ 実行可能　— 対応なし　｜　初期の変数設定での対応です。表の上部でデータ名を選ぶと読み込めます。</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="分析別のサンプル対応表"><table id="guide-table" aria-describedby="guide-help"></table></div>
+      </div>
+      <div class="data-subnav" role="group" aria-label="教材の種類">
+        <button id="basic-samples" type="button" aria-pressed="true">基本サンプル（5）</button>
+        <button id="shared-samples" type="button" aria-pressed="false">PatternLab 共通（4）</button>
+      </div>
+      <div id="sample-buttons" class="sample-buttons"></div>
+      <div id="shared-buttons" class="sample-buttons" hidden></div>
+      <section id="practice" class="panel" hidden aria-labelledby="practice-title">
+        <div class="section-head"><span id="practice-label" class="section-kicker"></span><button id="practice-start" type="button">条件を設定して実行</button></div>
+        <h3 id="practice-title"></h3>
+        <p id="practice-steps"></p>
+        <p id="practice-conditions" class="small muted"></p>
+        <details id="practice-answer"><summary>読み取りの例を見る</summary><p id="practice-example"></p></details>
+        <div id="pattern-follow" hidden>
+          <h3>PatternLabで続ける</h3>
+          <p id="pattern-steps"></p>
+          <a id="pattern-link" target="_blank" rel="noopener">同じ教材をPatternLabで開く ↗</a>
+          <p class="small muted">別々に配布されている場合は、PatternLabで同名の教材を選んでください。統合分析の結果CSVをDataLabに読み込むと、クラスタ別に元の変数を比較できます。</p>
+        </div>
+      </section>
+      <p id="practice-message" role="status" class="small muted"></p>
+    </section>
+    <div class="csv-controls">
+      <div><label for="csv-file">CSV を読み込む</label><p id="csv-format" class="small muted">UTF-8 / Shift_JIS・カンマ区切り・先頭行に列名。</p></div>
+      <input id="csv-file" type="file" accept=".csv,text/csv" aria-describedby="csv-format">
+      <button id="restore-csv" type="button" aria-pressed="false" hidden>読み込んだ CSV を表示</button>
+    </div>
+      <p id="csv-status" class="small muted" role="status" aria-live="polite">空欄とNAは欠損値として扱います。ファイルを選択してください。</p>
+
+    <div id="dataset" hidden>
+      <section class="panel">
+        <h2 id="file-name">未選択</h2>
+        <div class="data-pills"><span id="dataset-source" class="data-pill"></span><span id="row-count" class="data-pill"></span><span id="column-count" class="data-pill"></span></div>
+        <p id="dataset-description" class="small muted"></p>
+        <div class="variable-list-header"><h3>変数一覧</h3><button id="reopen-variable-list" type="button" hidden>再設定</button></div>
+        <div id="variable-list-content">
+          <p class="small muted">変数の型を設定します。分析に使う変数は各分析画面で選びます。</p>
+          <ul id="variable-rows" class="variable-list"></ul>
+          <div class="variable-list-actions"><button id="complete-variable-settings" type="button">設定完了</button></div>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>データの中身</h2>
+        <p class="small muted">変数を選び、値の分布や欠損、外れ値の候補を確認できます。</p>
+        <div class="data-subnav" role="group" aria-label="データの表示">
+          <button id="data-raw-button" type="button" aria-pressed="true">元データ</button>
+          <button id="data-stats-button" type="button" aria-pressed="false">基本統計量</button>
+          <button id="data-hist-button" type="button" aria-pressed="false">分布を見る</button>
+          <button id="data-check-button" type="button" aria-pressed="false">欠損・外れ値</button>
+        </div>
+        <p id="data-preview-status" class="small muted" role="status"></p>
+        <div id="data-raw">
+          <div class="table-wrap" tabindex="0" role="region" aria-label="元データ"><table><thead id="preview-head"></thead><tbody id="preview-body"></tbody></table></div>
+          <div class="data-pager"><span id="preview-caption" class="small muted" aria-live="polite"></span><div><button id="preview-prev" type="button">前へ</button> <button id="preview-next" type="button">次へ</button></div></div>
+        </div>
+        <div id="data-stats" hidden>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="基本統計量"><table><thead><tr><th>変数</th><th>有効件数</th><th>欠損</th><th>平均</th><th>標準偏差</th><th>最小</th><th>第1四分位数</th><th>中央値</th><th>第3四分位数</th><th>最大</th><th>四分位範囲</th></tr></thead><tbody id="data-stats-rows"></tbody></table></div>
+          <p class="small muted">標準偏差は値のばらつきの大きさを表します。ここでは標本標準偏差を使います。</p>
+        </div>
+        <div id="observe-controls" hidden>
+          <label for="preview-hist-var">変数を選ぶ</label> <select id="preview-hist-var"></select>
+          <p class="small" id="observe-counts"></p>
+        </div>
+        <div id="data-hist" hidden>
+          <div id="observe-numeric">
+            <h3>ヒストグラム</h3>
+            <div class="row"><label for="observe-bins">階級数</label><input id="observe-bins" type="range" min="1" max="30" value="10"><output id="observe-bin-label">10</output>
+            <label><input type="checkbox" id="observe-relative"> 相対度数（%）</label></div>
+            <svg id="preview-histogram" viewBox="0 0 760 360" role="img" aria-label="量的変数のヒストグラム"></svg>
+            <h3>箱ひげ図</h3>
+            <svg id="observe-box" viewBox="0 0 660 114" role="img" aria-label="箱ひげ図"></svg>
+            <p id="observe-quartiles" class="small"></p>
+            <p class="small muted">箱は中央の50%の範囲、箱の中の線は中央値です。ひげは外れ値候補を除いた両端の値まで伸び、オレンジの点は外れ値候補を示します。</p>
+          </div>
+          <div id="observe-category" hidden>
+            <h3>カテゴリー別の度数と割合</h3>
+            <p class="small muted">欠損を除いた件数を100%として、件数が多い順に表示します。</p>
+            <div class="table-wrap"><table><thead><tr><th>カテゴリー</th><th>件数</th><th>割合</th></tr></thead><tbody id="observe-frequency"></tbody></table></div>
+          </div>
+        </div>
+        <div id="data-check" hidden>
+          <p id="observe-rule" class="small muted"></p>
+          <p id="observe-status" role="status"></p>
+          <div class="table-wrap"><table><thead><tr><th>元データID</th><th>種類</th><th>値</th></tr></thead><tbody id="observe-issues"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="analysis-view" class="app-layout" hidden>
+    <div class="dataset-context">
+      <p class="current-dataset"><span>使用中のデータセット</span><strong id="analysis-file-name">未選択</strong></p>
+      <button id="practice-review" type="button" hidden>実習課題に戻る</button>
+      <button id="find-sample" type="button">この分析に使えるサンプル</button>
+      <button id="return-to-data" type="button">データの観察へ</button>
+    </div>
+    <aside class="sidebar" aria-label="操作パネル">
+      <div id="statistics-controls">
+      <nav class="method-menu panel" aria-label="統計分析の手法">
+        <button type="button" data-method="summary" aria-pressed="true"><small>分布を見る</small>単変量分析</button>
+        <button type="button" data-method="ttest" aria-pressed="false"><small>平均を比べる・2群</small>対応のないt検定</button>
+        <button type="button" data-method="anova" aria-pressed="false"><small>平均を比べる・全群</small>一元配置分散分析・多重比較</button>
+        <button type="button" data-method="correlation" aria-pressed="false"><small>関連を調べる</small>相関分析</button>
+        <button type="button" data-method="cross" aria-pressed="false"><small>関連を調べる</small>クロス集計・独立性検定</button>
+        <button type="button" data-method="linear" aria-pressed="false"><small>数値の関係を調べる</small>単回帰・重回帰分析</button>
+        <button type="button" data-method="logistic" aria-pressed="false"><small>2値の結果を調べる</small>ロジスティック回帰</button>
+      </nav>
+      <section class="panel">
+        <p class="section-kicker"><span id="method-title">単変量分析</span></p>
+        <div class="variable-control">
+          <label for="target-variable" class="control-label">集計対象</label>
+          <span class="type-badges"><span class="type-badge quantitative">量的変数</span></span>
+          <select id="target-variable" aria-label="集計対象" disabled></select>
+        </div>
+        <div id="logistic-controls" hidden>
+          <div class="variable-control"><label for="logistic-target">目的変数（2値）</label><select id="logistic-target"></select></div>
+          <div class="variable-control"><label for="logistic-event">注目する結果（1）</label><select id="logistic-event"></select></div>
+          <p class="small muted" id="logistic-reference"></p>
+        </div>
+        <div id="correlation-controls" class="variable-control" hidden>
+          <label class="control-label" for="correlation-method">相関係数</label>
+          <select id="correlation-method"><option value="pearson">Pearson（直線的な関係）</option><option value="spearman">Spearman（順位の関係）</option></select>
+          <div class="row"><button type="button" id="correlation-all">すべて選択</button><button type="button" id="correlation-none">すべて解除</button></div>
+        </div>
+        <div hidden class="variable-control" id="predictor-controls" data-selection-mode="multiple">
+          <span class="control-label">説明変数（複数選択）</span>
+          <fieldset><legend>量的変数</legend><div id="numeric-predictor-options" class="predictor-option-list"></div></fieldset>
+          <fieldset><legend>質的変数</legend><div id="category-predictor-options" class="predictor-option-list"></div></fieldset>
+        </div>
+        <div id="pair-controls" hidden>
+          <div class="variable-control"><label for="first-group">第1群</label><select id="first-group"></select></div>
+          <div class="variable-control"><label for="second-group">第2群</label><select id="second-group"></select></div>
+          <p class="small muted" id="pair-help" role="status"></p>
+        </div>
+        <p id="analysis-empty" class="small muted">サンプルまたはCSVを読み込むと量的な目的変数と説明変数を選べます。</p>
+        <button id="statistics-run-button" type="button" disabled>分析を実行</button>
+        
+      </section>
+
+      <section class="panel" hidden>
+        <p class="section-kicker">クロス集計・独立性検定</p>
+        <div class="variable-control">
+          <label for="cross-row-variable" class="control-label">第一分類項目</label>
+          <span class="type-badges"><span class="type-badge qualitative">質的変数</span></span>
+          <select id="cross-row-variable" aria-label="クロス集計の第一分類項目" disabled></select>
+        </div>
+        <div class="variable-control">
+          <label for="cross-column-variable" class="control-label">第二分類項目</label>
+          <span class="type-badges"><span class="type-badge qualitative">質的変数</span></span>
+          <select id="cross-column-variable" aria-label="クロス集計の第二分類項目" disabled></select>
+        </div>
+        <p id="cross-selection-help" class="small muted">クロス集計には異なる質的変数を2つ選択してください。</p>
+        <button id="cross-run-button" type="button" disabled>クロス集計を実行</button>
+      </section>
+      </div>
+      <section id="machine-learning-menu" hidden>
+      <nav class="method-menu panel" aria-label="教師あり学習の手法">
+        <button type="button" data-method="regression" aria-pressed="true"><small>数値を予測する</small>回帰</button>
+        <button type="button" data-method="classifier" aria-pressed="false"><small>カテゴリーを予測する</small>分類</button>
+        <button type="button" data-method="compare" aria-pressed="false"><small>同じデータで比べる</small>モデル比較</button>
+        <button type="button" data-method="overfit" aria-pressed="false"><small>モデルを評価する</small>過学習・多項式と決定木</button>
+      </nav>
+      <div class="panel machine-learning-menu">
+        <div id="compare-settings" hidden>
+          <h2>モデル比較</h2>
+          <div class="variable-control"><label for="compare-task">予測したいもの</label>
+            <select id="compare-task"><option value="regression">数値（回帰）</option><option value="classifier">カテゴリー（分類）</option></select>
+          </div>
+          <div class="variable-control"><label for="compare-folds">評価方法</label>
+            <select id="compare-folds">
+              <option value="1">1回分割（ホールドアウト）</option>
+              <option value="3">3分割交差検証</option>
+              <option value="5">5分割交差検証</option>
+              <option value="10">10分割交差検証</option>
+            </select>
+          </div>
+          <p id="cv-help" class="small muted" hidden></p>
+          <p class="small muted" id="compare-help"></p>
+        </div>
+        <div class="regression-settings">
+        <h2>回帰</h2>
+        <p class="small muted">学習データで前処理とモデルを学習し、テストデータで未知データへの予測性能を評価します。</p>
+        <div class="ml-settings">
+          <div class="variable-control">
+            <label for="ml-target-variable" class="control-label">目的変数</label>
+            <span class="type-badges"><span class="type-badge quantitative">量的変数</span></span>
+            <select id="ml-target-variable" aria-label="教師あり学習の目的変数" disabled></select>
+          </div>
+          <div class="variable-control" id="ml-predictor-controls">
+            <span class="control-label">説明変数（複数選択）</span>
+            <fieldset><legend>量的変数</legend><div id="ml-numeric-predictor-options" class="predictor-option-list"></div></fieldset>
+            <fieldset><legend>質的変数</legend><div id="ml-category-predictor-options" class="predictor-option-list"></div></fieldset>
+          </div>
+          <label for="ml-model">回帰モデル</label>
+          <select id="ml-model" class="classifier-model-select"></select>
+          <p id="ml-selection-help" class="small muted">サンプルまたはCSVを読み込むと目的変数と説明変数を選択できます。</p>
+
+          <button id="ml-run-button" class="ml-run-button" type="button" disabled>学習・評価を実行</button>
+          <p id="ml-status" class="small muted" role="status" aria-live="polite">サンプルまたはCSVを読み込んでください。</p>
+        </div>
+        </div>
+        <div class="overfit-settings" hidden>
+          <p class="section-kicker">過学習</p>
+          <div class="variable-control"><label for="overfit-model">実験するモデル</label>
+            <select id="overfit-model"><option value="polynomial">多項式回帰</option><option value="tree">決定木回帰</option></select>
+          </div>
+          <p class="small muted">量的変数1つを使い、モデルの複雑さとテスト誤差の変化を観察します。</p>
+          <div class="variable-control">
+            <label for="overfit-target-variable" class="control-label">目的変数</label>
+            <span class="type-badges"><span class="type-badge quantitative">量的変数</span></span>
+            <select id="overfit-target-variable" aria-label="過学習分析の目的変数" disabled></select>
+          </div>
+          <div class="variable-control">
+            <label for="overfit-predictor-variable" class="control-label">説明変数</label>
+            <span class="type-badges"><span class="type-badge quantitative">量的変数</span></span>
+            <select id="overfit-predictor-variable" aria-label="過学習分析の説明変数" disabled></select>
+          </div>
+          <label for="overfit-degree"><span id="complexity-label">多項式の次数</span> <output id="overfit-degree-label">1次</output></label>
+          <input id="overfit-degree" type="range" min="1" max="15" step="1" value="1">
+          <button id="overfit-run-button" class="ml-run-button" type="button" disabled>過学習分析を実行</button>
+          <p id="overfit-status" class="small muted" role="status" aria-live="polite">量的変数を2つ選択してください。</p>
+        </div>
+        <div class="classification-settings" hidden>
+          <h2>分類モデル</h2>
+          <p class="small muted">説明変数から目的変数のカテゴリーを予測します。目的変数は質的変数です。</p>
+          <div class="variable-control">
+            <label for="classifier-target-variable" class="control-label">目的変数（予測するカテゴリー）</label>
+            <span class="type-badges"><span class="type-badge qualitative">質的変数</span></span>
+            <select id="classifier-target-variable" aria-label="分類モデルの目的変数" disabled></select>
+          </div>
+          <div class="variable-control" id="classifier-predictor-controls">
+            <span class="control-label">説明変数（予測に使う情報・複数選択）</span>
+            <fieldset><legend>量的変数</legend><div id="classifier-numeric-options" class="predictor-option-list"></div></fieldset>
+            <fieldset><legend>質的変数</legend><div id="classifier-category-options" class="predictor-option-list"></div></fieldset>
+          </div>
+          <label for="classifier-model">分類モデル</label>
+          <select id="classifier-model" class="classifier-model-select"></select>
+          <p id="classifier-selection-help" class="small muted">サンプルまたはCSVを読み込むと目的変数と説明変数を選択できます。</p>
+          <button id="classifier-run-button" class="ml-run-button" type="button" disabled>分類モデルを学習・評価</button>
+          <p id="classifier-status" class="small muted" role="status" aria-live="polite">サンプルまたはCSVを読み込んでください。</p>
+        </div>
+        <fieldset id="compare-models" hidden>
+          <legend>比較するモデル</legend>
+          <div class="row"><button type="button" id="models-all">すべて選択</button>
+            <button type="button" id="models-none">すべて解除</button></div>
+          <div id="model-options"></div>
+          <div id="model-count" class="small" role="status"></div>
+        </fieldset>
+        <button id="compare-run" class="ml-run-button" type="button" hidden>同じ条件で比較する</button>
+        <div class="ml-settings"><hr><h3>共通の学習条件</h3>
+          <p class="small muted">乱数シードを変えると訓練・テストの分け方が変わります。分類では各カテゴリーの比率をなるべく保ちます。</p>
+          <div id="holdout-options">
+          <label for="ml-test-fraction">テストデータの割合 <output id="ml-test-fraction-label">20%</output></label>
+          <input id="ml-test-fraction" type="range" min="10" max="50" step="5" value="20">
+          </div>
+          <label for="ml-random-seed">乱数シード</label>
+          <input id="ml-random-seed" type="number" min="0" step="1" value="42">
+        </div>
+      </div>
+      </section>
+    </aside>
+
+    <div class="main-content">
+      <div id="empty-workspace" class="panel"><h2>分析ワークスペース</h2><p class="muted">「データの観察」でサンプルまたはCSVを読み込むと、分析を始められます。</p></div>
+      <section id="machine-learning-workspace" class="panel machine-learning-workspace" hidden>
+        <section id="compare-panel" hidden>
+          <h2>訓練データとテストデータの成績</h2>
+          <p class="small muted">各モデルに同じ行を割り当て、欠損の補完や標準化には訓練データだけを使います。</p>
+          <p id="compare-status" role="status"></p>
+          <div id="compare-results" hidden>
+            <section id="cv-summary" hidden>
+              <h3 id="cv-title"></h3>
+              <p class="small">テストに使う組を順に入れ替えます。各回を選ぶと、その回のグラフと評価表に切り替わります。</p>
+              <div id="cv-switch" role="group" aria-label="表示する検証回"></div>
+              <p id="cv-caption" class="small" role="status"></p>
+            </section>
+            <div class="row"><label for="compare-metric">比べる指標</label><select id="compare-metric"></select></div>
+            <div id="score-guide" role="status" aria-atomic="true">
+              <span id="score-arrow" aria-hidden="true"></span>
+              <div><span id="score-kind"></span><strong id="score-rule"></strong>
+                <div id="score-hint"></div></div>
+            </div>
+            <p id="compare-explain" class="small muted"></p>
+            <p id="compare-reading"></p>
+            <div id="compare-chart" role="group" aria-label="訓練とテストの比較" aria-describedby="score-rule score-hint"></div>
+            <p class="small muted">訓練での成績が良くてもテストで大きく悪化するときは、過学習の可能性があります。分け方によって順位が変わることもあります。</p>
+            <h3 id="compare-table-title">テストデータの評価指標</h3>
+            <div class="table-wrap"><table><thead id="compare-head"></thead><tbody id="compare-rows"></tbody></table></div>
+            <details id="cv-detail" hidden><summary id="cv-detail-title"></summary>
+              <div class="table-wrap"><table><thead id="cv-head"></thead><tbody id="cv-rows"></tbody></table></div>
+            </details>
+            <p id="compare-note" class="small muted"></p>
+            <details><summary id="compare-case-title">テストデータの予測を1件ずつ比べる</summary>
+              <div class="table-wrap"><table><thead id="compare-case-head"></thead><tbody id="compare-cases"></tbody></table></div>
+              <div class="data-pager"><span id="compare-page"></span><div><button id="compare-prev" type="button">前へ</button> <button id="compare-next" type="button">次へ</button></div></div>
+            </details>
+            <p class="small muted">ここでの比較は実習用です。比較をもとにモデルを選んだ場合、最終的な性能評価には別の未使用データが必要です。</p>
+          </div>
+        </section>
+        <div id="ml-regression-results-panel">
+        <h2>回帰モデルの評価</h2>
+        <p id="ml-description" class="small muted"></p>
+        <p class="small muted">以下は分割したテストデータに対する予測性能です。テストデータはモデルや前処理の学習には使いません。</p>
+        <p id="ml-warning" class="small muted" role="status" aria-live="polite"></p>
+        <section id="ml-results" hidden>
+          <button type="button" data-compare="regression">この条件でほかの回帰モデルと比較</button>
+          <div class="summary">
+            <div class="metric"><span>有効データ数</span><strong id="ml-total-count">—</strong></div>
+            <div class="metric"><span>学習データ数</span><strong id="ml-train-count">—</strong></div>
+            <div class="metric"><span>テストデータ数</span><strong id="ml-test-count">—</strong></div>
+          </div>
+          <section class="panel"><h3>テストデータでの予測性能</h3>
+            <div class="table-wrap"><table><thead><tr><th>指標</th><th>値</th><th>説明</th></tr></thead><tbody>
+              <tr><th>RMSE</th><td id="ml-rmse">—</td><td>誤差の大きさです。大きな誤差の影響を受けやすい指標です。</td></tr>
+              <tr><th>MAE</th><td id="ml-mae">—</td><td>予測値と実測値の絶対誤差の平均です。</td></tr>
+              <tr><th>R²</th><td id="ml-r-squared">—</td><td>テストデータでの予測の当てはまりです。負の値になる場合もあります。</td></tr>
+            </tbody></table></div>
+          </section>
+          <section class="panel"><h3>実測値と予測値</h3><p class="small muted">横軸が実測値、縦軸が予測値です。破線は予測が完全に一致する45度線です。</p>
+            <svg id="ml-prediction-plot" viewBox="0 0 760 440" role="img" aria-label="テストデータの実測値と予測値の散布図"></svg>
+          </section>
+          <section class="panel"><h3>テストデータの予測一覧</h3><div class="table-wrap" style="max-height:480px"><table><thead><tr><th>CSV行</th><th>実測値</th><th>予測値</th></tr></thead><tbody id="ml-prediction-rows"></tbody></table></div></section>
+          <section class="panel new-prediction-panel"><h3>新しいデータで予測</h3>
+            <p class="small muted">説明変数の値を1行分入力すると、学習済み回帰モデルで目的変数を予測します。</p>
+            <div id="ml-new-predictor-fields" class="new-prediction-fields"></div>
+            <button id="ml-new-predict-button" class="ml-run-button" type="button" disabled>入力値で予測</button>
+            <p id="ml-new-prediction-output" class="new-prediction-output" role="status" aria-live="polite"></p>
+          </section>
+        </section>
+        </div>
+        <section id="overfit-results-panel" hidden>
+          <h2 id="overfit-title">過学習（多項式回帰）</h2>
+          <p id="overfit-help" class="small muted">次数を上げたとき、訓練誤差が下がってもテスト誤差が上がる場合は、過学習の可能性があります。</p>
+          <p id="overfit-warning" class="small muted" role="status" aria-live="polite"></p>
+          <div id="overfit-results" hidden>
+            <div class="summary">
+              <div class="metric"><span>有効データ数</span><strong id="overfit-total-count">—</strong></div>
+              <div class="metric"><span>学習データ数</span><strong id="overfit-train-count">—</strong></div>
+              <div class="metric"><span>テストデータ数</span><strong id="overfit-test-count">—</strong></div>
+            </div>
+            <section class="panel"><h3>学習誤差とテスト誤差</h3>
+              <div class="table-wrap"><table><thead><tr><th>誤差指標</th><th>学習データ</th><th>テストデータ</th></tr></thead><tbody>
+                <tr><th>RMSE</th><td id="overfit-train-rmse">—</td><td id="overfit-test-rmse">—</td></tr>
+                <tr><th>MAE</th><td id="overfit-train-mae">—</td><td id="overfit-test-mae">—</td></tr>
+              </tbody></table></div>
+              <p class="small muted">RMSEは大きな誤差の影響を受けやすく、MAEは絶対誤差の平均です。学習誤差とテスト誤差の差を次数ごとに比べてください。</p>
+            </section>
+            <section class="panel"><h3 id="fit-title">多項式回帰曲線</h3>
+              <p id="overfit-chart-caption" class="small muted"></p>
+              <svg id="overfit-chart" viewBox="0 0 820 480" role="img" aria-label="学習・テストデータと多項式回帰曲線"></svg>
+            </section>
+            <section class="panel"><h3>試したモデルを比較</h3>
+              <p class="small muted">RMSEは小さいほど良い成績です。訓練の線が下がり、テストの線が上がるところを探しましょう。</p>
+              <div class="fit-key"><span>● 訓練 RMSE</span><span>◆ テスト RMSE</span></div>
+              <div id="fit-history-charts"></div>
+              <p id="degree-reading" class="small" role="status"></p>
+              <div class="table-wrap"><table><thead><tr><th>モデル・設定</th><th>訓練 RMSE</th><th>テスト RMSE</th><th>差（テスト − 訓練）</th></tr></thead><tbody id="degree-history"></tbody></table></div>
+              <p class="small muted">同じ分割で試した設定を記録します。目的変数・説明変数・分割条件を変えると履歴をリセットします。テスト結果を見て設定を選んだ場合、最終評価には別の未使用データが必要です。</p>
+            </section>
+          </div>
+        </section>
+        <section id="classifier-results-panel" hidden>
+          <h2>分類モデルの評価</h2>
+          <p id="classifier-description" class="small muted"></p>
+          <p id="classifier-warning" class="small muted" role="status" aria-live="polite"></p>
+          <div id="classifier-results" hidden>
+            <button type="button" data-compare="classifier">この条件でほかの分類モデルと比較</button>
+            <div class="summary">
+              <div class="metric"><span>有効データ数</span><strong id="classifier-total-count">—</strong></div>
+              <div class="metric"><span>訓練データ数</span><strong id="classifier-train-count">—</strong></div>
+              <div class="metric"><span>テストデータ数</span><strong id="classifier-test-count">—</strong></div>
+              <div class="metric"><span>正解率（テスト）</span><strong id="classifier-accuracy">—</strong></div>
+            </div>
+            <section class="panel"><h3>カテゴリーごとのデータ数</h3>
+              <div class="table-wrap"><table><thead><tr><th>カテゴリー</th><th>全体</th><th>訓練データ</th><th>テストデータ</th></tr></thead><tbody id="classifier-class-counts"></tbody></table></div>
+            </section>
+            <section class="panel"><h3>混同行列</h3>
+              <p class="small muted">行は実際のカテゴリー、列はモデルの予測カテゴリーです。対角線上の件数が正しく分類できた数です。</p>
+              <div class="table-wrap"><table><thead id="classifier-confusion-head"></thead><tbody id="classifier-confusion-body"></tbody></table></div>
+            </section>
+            <section class="panel"><h3>カテゴリー別・平均評価指標</h3>
+              <div class="table-wrap"><table><thead><tr><th>対象</th><th>適合率</th><th>再現率</th><th>F1スコア</th><th>テスト件数</th></tr></thead><tbody id="classifier-metric-rows"></tbody></table></div>
+              <p class="small muted">適合率は陽性と予測した中で実際に陽性だった割合、再現率は実際の陽性を陽性と予測できた割合です。F1スコアは両者のバランスを表します。</p>
+            </section>
+            <section id="classifier-positive-panel" class="panel" hidden><h3>陽性クラスを基準にした指標（二値分類）</h3>
+              <label for="classifier-positive-class">陽性クラス</label>
+              <select id="classifier-positive-class"><option value="">陽性クラスを選択してください</option></select>
+              <div class="table-wrap"><table><thead><tr><th>陽性クラス</th><th>適合率</th><th>再現率</th><th>F1スコア</th></tr></thead><tbody id="classifier-positive-rows"></tbody></table></div>
+            </section>
+            <section class="panel"><h3>この結果の見方</h3>
+              <p id="classifier-model-explanation" class="small"></p>
+              <p class="small muted">モデルは訓練データで学習し、テストデータは予測性能の評価にのみ使用します。正解率だけではカテゴリーごとの性能差が分からない場合があるため、カテゴリー数に偏りがあるときは適合率・再現率・F1スコアと混同行列も確認してください。この分類評価は回帰分析の係数や統計的有意性を評価するものではありません。</p>
+            </section>
+            <section class="panel new-prediction-panel"><h3>新しいデータでカテゴリーを予測</h3>
+              <p class="small muted">説明変数の値を1行分入力すると、選択中の学習済み分類モデルでカテゴリーを予測します。</p>
+              <div id="classifier-new-predictor-fields" class="new-prediction-fields"></div>
+              <button id="classifier-new-predict-button" class="ml-run-button" type="button" disabled>入力値で予測</button>
+              <p id="classifier-new-prediction-output" class="new-prediction-output" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </section>
+      </section>
+      <section id="statistics-results" hidden>
+        <p id="method-guide" class="panel" role="status" hidden></p>
+        <section id="correlation-panel" class="panel" hidden>
+          <h2 id="correlation-title">相関行列</h2>
+          <p class="small muted">対角線以外のセルを選ぶと、行の変数を縦軸、列の変数を横軸にした散布図が表示されます。欠損や非有限値はペアごとに除外します。</p>
+          <div class="row"><label><input id="correlation-color" type="checkbox" checked> ヒートマップ</label>
+            <div id="correlation-key"><span>−1 負</span><span>0</span><span>正 +1</span></div>
+          </div>
+          <div class="table-wrap" tabindex="0" role="region" aria-label="相関行列"><table id="correlation-table"></table></div>
+          <p class="small muted">n は有効件数です。2件未満、または一方の値がすべて同じ場合は「—」と表示します。</p>
+          <h3 id="correlation-pair"></h3>
+          <p id="correlation-reading" role="status"></p>
+          <svg id="correlation-plot" viewBox="0 0 760 420" role="img" aria-label="選択した2変数の散布図"></svg>
+          <p class="small muted">散布図は元の値を示します。相関だけで因果関係は判断できません。曲線的な関係や外れ値にも注目しましょう。</p>
+        </section>
+        <div id="pair-analysis-results" style="display:contents">
+        <section id="logistic-panel" class="panel" hidden>
+          <h2>二項ロジスティック回帰</h2>
+          <p id="logistic-status" role="status"></p>
+          <div id="logistic-results" hidden>
+            <p class="model-equation" id="logistic-equation"></p>
+            <div id="probability-panel">
+              <h3>結果が1になる確率</h3>
+              <svg id="probability-plot" viewBox="0 0 760 420" role="img" aria-label="実際の結果と推定確率の曲線"></svg>
+              <p class="small muted">点は実際の結果（0・1）、曲線はモデルが推定した確率です。</p>
+              <label id="probability-label" for="probability-x"></label>
+              <input id="probability-x" type="range" min="0" max="100" value="50">
+              <output id="probability-value" for="probability-x"></output>
+            </div>
+            <section class="effect-panel" aria-labelledby="odds-title">
+              <h3 id="odds-title">オッズ比プロット</h3>
+              <p id="odds-guide" class="small"></p>
+              <div id="odds-plot" class="effect-plot"></div>
+              <p class="small muted">横軸は対数目盛です。0.5倍と2倍は基準の1から等距離です。オッズの倍率は確率の倍率とは異なります。</p>
+            </section>
+            <h3>回帰係数とオッズ比</h3>
+            <p class="small muted">オッズは確率 p を 1 − p で割った値です。ほかの条件が同じとき、量的変数が1増えた場合や基準カテゴリーと比較した場合のオッズの倍率を示します。</p>
+            <ul id="odds-reading"></ul>
+            <div class="table-wrap"><table><thead><tr><th>項目</th><th>オッズ比</th><th>オッズ比の95%信頼区間</th><th>係数</th><th>標準誤差</th><th>z値</th><th>p値</th><th>変数種別・比較基準</th></tr></thead><tbody id="logistic-rows"></tbody></table></div>
+            <p class="small muted">信頼区間と両側p値はWald法で計算します。切片は比較を表さないためオッズ比を表示しません。</p>
+            <h3>モデルの概要</h3>
+            <div class="table-wrap"><table><tbody id="logistic-summary"></tbody></table></div>
+            <p class="small muted">尤度比検定は切片だけのモデルと比較します。McFaddenの擬似R²は線形回帰の決定係数とは解釈が異なります。</p>
+          </div>
+        </section>
+        <section id="relationship-panel" class="panel" aria-labelledby="relationship-title">
+          <h2 id="relationship-title">回帰分析</h2>
+          <p id="regression-description" class="small muted">選択した説明変数を用い、切片を含むOLSで回帰分析します。欠損を含む行は分析ごとに除外します。</p>
+          <p id="relationship-warning" class="small muted" role="status" aria-live="polite"></p>
+          <p class="model-equation" id="linear-equation"></p>
+          <p id="linear-reading" class="small"></p>
+          <div id="scatterplot-panel" class="panel" hidden><h3>散布図</h3><svg id="scatterplot" viewBox="0 0 760 420" role="img" aria-label="2変数の散布図と回帰直線"></svg></div>
+          <div class="panel"><h3>回帰モデルの概要</h3><div class="table-wrap"><table><thead><tr><th>統計量</th><th>値</th></tr></thead><tbody id="relationship-results"></tbody></table></div></div>
+          <div class="panel">
+            <section class="effect-panel" id="beta-panel" aria-labelledby="beta-title" hidden>
+              <h3 id="beta-title">標準化回帰係数プロット</h3>
+              <p class="small">ほかの条件が同じとき、説明変数が1標準偏差増えると、目的変数の推定値が何標準偏差変わるかを示します。</p>
+              <div id="beta-plot" class="effect-plot"></div>
+              <p class="small muted">図の95%信頼区間は、表の非標準化係数の区間を標本標準偏差の比で換算したものです。質的変数では0・1のダミー変数を標準化しています。</p>
+            </section>
+            <h3>回帰係数</h3>
+            <p id="regression-vif-alert" class="small" role="alert"></p>
+            <div class="table-wrap"><table><thead><tr><th>項目</th><th>変数種別・比較基準</th><th>回帰係数</th><th>標準化回帰係数</th><th>標準誤差</th><th>t値</th><th>p値</th><th>95%信頼区間</th><th>VIF</th></tr></thead><tbody id="regression-coefficient-rows"></tbody></table></div>
+            <p class="small muted">VIF（分散拡大係数）は説明変数間の多重共線性の指標です。質的変数はダミー変数ごとに表示します。</p>
+          </div>
+        </section>
+        <section id="categorical-analysis-panel" class="panel" aria-labelledby="categorical-analysis-title" hidden>
+          <h2 id="categorical-analysis-title">カテゴリ別の集計・分布比較</h2>
+          <p id="comparison-note" class="small muted"></p>
+          <p id="categorical-warning" class="small muted" role="status" aria-live="polite"></p>
+          <p id="comparison-summary" role="status"></p>
+          <section class="panel">
+            <div class="row"><h3>グラフ</h3><label for="category-graph-type">グラフの種類</label>
+              <select id="category-graph-type"><option value="bar">棒グラフ</option><option value="box" selected>箱ひげ図</option></select>
+              <label id="category-bar-stat-label" for="category-bar-stat">棒の値</label>
+              <select id="category-bar-stat"><option value="mean">平均値</option><option value="sum">合計値</option></select>
+            </div>
+            <div class="category-chart-wrap"><svg id="category-chart" role="img" aria-label="カテゴリ別の棒グラフ"></svg></div>
+          </section>
+          <section class="panel"><h3>カテゴリ別集計</h3><div class="table-wrap"><table><thead><tr><th>カテゴリ</th><th>度数（有効データ数）</th><th>合計値</th><th>平均値</th><th>中央値</th><th>標準偏差</th><th>最小値</th><th>最大値</th></tr></thead><tbody id="category-summary-rows"></tbody></table></div></section>
+          <section id="t-panel" class="panel" hidden>
+            <h3>Welchのt検定（独立した2群・両側）</h3>
+            <div id="t-interval"></div>
+            <div class="table-wrap"><table><thead><tr><th>平均差（第1群 − 第2群）</th><th>標準誤差</th><th>t値</th><th>自由度</th><th>両側p値</th><th>95%信頼区間</th><th>Cohenのd</th></tr></thead><tbody id="t-rows"></tbody></table></div>
+            <p class="small muted">平均差が正なら第1群の平均が高く、負なら第2群の平均が高いことを示します。Cohenのdは平均差を2群のプールした標準偏差で割った効果量です。</p>
+          </section>
+          <section class="panel" id="anova-panel"><h3>Welchの一元配置分散分析</h3>
+            <p class="small muted">グループごとの分散とサンプルサイズが異なる場合にも対応するWelch法で、平均値を比較します。有意水準は5%です。</p>
+            <div class="table-wrap"><table><thead><tr><th>グループ</th><th>サンプルサイズ</th><th>平均値</th><th>標準偏差</th><th>分散</th><th>標準誤差</th><th>最小値</th><th>最大値</th></tr></thead><tbody id="welch-group-rows"></tbody></table></div>
+            <h4>検定結果</h4><div class="table-wrap"><table><thead><tr><th>WelchのF統計量</th><th>分子自由度</th><th>分母自由度</th><th>p値</th><th>5%水準の判定</th></tr></thead><tbody id="welch-result-row"></tbody></table></div>
+            <p id="anova-effect" class="small"></p>
+            <p id="welch-warning" class="small muted" role="status" aria-live="polite"></p>
+          </section>
+          <section class="panel" aria-labelledby="games-howell-title">
+            <h3 id="games-howell-title">Games–Howell法による多重比較</h3>
+            <p class="small muted">Welchの一元配置分散分析は全体として平均値に差があるかを調べ、Games–Howell法はどのグループ間に差があるかを調べます。Games–Howell法は分散の等しさを仮定せず、全ペアの比較を調整します。</p>
+            <p id="games-howell-status" class="small muted" role="status" aria-live="polite"></p>
+            <div id="pair-intervals"></div>
+            <div id="games-howell-table-wrap" class="table-wrap" hidden><table><thead><tr><th>グループ1</th><th>グループ2</th><th>n₁</th><th>n₂</th><th>平均値の差（1−2）</th><th>検定統計量 q</th><th>自由度</th><th>調整済みp値</th><th>95%同時信頼区間</th><th>5%水準</th></tr></thead><tbody id="games-howell-rows"></tbody></table></div>
+          </section>
+        </section>
+        </div>
+        <section id="cross-tab-panel" class="panel" aria-labelledby="cross-tab-title" hidden>
+          <h2 id="cross-tab-title">クロス集計・独立性検定</h2>
+          <p id="cross-tab-status" class="small muted" role="status" aria-live="polite"></p>
+          <section class="panel"><h3>クロス集計表</h3>
+            <div class="row"><label for="cross-percent-mode">比率表示</label><select id="cross-percent-mode"><option value="rows">行パーセント</option><option value="columns">列パーセント</option></select></div>
+            <p id="cross-tab-n" class="small muted"></p>
+            <div class="table-wrap"><table class="cross-tab-table"><thead id="cross-tab-head"></thead><tbody id="cross-tab-body"></tbody></table></div>
+          </section>
+          <section class="panel"><h3>100%積み上げ横棒グラフ（帯グラフ）</h3>
+            <div class="row"><label for="cross-chart-axis">棒の分類軸</label><select id="cross-chart-axis"><option value="rows">クロス集計表の行（第一分類項目）</option><option value="columns">クロス集計表の列（第二分類項目）</option></select></div>
+            <div id="cross-tab-chart-wrap"><svg id="cross-tab-chart" role="img" aria-label="100%積み上げ棒グラフ"></svg></div>
+          </section>
+          <section class="panel"><h3>Pearsonのカイ二乗独立性検定</h3>
+            <p class="small muted">帰無仮説：2つの質的変数は独立である。有意水準5%で判定します。カイ二乗検定の有意性と、クラメールのVが示す関連の強さは別の指標です。</p>
+            <div class="table-wrap"><table><thead><tr><th>検定</th><th>カイ二乗統計量</th><th>自由度</th><th>p値</th><th>判定</th></tr></thead><tbody id="cross-test-rows"></tbody></table></div>
+            <p id="cross-expected-warning" class="small muted" role="status" aria-live="polite"></p>
+            <h4>効果量</h4><p id="cramers-v-result" class="small"></p>
+          </section>
+        </section>
+        <section class="panel" aria-labelledby="analysis-title">
+          <h2 id="analysis-title">単変量分析</h2>
+          <p id="analysis-warning" class="small muted"></p>
+        </section>
+        <div id="analysis-results">
+          <section class="panel"><h2>基本統計量</h2><div class="table-wrap"><table><thead><tr><th>統計量</th><th>値</th></tr></thead><tbody id="statistics-rows"></tbody></table></div>
+            <p class="small muted">分散・標準偏差は標本統計量（ddof=1）。四分位数はNumPyの線形補間方式。変動係数は標準偏差 ÷ 平均値 × 100%です。</p>
+          </section>
+          <section class="panel"><h2>グラフ</h2><div class="row"><h3>ヒストグラム</h3><label for="bin-count">階級数</label><input id="bin-count" type="range" min="1" max="30" value="10"><output id="bin-count-label">10</output><label><input id="relative-frequency" type="checkbox"> 相対度数</label></div><svg id="histogram" viewBox="0 0 760 360" role="img" aria-label="量的変数のヒストグラム"></svg></section>
+          <section class="panel"><h2>欠損値</h2><p id="missing-info" class="small muted"></p></section>
+        </div>
+      </section>
+    </div>
+  </div>
+  </main>
+  <footer class="shell footer"><span>DataLab</span><span>教材用の架空データ · 分析はブラウザ内で実行</span></footer>
+
+  <script src="./js/stat-math.js"></script>
+  <script src="./js/classifiers.js?v=models11"></script>
+  <script src="./js/data-core.js?v=effects20"></script>
+  <script src="./js/pattern-samples.js?v=practice7"></script>
+  <script src="./js/exercises.js?v=fit15"></script>
+  <script src="./js/sample-data.js?v=fit15"></script>
+  <script src="./js/app.js?v=effects20"></script>
+</body>
+</html>
+
