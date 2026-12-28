@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple BI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">S</span><span>Simple <b>BI</b></span></div>
+      <div class="topbar-status" id="statusText">CSVファイルをアップロードしてください</div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">PERSONAL DATA EXPLORER</p>
+          <h1>Simple <em>BI</em></h1>
+          <p class="hero-copy">簡易BI体験ツール</p>
+        </div>
+        <label class="upload-button" for="csvFile"><span>＋</span> CSVファイルを選択</label>
+        <input id="csvFile" type="file" accept=".csv,text/csv" hidden />
+      </section>
+
+      <section class="workspace" id="workspace">
+        <aside class="control-panel">
+          <div class="panel-heading"><p class="eyebrow">ANALYSIS SETTINGS</p><h2>集計を設定</h2></div>
+          <div class="control-group">
+            <label for="metric">集計対象・目的変数</label>
+            <select id="metric" disabled><option>CSVを読み込んでください</option></select>
+            <div id="metricTypeBadges" class="variable-type-legend" hidden><span class="variable-type-badge quantitative">量的変数</span></div>
+          </div>
+          <div class="control-group">
+            <label for="aggregation">集計方法</label>
+            <select id="aggregation" disabled><option value="sum">合計</option><option value="average">平均</option><option value="count">件数</option><option value="max">最大値</option><option value="min">最小値</option><option value="median">中央値</option></select>
+            <small id="aggregationHint" class="control-hint" hidden>件数は集計対象の欠損していない値を数えます。</small>
+          </div>
+          <div class="control-group">
+            <label for="groupBy">分類項目・説明変数</label>
+            <select id="groupBy" disabled><option>CSVを読み込んでください</option></select>
+            <div id="groupByTypeBadges" class="variable-type-legend" hidden><span class="variable-type-badge quantitative">量的変数</span><span class="variable-type-badge qualitative">質的変数</span></div>
+          </div>
+          <div class="control-group mode-control" id="seriesControl" hidden><label for="seriesBy">第二分類項目</label><select id="seriesBy" disabled><option>CSVを読み込んでください</option></select><div id="seriesByTypeBadges" class="variable-type-legend" hidden><span class="variable-type-badge quantitative">量的変数</span><span class="variable-type-badge qualitative">質的変数</span></div></div>
+          <div class="control-group">
+            <label for="chartType">グラフ種類</label>
+            <div class="chart-picker" id="chartType">
+              <button class="active" data-chart="bar" disabled><i class="icon-bars"></i>棒</button>
+              <button data-chart="line" disabled><i class="icon-line"></i>折れ線</button>
+              <button data-chart="pie" disabled><i class="icon-pie"></i>円</button>
+              <button data-chart="histogram" disabled>ヒスト</button>
+              <button data-chart="band" disabled>帯</button>
+              <button data-chart="scatter" disabled>散布図</button>
+              <button data-chart="boxplot" disabled>箱ひげ図</button>
+              <button data-chart="dashplot" disabled>ダッシュプロット</button>
+            </div>
+          </div>
+<div class="control-group" hidden><label for="direction">棒の向き</label><select id="direction"><option value="vertical">縦</option><option value="horizontal">横</option></select></div>
+          <div class="control-group" hidden><label for="layout">棒の表示</label><select id="layout"><option value="group">集合</option><option value="stack">積み上げ</option><option value="full">100％積み上げ</option></select></div>
+          <div class="control-group" hidden><label for="unit">表示単位</label><select id="unit"><option value="raw">実数</option><option value="ratio">割合（%）</option></select></div>
+          <div class="control-group" hidden><label for="order">並び替え</label><select id="order"><option value="source">元データ順</option><option value="name">項目名順</option><option value="asc">集計値の小さい順</option><option value="desc">集計値の大きい順</option></select></div>
+          <div class="control-group" hidden><label for="period">日付の単位</label><select id="period"><option value="day">日</option><option value="month">月</option><option value="year">年</option></select></div>
+          <div class="control-group mode-control" id="binControl" hidden><label for="binCount">ビン数</label><input id="binCount" type="number" min="2" max="100" value="10" /></div>
+          <div class="control-group mode-control" id="dashModeControl" hidden>
+            <label for="dashMode">ダッシュプロットの表示</label>
+            <select id="dashMode">
+              <option value="aggregate">集計済み（カテゴリごと）</option>
+              <option value="observations">観測値ごと</option>
+            </select>
+          </div>
+          <div class="filter-title"><span>絞り込み</span><button id="clearFilters" disabled>リセット</button></div>
+          <div id="filters" class="filters"><p class="empty-filter">データを読み込むと、<br>絞り込み条件を追加できます。</p></div>
+          <button id="addFilter" class="add-filter" disabled>＋ 条件を追加</button>
+        </aside>
+
+        <div class="main-content">
+          <section class="stats" id="stats">
+            <div class="stat-card"><span>読み込み件数</span><strong id="rowCount">—</strong><small>データ行</small></div>
+            <div class="stat-card"><span>絞り込み後</span><strong id="filteredCount">—</strong><small>データ行</small></div>
+            <div class="stat-card"><span>集計グループ</span><strong id="groupCount">—</strong><small>カテゴリ</small></div>
+          </section>
+          <section class="data-card variable-stats-card">
+            <div class="card-header"><div><p class="eyebrow">COLUMN SUMMARY</p><h2>変数ごとの基本統計量</h2></div><span class="table-count">絞り込み後のデータで集計</span></div>
+            <div class="table-scroll"><table><thead id="summaryHead"></thead><tbody id="summaryBody"><tr><td class="no-data">CSVファイルをアップロードしてください</td></tr></tbody></table></div>
+          </section>
+          <section class="chart-card">
+            <div class="card-header"><div><p class="eyebrow">VISUALIZATION</p><h2 id="chartTitle">分析グラフ</h2></div><span class="chart-note" id="chartNote">データを読み込んでください</span></div>
+            <div class="canvas-wrap"><canvas id="chart"></canvas><div id="emptyChart" class="empty-state"><div class="empty-icon">⌁</div><p>CSVデータを読み込むと<br>ここにグラフが表示されます</p></div></div>
+            <div id="legend" class="legend"></div>
+            <div class="exports"><button id="savePng" hidden>グラフをPNG保存</button><button id="saveCsv" hidden>集計結果をCSV保存</button></div>
+            <div id="scatterStats" class="scatter-stats" hidden></div>
+            <div id="histogramTable" class="frequency-table" hidden></div>
+            <section id="chartData" class="chart-data" aria-labelledby="chartDataTitle" hidden>
+              <h3 id="chartDataTitle">グラフの元データ</h3>
+              <div id="chartDataTable" class="table-scroll"></div>
+            </section>
+          </section>
+          <section class="data-card">
+            <div class="card-header"><div><p class="eyebrow">SOURCE DATA</p><h2>データ一覧</h2></div><span id="tableCount" class="table-count">0 件</span></div>
+            <div class="table-scroll"><table><thead id="tableHead"></thead><tbody id="tableBody"><tr><td class="no-data">CSVファイルをアップロードしてください</td></tr></tbody></table></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
