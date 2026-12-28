@@ -38,6 +38,31 @@ const LabFactors = (() => {
     }));
   }
 
+  function inverseGram(a){
+    const {eigen,vectors}=mathApi.symmetricEigen(multiply(transpose(a),a));
+    if(!(eigen.at(-1).value>1e-10*eigen[0].value))
+      throw new Error("Promax回転が不安定です。因子数を減らすか、バリマックスを試してください。");
+    return vectors.map(row=>vectors.map(col=>eigen.reduce((s,{value,i})=>s+row[i]*col[i]/value,0)));
+  }
+
+  function promax(base){
+    // Kaiser正規化したバリマックス解を符号付き4乗の目標に最小二乗で合わせる。
+    const a=base.map(row=>{
+      const norm=Math.sqrt(dot(row,row))||1;
+      return row.map(x=>x/norm);
+    });
+    const target=a.map(row=>row.map(x=>x*Math.abs(x)**3));
+    const t=multiply(inverseGram(a),multiply(transpose(a),target));
+    // 因子分散を1にし、最大絶対負荷量が正になる向きにそろえる。
+    const cov=inverseGram(t);
+    const pattern=multiply(base,t);
+    const scale=transpose(pattern).map((col,j)=>
+      Math.sqrt(cov[j][j])*(col.reduce((x,y)=>Math.abs(x)>Math.abs(y)?x:y)<0?-1:1));
+    const loadings=pattern.map(row=>row.map((x,j)=>x*scale[j]));
+    const phi=cov.map((row,i)=>row.map((x,j)=>x/(scale[i]*scale[j])));
+    return {loadings,phi,structure:multiply(loadings,phi)};
+  }
+
   // 入力は標本標準偏差で標準化した完全ケース。
   function fit(z,k,rotate=true){
     const p=z[0]?.length||0;
@@ -62,12 +87,13 @@ const LabFactors = (() => {
       if(converged) break;
     }
     raw=orient(raw);
-    const loadings=rotate && k>1?orient(varimax(raw)):raw;
+    const base=rotate && rotate!=="none" && k>1?orient(varimax(raw)):raw;
+    const {loadings,phi,structure}=rotate==="promax" && k>1?promax(base):{loadings:base,phi:null,structure:base};
     const valid=converged && h.every(x=>x<=1);
-    const scores=valid?multiply(z,multiply(inv,loadings)):null;
-    const residual=r.map((row,i)=>row.map((x,j)=>i===j?0:x-dot(loadings[i],loadings[j])));
+    const scores=valid?multiply(z,multiply(inv,structure)):null;
+    const residual=r.map((row,i)=>row.map((x,j)=>i===j?0:x-dot(structure[i],loadings[j])));
     const rms=Math.sqrt(residual.reduce((s,row)=>s+dot(row,row),0)/(p*(p-1)));
-    return {raw,loadings,h,scores,iterations,converged,values,rms,residual,unstable:values.at(-1)<1e-5*values[0]};
+    return {raw,loadings,phi,structure,h,scores,iterations,converged,values,rms,residual,unstable:values.at(-1)<1e-5*values[0]};
   }
   return {fit,maxCount};
 })();

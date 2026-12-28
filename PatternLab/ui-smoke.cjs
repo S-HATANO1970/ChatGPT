@@ -57,7 +57,15 @@ async function run() {
     await p.setInputFiles("#csv-file", await download.path());
     await p.locator('#dataset-CSV[aria-pressed="true"]').waitFor();
     await p.goto(pathToFileURL(path.join(__dirname,"dist/index.html")).href+"?sample=D#combined");
+    await go("factor");
+    await p.selectOption("#fa-rotation","promax");
+    assert.ok(await p.getByRole("heading",{name:"因子間相関"}).isVisible());
+    await p.selectOption("#fa-rotation","none");
+    assert.ok(await p.getByRole("heading",{name:"因子間相関"}).isHidden());
+    await p.selectOption("#fa-rotation","promax");
+    await go("combined");
     await p.selectOption("#mix-source","factor");
+    assert.ok((await p.innerText("body")).includes("Promax回転"));
     const matrix=p.locator('table[aria-label="クラスタ対応表"] tbody');
     const before=await matrix.innerText();
     await p.selectOption("#mix-plane","factor");

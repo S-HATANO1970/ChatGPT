@@ -206,3 +206,16 @@ test("因子分析の項目不足、特異行列、不適解",()=>{
   assert.equal(factors.fit(a,2).scores,null);
   assert.equal(factors.fit(a,3).converged,false);
 });
+
+test("Promaxの因子間相関、再現相関と回帰得点",()=>{
+  const z=prepare(datasets.find(d=>d.id==="D").rows,[0,1,2,3,4,5]).z;
+  const f=factors.fit(z,2,"promax");
+  const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+  assert.ok(Math.abs(f.phi[0][1])>1e-5);
+  f.phi.forEach((row,i)=>near(row[i],1));
+  f.structure.forEach((row,i)=>{
+    f.loadings.forEach((other,j)=>near(dot(row,other),dot(f.raw[i],f.raw[j])));
+    row.forEach((v,j)=>near(z.reduce((s,x,t)=>s+x[i]*f.scores[t][j],0)/(z.length-1),v));
+  });
+  assert.equal(factors.fit(z,1,"promax").phi,null);
+});
