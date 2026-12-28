@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Class design office</title>
+    <link rel="stylesheet" href="style.css?v=names2" />
+  </head>
+  <body>
+    <header>
+      <svg width="35" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <path fill="#2563eb" d="M18 1 34 10 18 19 2 10Z" />
+        <path fill="#1849bd" d="M2 12 17 21V36L2 27Z" />
+        <path fill="#60a5fa" d="M34 12 19 21V36L34 27Z" />
+        <path stroke="white" stroke-width="2" fill="none" d="m11 6 15 9v7" />
+      </svg>
+      <h1>Class design office</h1>
+      <small>v0.04</small><i></i>
+      <button id="project" title="プロジェクト名を変更">
+        <span></span><b data-icon="pen"></b>
+      </button>
+      <span id="saveState" role="status"></span>
+    </header>
+    <nav>
+      <button id="new" data-icon="new">新規作成</button>
+      <button id="load" data-icon="folder" title="JSON・Mermaid (.mmd / .mermaid) を開く">読込</button
+      ><input hidden type="file" accept=".json,.mmd,.mermaid,application/json" id="file" />
+      <button id="save" data-icon="save">保存</button>
+      <select id="sample" aria-label="サンプル設計">
+        <option value="">サンプル設計</option>
+        <option value="one">単一クラス（Product）</option>
+        <option value="all">商品販売システム</option>
+        <option value="shapes">抽象クラスとインターフェース</option>
+        <option value="constraints">言語固有の制約</option>
+        <option value="team">チーム管理（集約）</option>
+        <option value="report">レポート生成（依存）</option>
+        <option value="employee">社員の自己関連</option>
+      </select>
+      <i></i
+      ><button
+        id="undo"
+        data-icon="undo"
+        aria-label="元に戻す"
+        title="元に戻す"
+      ></button
+      ><button
+        id="redo"
+        data-icon="redo"
+        aria-label="やり直す"
+        title="やり直す"
+      ></button
+      ><i></i>
+      <button id="add" class="primary" data-icon="plus">クラス追加</button>
+      <button id="checks" data-icon="diagram">設計チェック</button>
+      <label class="switch"
+        ><input id="access" type="checkbox" />自動生成メソッドを表示</label
+      >
+      <label class="switch"
+        ><input id="inherited" type="checkbox" />継承メンバーを表示</label
+      >
+      <div class="modes">
+        <button id="editor" data-icon="pen">編集</button
+        ><button id="mermaid" data-icon="diagram">Mermaid 表示</button>
+      </div>
+    </nav>
+    <div id="warning" hidden>
+      <span id="warningText" role="status"></span>
+      <button id="dismissWarning" type="button" aria-label="警告を閉じる">閉じる ×</button>
+    </div>
+    <div id="workspace">
+      <main>
+        <div id="viewport"><div id="board"></div></div>
+        <section id="empty">
+          <svg
+            width="160"
+            height="116"
+            viewBox="0 0 160 116"
+            fill="none"
+            aria-hidden="true"
+          >
+            <g stroke="#96b4fc" stroke-width="2" stroke-dasharray="4 4">
+              <path d="M16 80H6V30H72M100 89h49V38h-27" />
+            </g>
+            <g transform="rotate(-9 75 55)" stroke="#a7c2ff" stroke-width="2">
+              <rect
+                x="26"
+                y="12"
+                width="87"
+                height="80"
+                rx="8"
+                fill="#e3edff"
+              />
+              <path d="M27 34h85" />
+            </g>
+            <rect
+              x="44"
+              y="23"
+              width="90"
+              height="80"
+              rx="8"
+              fill="#fff"
+              stroke="#4077ed"
+              stroke-width="2.4"
+            />
+            <path d="M45 46h88M45 75h88" stroke="#b1c8fa" stroke-width="2" />
+            <g stroke-linecap="round" stroke-width="4">
+              <path d="M73 35h32" stroke="#437bf4" />
+              <path d="M57 56h3m-3 10h3m-3 21h3" stroke="#6598fa" />
+              <path d="M68 56h34M68 66h21M68 87h28" stroke="#c4d6fa" />
+            </g>
+            <circle
+              cx="129"
+              cy="91"
+              r="19"
+              fill="#2563eb"
+              stroke="#f8faff"
+              stroke-width="4"
+            />
+            <path
+              d="M122 91h14m-7-7v14"
+              stroke="white"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <h2>クラスを追加して設計を始めましょう</h2>
+          <p>属性やメソッドを設定すると、Mermaid 記法にも反映されます。</p>
+          <button class="primary" id="first" data-icon="plus">
+            クラスを追加
+          </button>
+        </section>
+        <div id="count"></div>
+        <div class="zoom">
+          <button id="minus" aria-label="縮小">−</button
+          ><button id="scale" title="100% に戻す">100%</button
+          ><button id="plus" aria-label="拡大">＋</button><i></i
+          ><button
+            id="fit"
+            data-icon="fit"
+            title="全体を表示"
+            aria-label="全体を表示"
+          ></button>
+        </div>
+      </main>
+      <div
+        id="divider"
+        role="separator"
+        aria-label="右パネルの幅"
+        aria-orientation="vertical"
+        tabindex="0"
+        aria-valuemin="30"
+        aria-valuemax="60"
+        aria-valuenow="40"
+      ></div>
+      <aside aria-label="記法とコード">
+        <button
+          id="collapse"
+          data-icon="down"
+          aria-label="右パネルの表示切替"
+          aria-expanded="true"
+          aria-controls="outputs"
+        ></button>
+        <div id="outputs">
+          <div class="bar">
+            <div role="tablist" aria-label="出力形式">
+              <button
+                id="syntaxTab"
+                role="tab"
+                aria-selected="true"
+                aria-controls="syntaxPanel"
+                data-icon="diagram"
+              >
+                Mermaid 記法
+              </button>
+              <button
+                id="codeTab"
+                role="tab"
+                aria-selected="false"
+                aria-controls="codePanel"
+                tabindex="-1"
+                data-icon="code"
+              >
+                プログラムコード
+              </button>
+            </div>
+            <button
+              id="startDraft"
+              data-icon="pen"
+              title="Mermaid 記法を編集"
+              aria-label="Mermaid 記法を編集"
+            >
+              <span>編集</span>
+            </button>
+            <button
+              id="copy"
+              data-icon="copy"
+              aria-label="Mermaid 記法をコピー"
+              title="Mermaid 記法をコピー"
+            >
+              <span>コピー</span>
+            </button>
+          </div>
+          <section
+            id="syntaxPanel"
+            role="tabpanel"
+            aria-labelledby="syntaxTab"
+            tabindex="0"
+          >
+            <div id="draftBar" hidden>
+              <select id="example" aria-label="記法サンプル">
+                <option value="">記法サンプル</option>
+                <option value="sales">商品販売システム</option>
+                <option value="shape">継承とインターフェース</option>
+              </select>
+              <button id="preview">プレビュー</button>
+              <button id="discard">キャンセル</button>
+              <button class="primary" id="merge">設計に反映</button>
+            </div>
+            <div id="draftArea" hidden>
+              <pre id="draftNumbers" aria-hidden="true"></pre>
+              <textarea
+                hidden
+                id="draft"
+                wrap="off"
+                spellcheck="false"
+                aria-label="Mermaid 記法の編集"
+              ></textarea>
+            </div>
+            <div id="review" hidden>
+              <div id="outcome" role="status"></div>
+              <div id="changes"></div>
+              <div id="choices"></div>
+            </div>
+            <div class="source">
+              <pre id="numbers" aria-hidden="true"></pre>
+              <pre id="source"></pre>
+            </div>
+          </section>
+          <section
+            id="codePanel"
+            role="tabpanel"
+            aria-labelledby="codeTab"
+            tabindex="0"
+            hidden
+          >
+            <div id="codeTools">
+              <select id="language" aria-label="生成言語">
+                <option value="python">Python 3.11+</option>
+                <option value="php">PHP 8.2+</option>
+                <option value="java">Java 17+</option>
+              </select>
+              <select id="targetClass" aria-label="コード表示クラス"></select>
+              <button
+                id="codeHelp"
+                title="言語の違い"
+                aria-label="言語の違い"
+                aria-expanded="false"
+              >
+                ?
+              </button>
+            </div>
+            <div id="helpText" hidden></div>
+            <div id="fileTools">
+              <strong id="filename"></strong>
+              <button id="copyClass" data-icon="copy">コピー</button>
+              <button id="saveClass" data-icon="save">保存</button>
+              <button
+                id="copyProject"
+                title="AIなどに渡す複数ファイルのMarkdownをコピー"
+              >
+                全クラスをコピー
+              </button>
+            </div>
+            <div id="codeStatus" role="status"></div>
+            <div id="diagnostics"></div>
+            <pre
+              id="generated"
+              tabindex="0"
+              aria-label="生成コード（読み取り専用）"
+            ></pre>
+          </section>
+        </div>
+      </aside>
+    </div>
+    <dialog>
+      <form>
+        <div class="bar">
+          <h2></h2>
+          <button type="button" id="close" aria-label="閉じる">×</button>
+        </div>
+        <div id="fields"></div>
+        <div id="error" role="alert"></div>
+        <div class="actions">
+          <button type="button" id="delete">削除</button
+          ><button type="button" id="cancel">キャンセル</button
+          ><button class="primary" id="apply">確定</button>
+        </div>
+      </form>
+    </dialog>
+    <script src="vendor/mermaid.min.js"></script>
+    <script src="js/model.js?v=external1"></script>
+    <script src="js/validator.js?v=names2"></script>
+    <script src="js/history.js?v=external1"></script>
+    <script src="js/storage.js?v=external1"></script>
+    <script src="js/presets.js?v=external1"></script>
+    <script src="js/mermaid/parser.js?v=external1"></script>
+    <script src="js/mermaid/reconciler.js?v=names2"></script>
+    <script src="js/mermaid/generator.js?v=external1"></script>
+    <script src="js/mermaid/editor.js?v=external1"></script>
+    <script src="js/relations.js?v=external1"></script>
+    <script src="js/mermaid/renderer.js?v=external1"></script>
+    <script src="js/editor.js?v=names2"></script>
+    <script src="js/diagram.js?v=external1"></script>
+    <script src="js/generators/common.js?v=external1"></script>
+    <script src="js/validators/common.js?v=external1"></script>
+    <script src="js/validators/python.js?v=external1"></script>
+    <script src="js/validators/php.js?v=external1"></script>
+    <script src="js/validators/java.js?v=external1"></script>
+    <script src="js/generators/python.js?v=external1"></script>
+    <script src="js/generators/php.js?v=external1"></script>
+    <script src="js/generators/java.js?v=external1"></script>
+    <script src="js/code-export.js?v=external1"></script>
+    <script src="js/code-panel.js?v=external1"></script>
+    <script src="js/design.js?v=external1"></script>
+    <script src="js/design-ui.js?v=external1"></script>
+    <script src="js/connection-editor.js?v=external1"></script>
+    <script src="js/app.js?v=warnings1"></script>
+  </body>
+</html>
