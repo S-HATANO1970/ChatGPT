@@ -16,10 +16,10 @@ function factorControls(){
   return `<div class="km-settings spaced">
     <label>因子数<select id="fa-count" ${limit?"":"disabled"}>${Array.from({length:limit},(_,i)=>`<option ${s.count===i+1?"selected":""}>${i+1}</option>`).join("")}</select></label>
     <label>回転<select id="fa-rotation" ${s.count===1?"disabled":""}>
-    <option value="none">なし</option><option value="varimax" ${s.count>1&&s.rotation==="varimax"?"selected":""}>バリマックス</option>
+    <option value="none">なし</option><option value="varimax" ${s.count>1&&s.rotation==="varimax"?"selected":""}>Varimax</option>
     <option value="promax" ${s.count>1&&s.rotation==="promax"?"selected":""}>Promax</option></select></label>
     <label>強調する負荷量<select id="fa-threshold">${[.3,.4,.5,.6,.7].map(x=>`<option value="${x}" ${s.threshold===x?"selected":""}>絶対値 ${x.toFixed(2)} 以上</option>`).join("")}</select></label>
-    <p class="small muted">主因子法で相関行列を分析します。項目は常に標準化します。因子数はモデルの自由度が負にならない範囲で選べます。バリマックスは因子間の相関を0とし、Promaxは相関を認めます。1因子では回転しません。</p></div>`;
+    <p class="small muted">主因子法で相関行列を分析します。項目は常に標準化します。因子数はモデルの自由度が負にならない範囲で選べます。Varimaxは因子間の相関を0とし、Promaxは相関を認めます。1因子では回転しません。</p></div>`;
 }
 
 function currentFactors(){
@@ -45,7 +45,7 @@ function factorResults(){
     <p>相関行列の固有値が1を超えるのは <strong>${f.values.filter(x=>x>1+1e-10).length}個</strong>です。これは候補を探す目安です。仮説や負荷量の読みやすさと合わせて判断しましょう。</p>
     <div style="max-height:235px;overflow:auto">${f.values.map((x,i)=>`<div style="display:grid;grid-template-columns:4em 1fr 5em;align-items:center;gap:8px" class="small"><span>第${i+1}</span><div style="background:#f1f2f7"><div style="background:${x>1+1e-10?"#b46121":"#97a6bb"};height:12px;width:${100*x/f.values[0]}%"></div></div><span>${fmt(x)}</span></div>`).join("")}</div>
     </section>
-    <section class="panel section"><h2>因子負荷量　${f.phi?"Promax回転後（パターン行列）":rotated?"バリマックス回転後":"回転なし"}</h2>
+    <section class="panel section"><h2>因子負荷量　${f.phi?"Promax回転後（パターン行列）":rotated?"Varimax回転後":"回転なし"}</h2>
     ${warn.length?`<p class="error" role="alert">${warn.join("")} 以下は診断用の暫定値です。得点は出力しません。因子数や項目を見直してください。</p>`:""}
     ${f.unstable?'<p class="note">相関行列が特異に近く、得点が不安定になる可能性があります。似た項目を見直しましょう。</p>':""}
     <p class="small">赤は正、青は負の関係です。★ は絶対値が ${s.threshold.toFixed(2)} 以上の負荷量です。複数の列に★がある項目にも注目しましょう。</p>

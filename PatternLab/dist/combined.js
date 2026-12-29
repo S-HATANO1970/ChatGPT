@@ -82,7 +82,7 @@ function combinedPage(){
     <label>散布図の位置 <select id="mix-plane"><option value="pc">主成分得点</option><option value="factor" ${onFactors?"selected":""} ${!fs||s.count<2?"disabled":""}>因子得点（F1・F2）</option></select></label></div>
     ${!onFactors?pcAxes():state.source==="pair"?pcSelector("x","分類用の第1軸",pcState.axes[0])+pcSelector("y","分類用の第2軸",pcState.axes[1]):""}
     <p class="small">色は<strong>${title}</strong>を使った${methodName()}（K = ${k}）です。位置は${onFactors?"F1・F2":"選択した主成分の得点"}です。元の変数とPCAは${scaleLabel()}、因子分析は常に標準化して計算します。</p>
-    <p class="small muted">${fs?factorNames.map(escape).join(" ／ ")+"（"+(factors.rotation==="promax"?"Promax回転":factors.rotation==="varimax"?"バリマックス回転":"回転なし")+"）"+(s.count===1?"。散布図には2因子以上必要です。":"")+(factors.unstable?" 相関行列が特異に近く、因子得点が不安定な可能性があります。":""):escape(reason)+"　因子得点は利用できません。"} <a href="#factor">因子分析の設定へ</a> ${dataset.id!=="D"?'<button class="btn" data-dataset="D">商品評価で試す</button>':""}</p>
+    <p class="small muted">${fs?factorNames.map(escape).join(" ／ ")+"（"+(factors.rotation==="promax"?"Promax回転":factors.rotation==="varimax"?"Varimax回転":"回転なし")+"）"+(s.count===1?"。散布図には2因子以上必要です。":"")+(factors.unstable?" 相関行列が特異に近く、因子得点が不安定な可能性があります。":""):escape(reason)+"　因子得点は利用できません。"} <a href="#factor">因子分析の設定へ</a> ${dataset.id!=="D"?'<button class="btn" data-dataset="D">商品評価で試す</button>':""}</p>
     ${warning}
     <div class="actions"><label><input id="mix-centers" type="checkbox" ${state.centers?"checked":""}> 番号で平均位置を表示</label>
     ${!compared?'<button class="btn" id="compare">主成分2軸で再分類して比較</button>':""}</div>

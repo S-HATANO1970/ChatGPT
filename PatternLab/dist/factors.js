@@ -41,7 +41,7 @@ const LabFactors = (() => {
   function inverseGram(a){
     const {eigen,vectors}=mathApi.symmetricEigen(multiply(transpose(a),a));
     if(!(eigen.at(-1).value>1e-10*eigen[0].value))
-      throw new Error("Promax回転が不安定です。因子数を減らすか、バリマックスを試してください。");
+      throw new Error("Promax回転が不安定です。因子数を減らすか、Varimaxを試してください。");
     return vectors.map(row=>vectors.map(col=>eigen.reduce((s,{value,i})=>s+row[i]*col[i]/value,0)));
   }
 
